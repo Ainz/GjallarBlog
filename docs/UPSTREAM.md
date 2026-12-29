@@ -10,11 +10,11 @@ Recorded 20 October 2026.
 - Original 1.2.4 archive: https://piwigo.org/ext/download.php?rid=8046
 - Plugin archive SHA-256: 2c40c51f6d9fac19b3acabb39f8f3f72aca68f957f8e132587a1b08a9d6c071f
 
-The original restoration started as a real clone retaining the original 32 commits. The Gjallarblog alpha continues that history in Ainz/piwigo (renamed from Ainz/gjallarblog). Ainz/evileblogupdate is retained as the archived historical source, with a redirect to the maintained project.
+The original restoration started as a real clone retaining the original 32 commits. The GjallarBlog alpha continues that history in Ainz/piwigo (renamed from Ainz/gjallarblog). Ainz/evileblogupdate is retained as the archived historical source, with a redirect to the maintained project.
 
 All 79 private baseline files matched their Git blob hashes. All 47 common PHP files match SVN 32706 after comments/whitespace and line-ending normalization. Release 1.2.4 matches 77 files from that revision, changes the main version header, and adds packaging metadata. Current SVN adds four languages and a Polish key.
 
-Initial restoration: restore manage.tpl from SVN 33315 (identical to the release); remove copied line numbers in admin.css; refresh he_IL/is_IS/ko_KR/zh_TW and Polish; rename runtime symbols, CSS/assets, metadata and storage to Gjallarblog; retain credits/license; add validation, package builder and isolated test setup. No automatic mutation/import of old Evil_Blog storage.
+Initial restoration: restore manage.tpl from SVN 33315 (identical to the release); remove copied line numbers in admin.css; refresh he_IL/is_IS/ko_KR/zh_TW and Polish; rename runtime symbols, CSS/assets, metadata and storage to GjallarBlog; retain credits/license; add validation, package builder and isolated test setup. No automatic mutation/import of old Evil_Blog storage.
 
 The original line-by-line CSV comparison sheets are historical audit working files. They are not needed to install, maintain or test the plugin and are kept in the local audit archive rather than this GitHub repository. The summary above records the findings that matter for provenance.
 

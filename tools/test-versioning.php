@@ -17,7 +17,8 @@ $pairs=[
  ['0.01','0.02'],['0.02','0.09'],['0.09','0.10'],['0.10','0.11'],['0.99','0.100'],['0.100','1.00'],
  ['0.03-alpha.1','0.03-alpha.2'],['0.03-alpha.2','0.03-alpha.10'],['0.03-alpha.10','0.03-beta.1'],
  ['0.03-beta.1','0.03-rc.1'],['0.03-rc.1','0.03-rc.2'],['0.03-rc.2','0.03'],['0.03','0.04-alpha.1'],['0.05-alpha.1','0.05-beta.1'],
- ['0.05-beta.1','0.06-beta'],['0.06-beta','0.06-beta.1'],['0.1.0-alpha.1','0.03-alpha.1'],['0.1.0-alpha.2','0.03-alpha.1'],['0.1.0-alpha.2','0.06-beta.1']
+ ['0.05-beta.1','0.06-beta'],['0.06-beta','0.06-beta.1'],['0.1.0-alpha.1','0.03-alpha.1'],['0.1.0-alpha.2','0.03-alpha.1'],['0.1.0-alpha.2','0.06-beta.1'],
+ ['0.06-beta.22','0.23beta'],['0.1.0-alpha.2','0.23beta'],['0.23beta','0.24beta'],['0.23beta','0.23'],['0.99beta','0.100beta'],['0.29beta','0.91beta'],['0.91beta','1.0.0'],['0.99beta','1.0.0'],['1.0.0beta','1.0.0'],['1.0.0','1.0.1'],['1.0.1beta','1.0.1'],['1.0.1','1.0.2'],['1.0.9','1.1.0']
 ];
 foreach($pairs as [$a,$b]) {
  verify_version(safe_version_compare($a,$b,'<'),"$a < $b");
@@ -25,12 +26,12 @@ foreach($pairs as [$a,$b]) {
 }
 verify_version(safe_version_compare('0.01','0.1','=='),'Padding is presentation: 0.01 equals 0.1');
 verify_version(safe_version_compare('0.01-alpha.1','0.1.0-alpha.1','<'),'Do not restart at 0.01: it precedes the published legacy version');
-$source=file_get_contents(PHPWG_PLUGINS_PATH.'gjallarblog/main.inc.php');
+$source=file_get_contents(PHPWG_PLUGINS_PATH.'GjallarBlog/main.inc.php');
 preg_match('/^Version:\s*([\w.-]+)/m',$source,$match);
 if(in_array('--upgrade',$argv,true)) {
  if(getenv('GJALLARBLOG_DISPOSABLE')!=='1') throw new RuntimeException('Upgrade checks require a disposable gallery');
  $target=$match[1]??'';
-verify_version((bool)preg_match('/^[0-9]+\.[0-9]{2,}(?:-(?:alpha|beta|rc)(?:\.[1-9][0-9]*)?)?$/D',$target),'Core-compatible metadata parser reads exact padded version');
+verify_version((bool)preg_match('/^(?:0\.[0-9]{2,}|[1-9][0-9]*\.[0-9]+\.[0-9]+)(?:beta)?$/D',$target),'Core-compatible metadata parser reads exact padded version');
  function post_fingerprint() {
    $res=gjallarblog_query('SELECT id,date,header,text FROM '.Gjallarblog_Table.' ORDER BY id');
    $rows=[];while($row=pwg_db_fetch_assoc($res))$rows[]=$row;
@@ -44,11 +45,11 @@ verify_version((bool)preg_match('/^[0-9]+\.[0-9]{2,}(?:-(?:alpha|beta|rc)(?:\.[1
  gjallarblog_query("INSERT INTO ".Gjallarblog_Table." (date,header,text) VALUES (NOW(),'Version upgrade fixture','<p>Preserve this entry.</p>')",$fixtureId);
  $before=post_fingerprint();
  try {
- foreach(['0.1.0-alpha.1','0.1.0-alpha.2','0.05-beta.1','0.06-beta'] as $old) {
-   pwg_query("UPDATE ".PLUGINS_TABLE." SET version='".$old."' WHERE id='gjallarblog'");
-   $plugin=['id'=>'gjallarblog','version'=>$old,'state'=>'active'];
+ foreach(['0.1.0-alpha.1','0.1.0-alpha.2','0.05-beta.1','0.06-beta','0.06-beta.22'] as $old) {
+   pwg_query("UPDATE ".PLUGINS_TABLE." SET version='".$old."' WHERE id='GjallarBlog'");
+   $plugin=['id'=>'GjallarBlog','version'=>$old,'state'=>'active'];
    autoupdate_plugin($plugin);
-   $stored=pwg_db_fetch_assoc(pwg_query("SELECT version FROM ".PLUGINS_TABLE." WHERE id='gjallarblog'"));
+   $stored=pwg_db_fetch_assoc(pwg_query("SELECT version FROM ".PLUGINS_TABLE." WHERE id='GjallarBlog'"));
    verify_version($plugin['version']===$target && $stored['version']===$target,"Core autoupdate migrates $old to $target");
    verify_version(post_fingerprint()===$before,'Upgrade preserves existing posts');
    verify_version(gjallarblog_settings($conf['gjallarblog'])===$settings,'Upgrade preserves normalized settings');

@@ -12,21 +12,21 @@ def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
 
 def validate_package(version):
-    name = f'gjallarblog-{version}.zip'
+    name = f'GjallarBlog-{version}.zip'
     archive = ROOT/'dist'/name
     with zipfile.ZipFile(archive) as package:
         for item in package.infolist():
             if item.is_dir():
                 continue
             relative = pathlib.PurePosixPath(item.filename)
-            if relative.parts[0] != 'gjallarblog' or any(p in relative.parts for p in ['..','.git','.dev','dev','tools','dist']):
+            if relative.parts[0] != 'GjallarBlog' or any(p in relative.parts for p in ['..','.git','.dev','dev','tools','dist']):
                 raise RuntimeError('Unexpected archive path: '+item.filename)
             repository_docs = ['LICENSE','NOTICE.md','README.md','CHANGELOG.md']
-            source = ROOT if relative.parts[1] in repository_docs else ROOT/'plugins'/'gjallarblog'
+            source = ROOT if relative.parts[1] in repository_docs else ROOT/'plugins'/'GjallarBlog'
             source = source.joinpath(*relative.parts[1:])
             if package.read(item) != source.read_bytes():
                 raise RuntimeError('Stale archive file: '+item.filename)
-        metadata = package.read('gjallarblog/main.inc.php').decode('utf-8')
+        metadata = package.read('GjallarBlog/main.inc.php').decode('utf-8')
         if f'Version: {version}' not in metadata.splitlines():
             raise RuntimeError('Archive metadata disagrees with version')
     checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
@@ -61,15 +61,15 @@ def main():
     prefix = '/repos/'+REPO
     if api('GET',prefix+'/commits/'+tag)['sha'] != commit:
         raise RuntimeError('Pushed tag does not identify the tested commit')
-    prerelease = '-' in version
+    prerelease = version.endswith('beta')
     if args.action == 'publish':
         # GitHub rejects an existing release for the same tag. No overwrite path.
-        release = api('POST',prefix+'/releases',{'tag_name':tag,'name':'Gjallarblog '+version,'body':(ROOT/'docs/RELEASE-NOTES.md').read_text(encoding='utf-8'),'draft':True,'prerelease':prerelease})
+        release = api('POST',prefix+'/releases',{'tag_name':tag,'name':'GjallarBlog '+version,'body':(ROOT/'docs/RELEASE-NOTES.md').read_text(encoding='utf-8'),'draft':True,'prerelease':prerelease})
         for asset in [name,'SHA256SUMS.txt']:
             api('POST',release['upload_url'].split('{')[0]+'?name='+urllib.parse.quote(asset),raw=(ROOT/'dist'/asset).read_bytes(),mime='application/zip' if asset.endswith('.zip') else 'text/plain')
         release = api('PATCH',prefix+'/releases/'+str(release['id']),{'draft':False})
     release = api('GET',prefix+'/releases/tags/'+tag)
-    if release['draft'] or release['prerelease'] != prerelease or release['name'] != 'Gjallarblog '+version:
+    if release['draft'] or release['prerelease'] != prerelease or release['name'] != 'GjallarBlog '+version:
         raise RuntimeError('GitHub release status/name disagrees with metadata')
     if {a['name'] for a in release['assets']} != {name,'SHA256SUMS.txt'}:
         raise RuntimeError('Unexpected release assets')

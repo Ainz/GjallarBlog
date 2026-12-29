@@ -1,6 +1,374 @@
 # Validation record
 
-Latest tested source version: **0.06-beta.1** (validated 22 October 2026 and merged into GitHub `main` on 23 October). It has no release tag or downloadable package; 0.04-alpha.1 remains the latest packaged release. This validation covers the menu, entry-number, Restore, recent-entry and date-format updates. All six Piwigo/PHP matrix combinations passed 51 integration, 30 helper and 84 usability/security checks per combination. Piwigo 15.7.0 and 16.4.0 each passed 57 version comparison/autoupdate checks, including the upgrade from 0.06-beta. A disposable removal lifecycle check confirmed Restore and reinstall preserve posts, settings and images, while explicit erase removes them after the plugin folder is gone. Earlier version results follow below in release order; raw test output and local gallery infrastructure are omitted from GitHub.
+## Live gallery
+
+The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, MariaDB 11.4.14, LiteSpeed, Bootstrap Darkroom). "Files match" compares every file of the package that the web server serves; PHP files cannot be compared this way.
+
+| Version | Date | Result |
+|---|---|---|
+| 0.06-beta.2 to beta.7 | 27 December | beta.3 to beta.7 had no visible effect, see below |
+| 0.06-beta.8 | 28 December | Menu and breadcrumb fixes visible. Test entries showed the faults fixed in beta.9 to beta.11 |
+| 0.06-beta.19 | 28 December | Complete erase and clean installation, ten test entries |
+| 0.23beta | 28 December | Folder change done; ten entries testing text, scripts, images, tables, code, dates and paging. No open faults |
+| 0.24beta | 28 December | Works as before |
+| 0.26beta | 29 December | Opening and editing changed no entry. Large headings invisible in the editor, fixed in 0.27beta |
+| 0.28beta | 29 December | Files match, no open faults |
+| 0.29beta | 29 December | 165 of 165 files match; guests do not see the Add/Edit link on seven kinds of page |
+| 0.91beta | 29 December | 165 of 165 files match. Ten entries of 500 to 2,500 characters with many images showed the three editor faults fixed in 0.92beta |
+| 0.92beta | 29 December | 165 of 165 files match; the entries open. The new buttons were not tried there. The maintainer confirmed that the plugin works on a phone |
+
+Still untested in any version since 0.23beta: Safari, screen readers, MySQL, input methods for Chinese and similar, and pasting from a real Word window.
+
+## 29 December 2026: 0.92beta
+
+Tested with real key presses on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 and Chromium.
+
+| Check | Result |
+|---|---|
+| Alignment of paragraphs, headings, table cells and Arabic text; undo, HTML view, saving and the public page | Passed |
+| Inline images at the start, middle and end of a line, several on one line, and in a list | Passed |
+| No empty lines after inserting images; empty lines typed on purpose stay | Passed |
+| Note about unsupported HTML appears and disappears; saved entries open unchanged and without a note | Passed |
+| Visual editor in Chromium and Firefox; security, language, layout, date and removal checks; PHP tools | Passed |
+
+Not tested: Safari, phones and screen readers.
+
+## 29 December 2026: 0.91beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 and Chromium.
+
+| Check | Result |
+|---|---|
+| All four date formats save and appear on the journal | Passed |
+| Short month names in all seven languages; English in a language without a translation | Passed |
+| Version order: 0.29beta before 0.91beta before 1.0.0 | Passed |
+| Security, language, editor, layout, date and removal checks and the PHP tools | Passed |
+
+The visual editor is unchanged since 0.28beta. Not tested: Safari, phones and screen readers.
+
+## 29 December 2026: 0.29beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 and Chromium.
+
+| Check | Result |
+|---|---|
+| Add/Edit link once, at the top right, on journal, entry, home and album pages, 1280 and 375 pixels wide | Passed |
+| Shown to webmasters and administrators; not to guests or other signed-in users | Passed |
+| On an entry's page the link opens that entry on the right page of the Entries tab | Passed |
+| Modus and Bootstrap Darkroom | Passed |
+| Security, language, editor, layout and removal checks and the PHP tools | Passed |
+
+The visual editor is unchanged since 0.28beta. Not tested: Safari, phones and screen readers.
+
+## 29 December 2026: 0.28beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6.
+
+| Check | Result |
+|---|---|
+| 92 checks of the visual editor, now including selecting, changing and removing linked photos, in Chromium and Firefox 162 | Passed |
+| Texts on the journal, entry, home and album pages with changed settings: only settings, entries and translated navigation labels | Passed |
+| Security, language, date, editor, inline image, layout and removal checks and the PHP tools, in Chromium | Passed |
+
+Not tested: Safari, phones and screen readers.
+
+## 29 December 2026: 0.27beta
+
+Checking 0.26beta on the live gallery showed that large headings were invisible in the visual editor: Piwigo hides h2 on its administration pages. Only the stylesheet, version number and documentation changed since 0.26beta.
+
+| Check | Result |
+|---|---|
+| Every kind of supported element is visible in the visual editor, light and dark | Passed |
+| 71 checks of the visual editor in Chromium and Firefox 162 | Passed |
+
+The other checks from 0.26beta were not repeated.
+
+## 29 December 2026: 0.26beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6, in Chromium and Firefox 162.
+
+| Check | Result |
+|---|---|
+| Ten entries from the live gallery opened in the visual editor: no change; one typed letter changes only that letter | Passed in both browsers |
+| 70 checks of the visual editor: formatting, lists, tables, code, links, images, pasting, undo, HTML view, limits and saving | Passed in both browsers |
+| HTML with scripts does not run in the visual editor | Passed in both browsers |
+| Security, language, date, editor, inline image, layout and removal checks from 0.25beta and the PHP tools, in Chromium | Passed |
+
+Not tested: Safari, phones and screen readers.
+
+## 29 December 2026: 0.25beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 and Chromium.
+
+| Check | Result |
+|---|---|
+| Clean install shows the journal only on its own page | Passed |
+| Home page and album pages hidden, above and below in different combinations | Passed |
+| 1 to 999 entries on the journal page, 1 to 5 on home and album pages, values outside refused | Passed |
+| Update over 0.24beta keeps the number of entries and the placement | Passed |
+| Security, language, date, editor, inline image and removal checks and the PHP tools | Passed |
+
+Not tested: Firefox, Safari and phones.
+
+## 28 December 2026: 0.24beta
+
+Only the layout of the source code, the license texts and the version number changed since 0.23beta.
+
+| Check | Result |
+|---|---|
+| Syntax tree of all 11 PHP files and editor.js compared with 0.23beta | Identical, apart from the version number |
+| Security, language, date, editor, inline image and removal checks on Piwigo 16.5.0, PHP 8.3.6 and Chromium | Passed |
+| Update over the installed 0.23beta: entries and settings kept | Passed |
+| 0.23beta installed on the prerelease Piwigo 17.0.0RC2: the same checks | Passed |
+
+Not tested: Firefox, Safari, phones, and a gallery upgraded from Piwigo 16 to 17.
+
+## 28 December 2026: 0.23beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 and Chromium.
+
+| Check | Result |
+|---|---|
+| Update from 0.06-beta.22: old folder deleted, new folder uploaded and activated; entries, images, settings and menu position taken over, no missing plugin listed | Passed |
+| Old folder still present, active or inactive: activation is refused with an explanation, gallery keeps working | Passed |
+| Clean install, and removal with and without erasure | Passed |
+| Version order in Piwigo's own comparison, including 0.06-beta.22 before 0.23beta before 1.0.1 | Passed |
+| Security, language, date, editor and inline image checks and the PHP tools | Passed |
+
+Not tested: Firefox, Safari and phones.
+
+## 28 December 2026: 0.06-beta.22
+
+Only the author line changed since beta.21. The plugin list, the journal and the three administration pages were opened on the disposable Piwigo 16.5.0 gallery, and the three PHP tools pass.
+
+## 28 December 2026: 0.06-beta.21
+
+Only the plugin details changed since beta.20. On the disposable Piwigo 16.5.0 gallery, the plugin list shows the new description in all seven languages, the GitHub links and the contact address, and the journal and its three administration pages open. The three PHP tools pass.
+
+## 28 December 2026: 0.06-beta.20
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 and Chromium.
+
+| Check | Result |
+|---|---|
+| Dates in English [UK] on the journal, entry, home, settings and entries pages are British; other languages keep Piwigo's date text | Passed |
+| A 64-pixel inline image keeps its size at 1100 and 375 pixels; a large one is still limited | Passed |
+| Security, language, date, editor and inline image checks and the three PHP tools | Passed |
+
+Beta.19 was also installed on the live gallery (Piwigo 16.5.0, PHP 8.4.29) after a complete erase: no entries, images or settings were left behind, and ten new entries displayed correctly at 1280 and 375 pixels.
+
+Not tested: Firefox, Safari and phones.
+
+## 28 December 2026: 0.06-beta.19
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6.
+
+| Check | Result |
+|---|---|
+| Guest and account in each of the seven languages: journal, settings, editor and removal pages fully translated | Passed |
+| Swedish, German, Dutch and Italian galleries: Piwigo's own words stay translated, other journal texts are English | Passed |
+| Portuguese (Brazil) and Spanish (Mexico) use the main translation; Piwigo's Brazilian words stay | Passed |
+| Security checks and `check-package.php`, `test-helpers.php`, `test-languages.php` | Passed |
+
+Layout code did not change since beta.18. Not tested: Firefox, Safari and phones.
+
+## 28 December 2026: 0.06-beta.18
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6, in Chromium.
+
+| Check | Result |
+|---|---|
+| Guest and account in each of the 13 languages: journal, settings, editor and removal pages fully translated | Passed |
+| Spanish (Mexico) uses Spanish; Italian, without a translation, keeps Piwigo's words and shows English otherwise | Passed |
+| Arabic: journal and administration run right to left at 1100 and 375 pixels, nothing wider than the screen | Passed |
+| Editor, inline image, date and security checks from earlier betas | Passed |
+| `check-package.php`, `test-helpers.php`, `test-languages.php` | Passed |
+
+The translations were not reviewed by native speakers. Not tested: Firefox, Safari and phones.
+
+## 28 December 2026: 0.06-beta.17
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6.
+
+| Check | Result |
+|---|---|
+| Guest and account language checks from beta.14, now with Portuguese | Passed |
+| Account in Dutch, without a plugin translation: Piwigo's menu and the shared words stay Dutch, other plugin texts are English | Passed; failed in beta.16 |
+| Security checks and `check-package.php`, `test-helpers.php`, `test-languages.php` | Passed |
+
+Not tested: Firefox, Safari and phones.
+
+## 28 December 2026: 0.06-beta.16
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6.
+
+| Check | Result |
+|---|---|
+| Erase with cleanup: tables, settings, menu order entry and `_data/gjallarblog` gone; other menu positions unchanged | Passed |
+| Erase without cleanup: menu order entry and empty folder stay | Passed |
+| Keep data, box ticked: entries, images, settings and menu position stay | Passed |
+| Erase with an unknown file in `_data/gjallarblog`: file kept, clear message | Passed |
+| Security checks and `check-package.php`, `test-helpers.php`, `test-languages.php` | Passed |
+
+Public pages were not retested because their code did not change since beta.15. Not tested: Firefox, Safari and phones.
+
+## 28 December 2026: 0.06-beta.15
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6, in Chromium at 1100 and 375 pixels wide, with the themes for Piwigo 16 that were updated in 2026.
+
+| Theme | Result |
+|---|---|
+| Bootstrap Darkroom, Modus | List, entry and home page fit both widths; menu link present |
+| Smart Pocket | Same, plus an iPhone profile that gets it as the separate mobile theme: list, entry, home page and menu link |
+| Elegant, Luciano Amodio, Pure autumn, Piwigo's default theme | Desktop passed, journal beside the menu. These themes are not made for phones and are wider than the screen with or without the journal |
+| Sauna Cedar | Not tested, source not available |
+
+The security, language, editor, date and package checks from beta.14 were repeated and passed. Not tested: Firefox, Safari, real phones and the live gallery.
+
+## 28 December 2026: 0.06-beta.14
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 and Bootstrap Darkroom 2.4.4.
+
+| Check | Result |
+|---|---|
+| Guest pages follow the browser language when it is active in Piwigo: English, Swedish, German, Danish, Norwegian, Spanish | Passed |
+| Default language Swedish: Swedish journal by default, English journal for English (US) and French visitors | Passed |
+| Account in each of the six languages: settings, editor and removal pages fully translated | Passed |
+| Date and time checks from beta.13 and the security checks | Passed |
+| `check-package.php`, `test-helpers.php`, `test-languages.php` | Passed |
+
+Not tested: Firefox, Safari, phones and the live gallery.
+
+## 28 December 2026: 0.06-beta.13
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 (Europe/Stockholm) and MariaDB 11.4, in Chromium.
+
+| Check | Result |
+|---|---|
+| Separate date and time: saving unchanged, summer late evening, several typed forms, invalid and future times, preview, 12-hour and 24-hour, Swedish | Passed |
+| Editor, large photo, inline image and table checks from earlier betas | Passed |
+| Security checks, extended with invalid times | Passed |
+| `check-package.php`, `test-helpers.php`, `test-languages.php` | Passed |
+
+Not tested: Firefox, Safari, phones and the live gallery. `tools/test-usability.py` was updated for the new fields but not run, because it needs the maintainer's local galleries.
+
+## 28 December 2026: 0.06-beta.12
+
+Only `posts.css`, the version number and documentation changed since beta.11, so the editor, upload and security checks were not repeated.
+
+| Check, Chromium with Bootstrap Darkroom 2.4.4 | Result |
+|---|---|
+| Long code lines and a long unbroken string wrap at 1100 and 375 pixels wide, with no scrollbar and indentation kept | Passed |
+| Table checks from beta.11 | Passed |
+| `check-package.php` | Passed |
+
+Not tested: Firefox, Safari and phones.
+
+## 28 December 2026: 0.06-beta.11
+
+Tested on the same disposable gallery as beta.10, in Chromium. Both faults were found in test entries on the live gallery, which ran beta.8.
+
+| Check | Result |
+|---|---|
+| Nine-column table, including a code cell, at 1100 and 375 pixels wide: no broken words, scrolls sideways at 375 | Passed |
+| Image uploaded mid-sentence, then set to inline, back to its own row and to inline again; also after a preview | Passed |
+| Images between paragraphs, at paragraph edges, in bold text and beside edited or loose text | Passed |
+| Large photo checks from beta.10 and editor checks from beta.9 | Passed |
+| `check-package.php`, `test-helpers.php`, `test-languages.php` | Passed |
+
+Not tested: Firefox, Safari, phones and the live gallery.
+
+## 28 December 2026: 0.06-beta.10
+
+Tested on a disposable Piwigo 16.5.0 gallery with Bootstrap Darkroom 2.4.4, PHP 8.3.6 and `post_max_size` 8 MB, in Chromium.
+
+| Check | Result |
+|---|---|
+| 20-megapixel JPEG, PNG and WebP, a 13,000-pixel panorama and a small file with too many pixels are shrunk to 2560 pixels and inserted | Passed |
+| Rotated phone photo ends upright; transparent PNG stays transparent | Passed |
+| 16-megapixel JPEG within the limits is sent byte for byte | Passed |
+| Pasted 20-megapixel photo | Passed |
+| Unreadable or unshrinkable files give a clear message and are not sent | Passed |
+| Editor checks from beta.9 | 14 of 14 passed |
+| `check-package.php`, `test-helpers.php`, `test-languages.php` | Passed |
+
+Not tested: Firefox, Safari, phones and the live gallery. The beta.9 security checks were not repeated because no server code changed apart from the version number and texts.
+
+## 28 December 2026: 0.06-beta.9
+
+Tested as the built package on disposable Piwigo 16.5.0 galleries with MariaDB 11.4 (UTC) and PHP set to Europe/Stockholm.
+
+| Check | Environment | Result |
+|---|---|---|
+| Security checks: permissions, CSRF tokens, SQL input, uploads, script injection | PHP 8.3.6 | 115 of 115 passed |
+| Same security checks | PHP 8.6.1 | All passed up to the image upload checks, which could not run without GD |
+| Same security checks on beta.7 and beta.8 | PHP 8.3.6 | 102 of 115 passed; all 13 failures were the missing-image crash that exposes server paths |
+| Editor checks in Chromium | PHP 8.3.6, Bootstrap Darkroom 2.4.4 | 14 of 14 passed |
+| Space between breadcrumb bar and journal, 1100 px wide | Bootstrap Darkroom 2.4.4 | 160 px in beta.8, 20 px in beta.9 |
+| Upgrade from beta.8 | PHP 8.3.6 | Entries and settings unchanged |
+| Removal with erasure, including a leftover temporary file and an unexpected file | PHP 8.3.6 | Passed |
+| Gallery with the plugin active but no mbstring | PHP 8.6.1 | Gallery stays available |
+| `check-package.php`, `test-helpers.php`, `test-languages.php` | PHP 8.3.6 | Passed |
+
+Not tested: the live gallery, PHP 8.4 and 8.5, Piwigo 15 and 17, and ExtendedDescription. `tools/test-usability.py` was not run because it needs the maintainer's local galleries.
+
+## 27 December 2026: why beta.3 to beta.7 had no visible effect
+
+The live gallery served beta.7's static files (`posts.css`, `template/menubar_gjallarblog_bootstrap.tpl`), but `/blog` still rendered `Home</a>GjallarBlog` and `<dt><a>`. Of the 0.06-beta.2 to beta.7 packages, only the first beta.2 build (`gjallarblog-0.06-beta.2-before-ui-fixes.zip`) produces both. All packages used a fixed 1980-01-01 file time.
+
+Reproduced on PHP 8.3.6 with OPcache on, using the plugin PHP, Bootstrap Darkroom's breadcrumb code and Piwigo's Smarty, with the database stubbed: extracting beta.7 over beta.2 kept the beta.2 output; changing only the file times gave the beta.7 output. OPcache on the live server was not inspected directly. This replaces the explanation in the next section, which assumed that beta.6 was running.
+
+Beta.8, extracted over beta.2 in the same setup, renders `li.nav-item > a.nav-link` and a linked breadcrumb. A full Piwigo installation and the live gallery have not been tested with beta.8.
+
+## 27 December 2026 source review
+
+The checkout reviewed was `f4ed66e06d390ae391e8302e0044a86e6e4fbde5`, matching the current GitHub `main` commit on this date. The working tree was clean at the start of review. Beta.6 was uploaded and confirmed active on the live gallery. The compiled-template purge succeeded, but the public menu remained `<dt><a>` with computed weight 700 and the breadcrumb remained `Home</a>GjallarBlog`. Bootstrap Darkroom calls `str_replace($l_sep, ... , $title)` during breadcrumb cleanup, which strips a configured separator. Piwigo 16.5.0 `get_themeconf()` reads a Smarty variable, which is not reliable during `blockmanager_apply`; beta.7 selects from the active user theme ID instead and uses `&#160;` for the separator. Beta.7 is not tagged or published. Existing release tags and prior ZIPs remain untouched.
+
+The repository contains 499 tracked files. The package builder takes the plugin subtree plus `LICENSE`, `NOTICE.md`, `README.md` and `CHANGELOG.md`; it does not take `tools/`, `docs/`, local evidence or gallery infrastructure. It excludes the unused `rss.png` and rejects symlinks. No dependency manifest or lockfile is present. The sole bundled library is HTMLPurifier **4.19.1**, matching [upstream's latest release](https://github.com/ezyang/htmlpurifier/releases) as of this review.
+
+Fresh local checks:
+
+| Check | Environment | Result |
+|---|---|---|
+| `php tools/check-package.php` | PHP 8.4.28 CLI | PASS: required files, metadata, storage, template references, CSS and 57 PHP syntax checks |
+| `php tools/test-helpers.php` | PHP 8.4.28 CLI; `mbstring` and `gd` unavailable in this CLI installation | BLOCKED before checks: `mb_check_encoding()` is undefined; 0 helper checks ran |
+| `php tools/test-release-version.php` | PHP 8.4.28 CLI | PASS: 25 version syntax cases |
+| `node --check plugins/gjallarblog/editor.js` | Node.js 24.22.3 | PASS |
+| `php tools/test-versioning.php` | PHP 8.4.28 CLI | BLOCKED: this checkout has no Piwigo core (`include/common.inc.php`) or disposable gallery |
+| Piwigo integration/usability matrix | — | NOT RUN: no local Piwigo, database or disposable test infrastructure is available |
+| `python tools/build-package.py --force` | Python 3.14.11, PHP 8.4.28 CLI | PASS: built 484 files under one `gjallarblog/` root; package validation and ZIP integrity passed; SHA-256 `c30cd7a1c54d7a83b4ff415df3111e0a37e4001679021ef46beec1fdc3aa364b` |
+
+PHP 8.4.28 is behind the official 8.4.29 security patch. The PHP team lists 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 as current security releases. PHP 8.6.1 fixes Apache-module use-after-free and memory-corruption issues plus a core temporary-file exhaustion issue; no corresponding plugin source change was indicated by this review. See the [official release notice](https://www.php.net/news/2026-12-17-1/php-8-2-37-php-8-3-38-php-8-4-29-php-8-5-14-and-php-8-6-1-released) and [8.6 changelog](https://www.php.net/ChangeLog-8.php). Piwigo **16.5.0** is the latest stable release and includes 16 security fixes; the live target runs Piwigo 16.5.0 with PHP 8.4.29. **17.0.0RC2** is the current prerelease and requires PHP 8.2 or newer. See the [16.5.0 release notes](https://piwigo.org/release-16.5.0) and [Piwigo news](https://piwigo.org/news). A Piwigo 17 RC2 forward-compatibility check remains separate from the current stable target. Piwigo 15.7.0/16.4.0 results below are historical and do not establish current security status.
+
+The authenticated administration environment reports Piwigo **16.5.0**, PHP **8.4.29**, MariaDB **11.4.14**, and GD **2.3.3**. Before installation, Piwigo reported 18 installed extensions, 3 activated, and no GjallarBlog. The user completed a backup with the Piwigo Backup plugin and downloaded it to `backups-of-test-site_gallert.conram.com/` inside the project scope. The database gzip archive decompressed successfully and each of the four unique file ZIP parts passed integrity checks. A second copy of file part 3 is byte-identical to the first; both are preserved. No restore was attempted.
+
+After the user placed the unpacked beta.2 folder under Piwigo's `plugins/` directory, Piwigo recognized GjallarBlog **0.06-beta.2** in the deactivated list. It was activated through Administration → Plugins. The current theme is Bootstrap Darkroom; Modus is also active, but was not separately rendered during this check. Five identifiable trial posts, each under 250 words, were published. The public home page displayed journal entries before albums, and the GjallarBlog menu link opened the journal. With the current three-entries-per-page setting, the journal showed three posts on page 1 and two on page 2. A trial entry rendered an existing “Ajas & Truls” photo using its gallery image URL; no image was uploaded, changed or deleted. Rich text, internal navigation, Unicode (including four-byte emoji), dates, page links and the dark theme layout rendered successfully. Album pages were configured Hidden and showed no journal block during browsing. The test did not exercise the editor's Insert image file-upload control or removal/uninstall behavior; existing gallery data was left intact.
+
+The source review covered installation and update hooks, permission and CSRF checks, editor upload/insertion, sanitization and media delivery, navigation, removal, and retention. The beta.3 live pass found a combined-CSS cache issue that was not visible from local syntax checks. The image refinement's uploaded-file insertion control and image-list layout controls still need direct live interaction testing; the existing-image URL embed only validates rendered media in an article.
+
+### Follow-up UI review
+
+The live Bootstrap Darkroom markup showed that the blog-list breadcrumb ended in plain text, unlike the linked GjallarBlog crumb on a single-entry page. The menu link was wrapped in a `<dt>` and computed as bold (700) while neighboring theme menu links used 400. Beta.3 introduced the matching breadcrumb structure and a menu anchor class to restore normal inherited theme typography. The editor date help says that the native date/time control follows the browser locale for 12-hour or 24-hour display; the gallery timezone remains the publication timezone. The Configuration date format controls the date printed on entries and does not change the native picker.
+
+The blog and single-entry pages both have a 120 px-high theme container above `#content`; this gap is part of the rendered theme layout, not the plugin's journal margin. The live markup does not establish whether that region reserves space for a header image. No global theme setting was changed. The menu's horizontal placement is managed under **Configuration → Menus** by ordering the Blog block alongside Albums and Discover. A user who wants it out of the top bar can hide or reposition it there while leaving **GjallarBlog → Settings → Show journal link** enabled.
+
+After beta.3 upload, the plugin list showed version 0.06-beta.3 active. The public menu's `<dt>` was inside the theme's `<ul class="navbar-nav">`; the built-in links use `<li class="nav-item"><a class="nav-link">`. Beta.6 was installed and the Piwigo plugin manager reported version 0.06-beta.6 active. After the compiled-template purge, the public menu still rendered as `<dt><a>` at weight 700, and the breadcrumb DOM still showed no separator. Beta.7 reads Piwigo's active user theme ID for the Bootstrap Darkroom template and uses an encoded nonbreaking breadcrumb separator. Piwigo's [combined CSS guidance](https://github.com/Piwigo/Piwigo/wiki/Technical-changes-in-Piwigo-2.6) explains the retained beta.4 CSS version parameter.
+
+The public journal's page 1 showed three entries and its Page 2 link opened the remaining two. Breadcrumb links and each entry's “Open entry” link lead to readable single-entry pages; the single-entry page provides a return-to-journal link and adjacent-entry navigation where available. The list and single-entry content use the active Bootstrap Darkroom font stack and color palette. A 500-word draft/preview check remains pending. Beta.7 has not yet been uploaded or live-tested.
+
+### Live menu and layout settings observed
+
+- **GjallarBlog → Settings → Show journal link:** enabled. This exposes the journal link in Piwigo's menu; Piwigo menu visibility settings still apply.
+- **Configuration → Menus → Blog (`mbGjallarblog`):** visible (not marked Hide). Its order is controlled with the other menu blocks.
+- **Gallery home:** `Before content`; entries appear before the home title/albums. `Hidden` or `After content` are alternatives.
+- **Album pages:** `Hidden`; set `Before content` or `After content` to show the journal entries on album pages.
+- **Entries per page:** `3`; controls full journal pagination and the number of recent entries shown on home/album pages.
+- **Journal identity:** name `GjallarBlog`, description `Notes from the gallery`; the active theme supplies typography and colors.
+- **Date/time picker (replaced in beta.13):** the browser locale chooses 12-hour or 24-hour picker display. The plugin's **Date format** only affects published entry dates.
+
+## Historical beta.1 validation
+
+Source version: **0.06-beta.1** (validated 22 October 2026 and merged into GitHub `main` on 23 October). It has no release tag or published package. This validation covers the menu, entry-number, Restore, recent-entry and date-format updates. All six Piwigo/PHP matrix combinations passed 51 integration, 30 helper and 84 usability/security checks per combination. Piwigo 15.7.0 and 16.4.0 each passed 57 version comparison/autoupdate checks, including the upgrade from 0.06-beta. A disposable removal lifecycle check confirmed Restore and reinstall preserve posts, settings and images, while explicit erase removes them after the plugin folder is gone. Earlier version results follow below in release order; raw test output and local gallery infrastructure are omitted from GitHub.
 
 | Piwigo | PHP | Database | Result |
 |---|---|---|---|

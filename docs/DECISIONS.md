@@ -1,0 +1,72 @@
+# Decision log
+
+What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The [changelog](../CHANGELOG.md) lists the resulting changes, [validation](VALIDATION.md) the tests and [build history](BUILDS.md) every package.
+
+## Identity, license and versions
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-10-20 | Continue Evil_Blog by EvilKant as a separate plugin with its own name, folder, settings and tables. Keep the original Git history and credits. | The original is not maintained. Separate storage means that neither plugin can damage the other's entries. |
+| 2026-10-20 | No automatic migration from Evil_Blog. | No real legacy database was available for testing. See [migration assessment](LEGACY-MIGRATION.md). |
+| 2026-10-21 | Two-part version numbers, starting at 0.03-alpha.1. | Owner's preference. 0.01 would have sorted before the published 0.1.0 alphas. Replaced on 2026-12-28. |
+| 2026-12-28 | Write the name as GjallarBlog everywhere, including the plugin folder. Database tables, configuration key, CSS classes and PHP names stay lowercase. | One spelling for users, without converting any data. Costs older installations a one-time folder change. |
+| 2026-12-28 | Short versions: 0.06-beta.22 is followed by 0.23beta. | The old numbers were hard to read. |
+| 2026-12-28 | GPL version 2 or later instead of version 3. | Same license as Piwigo. The owner confirmed being the author of the earlier contributions, including those under the name SecCon, so no other consent was needed. |
+| 2026-12-28 | The plugin card names only the current author, with links to GitHub and a contact address. EvilKant is credited in NOTICE.md and README.md. | Questions should reach the person who maintains the plugin. |
+| 2026-12-28 | Ship the approved logo unchanged, at the top of the settings. | Owner's decision. |
+| 2026-12-29 | Skip 0.30 to 0.90. The first full release is 1.0.0; everything before it is a beta or release candidate. | The number should show that the release is near. This replaces the plan to start at 1.0.1. |
+| 2026-12-29 | Keep only the latest local build. This log, the build history and Git replace the old packages. | Too many files. |
+
+## Journal and placement
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-10-21 | No RSS feed of its own; the old address redirects to Piwigo's feed. | RSS belongs to Piwigo. |
+| 2026-10-21 | Uninstalling keeps entries, images and settings. Erasing needs a webmaster and a typed confirmation. | Nobody should lose a journal by accident. |
+| 2026-12-27 | The menu entry and journal follow the active Piwigo theme, without styling of their own. | The journal should look like part of the gallery. |
+| 2026-12-28 | One journal per gallery. Categories may come in a later version; several separate blogs will not. | Categories cover the need with much less complexity. |
+| 2026-12-28 | Offer removal of the menu entry and the data folder on the Removal tab. | An uninstall should be able to leave nothing behind. |
+| 2026-12-29 | New installations show the journal only on its own page. | Out of the box, the plugin must not disturb the site's album hierarchy. Users try other placements themselves. |
+| 2026-12-29 | 1 to 999 entries on the journal page, 1 to 5 on home and album pages, as separate settings. | The earlier limit of five made sense only beside albums. |
+| 2026-12-29 | No fixed visitor texts that belong in the settings, such as "Gallery journal". Translated navigation labels stay. | The gallery owner decides what the journal is called. |
+| 2026-12-29 | One Add/Edit link per page, for administrators only. | One per entry would clutter the page. On phones it sits at the left; not worth changing. |
+
+## Languages, dates and times
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-28 | Use the language selected in Piwigo; no language setting of its own. | Piwigo already has one. |
+| 2026-12-28 | Where a translation is missing, load nothing instead of the English file. | Plugin texts override Piwigo's own words in the whole gallery. |
+| 2026-12-28 | Remove the unfinished languages inherited from Evil_Blog. | They were incomplete and not used. |
+| 2026-12-28 | Support only the most spoken languages: English, Chinese, Spanish, Arabic, French, Portuguese and Russian. | The owner asked for the ten most spoken; Piwigo supports seven of them. Swedish, German, Danish, Norwegian, Dutch and a separate Brazilian Portuguese existed only in 0.06-beta.18 and are kept in [archive](archive/languages-0.06-beta.18/). |
+| 2026-12-28 | Separate fields for date and time. The time is typed, in 24-hour or 12-hour format. | The browser's combined picker was awkward and followed the browser, not the gallery. |
+| 2026-12-29 | Date and time settings only choose how dates are written. No timezone setting and no free format field. | The language follows Piwigo and the time follows the server. A second timezone could disagree with the gallery. |
+
+## Editor and images
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-10-21 | Filter all entries through an HTML allowlist with the bundled HTML Purifier. | Entries are HTML, and scripts or foreign styles must not reach visitors. |
+| 2026-12-28 | Shrink large photos in the browser before upload, to at most 2560 pixels. | Phone photos exceed common upload limits. The other option was to refuse them with a message. |
+| 2026-12-28 | Wrap long lines in code blocks. | The owner does not want scrollbars. |
+| 2026-12-29 | Do not use the FCK Editor plugin. | It bundles CKEditor 3.5.2 from 2011, which is older than known security fixes. |
+| 2026-12-29 | Postpone support for EditorPlus, Piwigo's current editor plugin. | It removes CSS classes, which the journal needs for images and alignment, and does not load on plugin pages. |
+| 2026-12-29 | Write an own visual editor, without third-party code, and say above it why it exists. | Piwigo has no editor of its own. Standard Piwigo tools are preferred where they exist, so this can change when EditorPlus fits. |
+| 2026-12-29 | A click in the editor selects an image and never follows a link. | Authors expect to edit what they click. |
+| 2026-12-29 | Add alignment, but no text flow around images, colours or fonts. | Wrapped text breaks easily on narrow screens; colours and fonts belong to the theme. |
+| 2026-12-29 | Editing on a phone is not a goal. | It works on the owner's phone, but journals are written at a desk. |
+
+## Development and publishing
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-27 | Work with local files. The owner uploads and checks each build on the live gallery. | GitHub follows later, on the owner's word. |
+| 2026-12-27 | Packages carry their build time. | A fixed file time of 1980 made the server's PHP cache keep running beta.2, so beta.3 to beta.7 had no visible effect. |
+| 2026-12-28 | Lay out the source by Piwigo's coding guidelines, in a build without other changes. | Readable source for the Piwigo team's review, and a comparison that proves nothing else changed. |
+| 2026-12-28 | Publish on piwigo.org/ext as a ZIP, not from Git. | The site expects the plugin in the root of a repository; ours is in a subfolder. |
+
+## Open
+
+- The version number for piwigo.org. 1.0.0 is suggested, not decided. That build also needs the extension number in its Plugin URI.
+- Pushing to GitHub. The link in `main.inc.php` must then change to `plugins/GjallarBlog`, because GitHub paths are case-sensitive.
+- Showing the time on public pages, and a review of the translations by fluent readers.

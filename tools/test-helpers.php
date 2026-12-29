@@ -2,7 +2,7 @@
 // Isolated helper tests: no gallery/database is loaded.
 define('PHPWG_ROOT_PATH', './');
 function bad_request($message) { throw new InvalidArgumentException($message); }
-$pluginRoot = $argv[1] ?? dirname(__DIR__).'/plugins/gjallarblog';
+$pluginRoot = $argv[1] ?? dirname(__DIR__).'/plugins/GjallarBlog';
 require $pluginRoot.'/include/functions.inc.php';
 $checks = 0;
 function verify($ok, $message) { global $checks; if (!$ok) throw new RuntimeException($message); ++$checks; }
@@ -13,27 +13,40 @@ foreach ([0, -1, '01', '1 OR 1=1', '2147483648', [], null, '1.0'] as $id) {
 }
 verify(gjallarblog_settings('broken') === gjallarblog_defaults(), 'Malformed configuration fallback');
 verify(gjallarblog_settings(serialize((object) ['blog_name'=>'wrong'])) === gjallarblog_defaults(), 'Objects are not configuration arrays');
-$settings = gjallarblog_settings(['blog_name'=>str_repeat('北', 100), 'posts_per_page'=>999, 'show_number'=>true]);
+$settings = gjallarblog_settings(['blog_name'=>str_repeat('北', 100), 'posts_per_page'=>999, 'recent_entries'=>9, 'show_number'=>true]);
 verify(mb_check_encoding($settings['blog_name'], 'UTF-8') && mb_strlen($settings['blog_name'],'UTF-8') <= 255, 'UTF-8 truncation remains valid');
-verify($settings['posts_per_page'] === 5, 'Page size bounded to five');
-verify($settings['show_number'] === false, 'Legacy entry-number setting is always hidden');
+verify($settings['posts_per_page'] === 999 && $settings['recent_entries'] === 5, 'Only the latest entries are bounded to five');
+verify(gjallarblog_settings(['posts_per_page'=>4])['recent_entries'] === 4, 'One number of older versions applies to both settings');
+verify(gjallarblog_settings(['home_display'=>'before'])['home_display'] === 'before' && gjallarblog_defaults()['home_display'] === 'hidden', 'New galleries start with the journal page only');
+verify(!isset($settings['show_number']), 'The old entry-number setting is dropped');
 verify($settings['date_format'] === 'j F Y', 'Unsupported legacy date format falls back to localized default');
 verify(gjallarblog_escape('<script>"&') === '&lt;script&gt;&quot;&amp;', 'HTML context escaped');
 verify(gjallarblog_plain_title('<H2>News</H2> &amp; notes') === 'News & notes', 'Title formatting is removed while text and entities are preserved');
-verify(gjallarblog_xml_escape("A\x01B\tC") === "AB\tC", 'Invalid XML controls removed');
-verify(gjallarblog_xml_escape("北 🌄 & <") === '北 🌄 &amp; &lt;', 'Unicode XML preserved');
 verify(count(gjallarblog_page_links(50000, 100000)) <= 9, 'Pagination memory bounded');
 verify(gjallarblog_page_links(1, 1) === [1], 'Single page navigation');
 verify(gjallarblog_parse_post_date('2000-02-29T12:34') === '2000-02-29 12:34:00', 'Parse historical date using gallery timezone');
 verify(gjallarblog_parse_post_date('2023-02-29T12:34') === false, 'Reject impossible calendar date');
 verify(gjallarblog_parse_post_date(date('Y-m-d\\TH:i', time()+86400)) === false, 'Reject future publication time');
 verify(gjallarblog_parse_post_date(['2020-01-01T12:00']) === false, 'Reject array-shaped publication date');
+foreach (['14:30'=>'14:30','1430'=>'14:30','9.05'=>'09:05','00:00'=>'00:00','2:30 PM'=>'14:30','12 am'=>'00:00','12:15 p.m.'=>'12:15'] as $typed=>$time) {
+    verify(gjallarblog_parse_time((string)$typed) === $time, "Read typed time $typed");
+}
+foreach (['24:00','12:60','13:00 PM','0:30 AM','14','noon',"14:30\n<b>",'',['14:30']] as $typed) verify(gjallarblog_parse_time($typed) === false, 'Reject invalid time');
+verify(gjallarblog_parse_time('2:30','12') === false && gjallarblog_parse_time('14:30','12') === '14:30', 'With the 12-hour clock, an hour that could be AM or PM needs it');
+verify(gjallarblog_settings(['time_format'=>'x'])['time_format'] === '24' && gjallarblog_settings(['time_format'=>'12'])['time_format'] === '12', 'Time format falls back to 24-hour');
 verify(str_contains(gjallarblog_sanitize_html('<figure class="gb-image gb-image--center gb-image--medium"><img src="index.php?/blog/media/'.str_repeat('a',32).'.png" alt="Ship"><figcaption>Caption</figcaption></figure>'), '<figure class="gb-image gb-image--center gb-image--medium">'), 'Allow controlled image layout classes and captions');
 verify(!str_contains(gjallarblog_sanitize_html('<figure class="gb-image dangerous"><img src="x" alt="a"></figure>'), 'dangerous'), 'Strip unapproved image layout classes');
-$_POST['field'] = "\xff";
-try { gjallarblog_post_string('field', 100); throw new RuntimeException('Invalid UTF-8 accepted'); }
-catch (InvalidArgumentException $e) { ++$checks; }
-$_POST['field'] = ['array'];
-try { gjallarblog_post_string('field', 100); throw new RuntimeException('Array accepted'); }
-catch (InvalidArgumentException $e) { ++$checks; }
+function l10n($text, ...$values) { return vsprintf($text, $values); }
+$_POST['field'] = "\xff"; $inputErrors = [];
+verify(gjallarblog_input('field', 'Field', 100, $inputErrors) === '' && isset($inputErrors['field']), 'Reject invalid UTF-8');
+$_POST['field'] = ['array']; $inputErrors = [];
+verify(gjallarblog_input('field', 'Field', 100, $inputErrors) === '' && isset($inputErrors['field']), 'Reject array-shaped text');
+$limit = gjallarblog_upload_limit();
+verify($limit > 0 && $limit <= 10*1024*1024, 'Upload limit stays within the plugin maximum');
+function format_date($date, $show) { return 'Piwigo date'; }
+$user = ['language'=>'en_UK'];
+verify(gjallarblog_date(mktime(12, 0, 0, 10, 22, 2026)) === '22 October 2026', 'British date in English [UK]');
+$user = ['language'=>'fr_FR'];
+verify(gjallarblog_date(time()) === 'Piwigo date', 'Other languages use the date text of Piwigo');
+verify(gjallarblog_date(mktime(12, 0, 0, 10, 22, 2026), 'Y-m-d') === '2026-10-22', 'Fixed date formats do not depend on the language');
 echo "PASS: $checks helper checks on PHP ".PHP_VERSION."\n";

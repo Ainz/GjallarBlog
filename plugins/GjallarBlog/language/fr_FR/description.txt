@@ -1,0 +1,1 @@
+Un journal pour votre galerie, avec photos, mises en page et son propre lien dans le menu.

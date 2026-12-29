@@ -1,9 +1,16 @@
-Gjallarblog **0.06-beta.1** refines the beta settings and public navigation. It removes custom menu markup/styling and public entry-number labels, clarifies Restore versus deletion, limits recent entries to five, and offers three date formats with a current example and reference link. The beta also supports historical publication dates in gallery time, image paste/upload with safe re-encoding, captions, alternative text, size and placement controls, previous/next entry navigation, simplified naming and title cleanup. The editor defaults to centered block images without text wrapping; left/right block and inline placements are available. It retains theme-aware image styling and safe formatting help for headings, rules, quotations and code. Uploads use PNG, JPEG or WebP, require GD with WebP support, and are bounded by file size and pixel count. Future publication dates are rejected.
+GjallarBlog **0.92beta** is a journal for Piwigo galleries: news and stories with pictures, on a page of its own or beside the albums.
 
-**Publication status:** this source version was merged into GitHub `main` on 23 October 2026. It has not been tagged or published as a GitHub release, and no downloadable 0.06-beta.1 package is attached. The latest packaged release remains 0.04-alpha.1.
+- Write in a visual editor with headings, lists, tables, quotes, code, links, images and text alignment. The HTML source is one click away.
+- Paste or upload PNG, JPEG and WebP images. Large photos are shrunk in the browser first.
+- Date entries back in time, in the format you choose.
+- The journal follows the gallery's theme and language: English, Chinese, Spanish, Arabic, French, Portuguese and Russian.
+- New installations show the journal only on its own page. You can add the latest entries above or below the albums.
+- Removing the plugin keeps entries, images and settings unless a webmaster chooses to erase them.
 
-The release also groups settings into journal identity, layout and placement, entry details, and site navigation. One plain-text Journal name now labels the menu link, journal heading and return links. Choose Hidden, Before content or After content separately for home and album pages; ordering remains in Piwigo’s menu manager. Removal has its own tab and explains that Restore preserves journal content. Journal RSS links are removed; the old feed address redirects to Piwigo’s core feed. Public journal styles inherit theme colors and keep layout rules scoped to Gjallarblog; custom themes may still need CSS adjustments.
+**Status:** test version, not published on GitHub or piwigo.org. It runs on the maintainer's gallery with Piwigo 16.5.0 and PHP 8.4.29. [Validation](VALIDATION.md) lists the tests and what was not tested.
 
-Settings → Plugin removal shows live entry and image counts and requires confirmation. Data is kept by default. A webmaster can explicitly erase entries, images and settings by typing Gjallarblog. The screen verifies that the plugin directory is gone before erasing data or claiming success. Piwigo deactivation, uninstall and plugin-manager deletion preserve data for reinstalling.
+**Updating:** from 0.23beta or later, upload the new folder over the old one. From 0.06-beta.22 or earlier, including the published alphas, follow the one-time folder change in the README.
 
-No 0.06-beta.1 ZIP or checksum is published as a GitHub release. A local test archive can be built with `python tools/build-package.py`; it does not create a tag or publish a release. Piwigo's built-in update checker discovers revisions through the Extension Manager, so an update notification requires a registered extension and published revision. Existing display choices migrate to equivalent placement values. See README and validation documentation for tested combinations and limitations.
+**Limits:** one journal without categories, no drafts or future dates, at most 10,000 characters of HTML per entry, no text flow around images, no colours, fonts or video.
+
+The [changelog](../CHANGELOG.md) lists all changes since the last published package, 0.04-alpha.1.

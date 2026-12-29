@@ -2,7 +2,7 @@
 import urllib.request, urllib.parse, urllib.error, http.cookiejar, json, pathlib, sys, re, struct, zlib, binascii, uuid
 sys.stdout.reconfigure(encoding='utf-8')
 root=pathlib.Path(__file__).resolve().parents[1]
-plugin=root/'plugins'/'gjallarblog'
+plugin=root/'plugins'/'GjallarBlog'
 port=int(sys.argv[1]); fixture=sys.argv[2]
 assert port in range(8089,8095)
 base=f'http://127.0.0.1:{port}/'
@@ -16,7 +16,7 @@ def request(path, data=None, authenticated=True):
     except urllib.error.HTTPError as error: response=error
     return response.status,response.read().decode('utf-8'),response.geturl()
 def upload_file(path, fields, name, content, mime):
-    boundary='----Gjallarblog'+uuid.uuid4().hex
+    boundary='----GjallarBlog'+uuid.uuid4().hex
     pieces=[]
     for key,value in fields.items():
         pieces += [f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode()]
@@ -38,31 +38,31 @@ def page(path,data=None):
     return request(path,data)
 api({'method':'pwg.session.login','username':cred['username'],'password':cred['password']})
 token=api({'method':'pwg.session.getStatus'})['pwg_token']
-manage='admin.php?page=plugin-gjallarblog-manage'
-config='admin.php?page=plugin-gjallarblog-config'
+manage='admin.php?page=plugin-GjallarBlog-manage'
+config='admin.php?page=plugin-GjallarBlog-config'
 def create(title,body):
-    status,html,url=page(manage,{'submit_post':'1','post_header':title,'post_textarea':body,'post_date':'2020-01-02T12:00'})
+    status,html,url=page(manage,{'submit_post':'1','post_header':title,'post_textarea':body,'post_date':'2020-01-02','post_time':'12:00'})
     check(status==200 and 'edit=' in url,'Create redirects to the saved entry')
     ident=urllib.parse.parse_qs(urllib.parse.urlparse(url).query)['edit'][0];ids.append(ident);return ident,html,url
-settings={'posts_per_page':'3','blog_name':'Journal 🌄 北','blog_description':'é'*255,'date_format':'j F Y','show_date':'on','show_menu':'on','home_display':'hidden','album_display':'hidden'}
+settings={'posts_per_page':'3','recent_entries':'3','blog_name':'Journal 🌄 北','blog_description':'é'*255,'date_format':'j F Y','time_format':'24','show_date':'on','show_menu':'on','home_display':'hidden','album_display':'hidden'}
 try:
     status,html,url=page(config,settings)
     check(status==200 and 'Settings saved.' in html,'Unicode journal name saves with feedback')
-    check('id="gb-page-size" name="posts_per_page" min="1" max="5"' in html,'Recent-entry count is visibly capped at five')
-    check('Choose 1 to 5 entries.' in html and 'above the home-page title and albums' in html and 'below the album content' in html,'Placement help explains page order and five-entry scrolling limit')
-    check('Localized: 22 October 2026' in html and 'ISO: 2026-10-22' in html and 'Day/month/year: 22/10/2026' in html,'Date selector offers three concise common formats')
-    check('Current setting:' in html and 'target="_blank" rel="noopener noreferrer"' in html and 'https://www.php.net/manual/en/datetime.format.php' in html,'Date help shows current output and opens the format reference safely in a new tab')
+    check('name="posts_per_page" min="1" max="999"' in html and 'name="recent_entries" min="1" max="5"' in html,'The latest entries are visibly capped at five, the journal page is not')
+    check('Choose Hidden for both' in html and 'at every album level' in html,'Placement help explains the journal page and the independent choices')
+    check('Month in words: 22 October 2026' in html and 'Short month: 22-Oct-2026' in html and 'ISO: 2026-10-22' in html and 'Day/month/year: 22/10/2026' in html,'Date selector offers four concise common formats')
+    check('These settings only choose how dates and times are written.' in html and 'datetime.format.php' not in html,'Date help says what the settings do and offers no unusable format reference')
     journal_html=page('?/blog')[1]
     check(journal_html.count('Journal 🌄 北')>=2,'One journal name appears in both heading and menu navigation')
     check('<dt><a href="' in journal_html and 'gjallarblog-menu-item' not in journal_html,'Journal menu link uses the same theme-native markup as other menu items')
-    check('menu.css' not in (plugin/'main.inc.php').read_text(encoding='utf-8') and not (plugin/'menu.css').exists(),'No Gjallarblog-specific menu styling overrides theme settings')
+    check('menu.css' not in (plugin/'main.inc.php').read_text(encoding='utf-8') and not (plugin/'menu.css').exists(),'No GjallarBlog-specific menu styling overrides theme settings')
     quoted="Journal ' \" & <tag> \\ 🌄"
     status,html,url=page(config,{**settings,'blog_name':quoted})
     import html as html_lib
     expected="Journal ' \" &  \\ 🌄"
     check(status==200 and expected in html_lib.unescape(html) and '<tag>' not in html,'Quoted settings survive while title markup is removed')
     page(config,settings)
-    for field in ['blog_name','blog_description','date_format','posts_per_page']:
+    for field in ['blog_name','blog_description','date_format','time_format','posts_per_page']:
         malformed={k:v for k,v in settings.items() if k!=field}
         malformed[field+'[]']='array'
         check(page(config,malformed)[0]==400,'Reject array-shaped '+field)
@@ -78,7 +78,7 @@ try:
     bad={**settings,'blog_name':'é'*256,'blog_description':'Preserve this description'}
     status,html,url=page(config,bad)
     check(status==400 and 'Preserve this description' in html and 'aria-invalid="true"' in html,'Settings character limit returns field errors and retains other input')
-    for key,value in [('blog_name',''),('date_format',''),('date_format','Y-m-d H:i:s'),('posts_per_page','0'),('posts_per_page','6'),('posts_per_page','101'),('posts_per_page','1 OR 1=1'),('blog_name','Null\x00byte')]:
+    for key,value in [('blog_name',''),('date_format',''),('time_format',''),('time_format','13'),('date_format','Y-m-d H:i:s'),('posts_per_page','0'),('posts_per_page','1000'),('recent_entries','0'),('recent_entries','6'),('posts_per_page','1 OR 1=1'),('blog_name','Null\x00byte')]:
         check(page(config,{**settings,key:value})[0]==400,'Reject invalid setting '+key+' '+repr(value[:16]))
     status,html,url=page(config,{**settings,'show_date[]':'on'})
     check(status==400,'Reject array-shaped checkbox')
@@ -101,9 +101,9 @@ try:
     check('<h2>Section</h2>' in formatted_public and '<h3>Subsection</h3>' in formatted_public and '<hr' in formatted_public and '<blockquote>' in formatted_public and '<code>safe_snippet()</code>' in formatted_public and '<pre><code>' in formatted_public,'Keep headings, separators, quotations and inline/block code formatting')
     check('gb-image--center' in formatted_public and '<figcaption>Test caption</figcaption>' in formatted_public,'Preserve safe image placement classes and captions')
     check('&lt;script&gt;alert(1)&lt;/script&gt;' in formatted_public and '<script>alert(1)</script>' not in formatted_public,'Render escaped code literally without executing markup')
-    check('Preview shows sanitized content without saving it' in html and 'drafts are not available' not in html,'Formatting help explains preview without obsolete draft status text')
-    check('datetime-local' in html and 'gallery timezone' in html and 'future dates are not supported' in html,'Date control explains local gallery time and historical use')
-    invalid_date={'submit_post':'1','post_header':'Future date','post_textarea':'<p>Not saved.</p>','post_date':'2999-01-01T12:00'}
+    check('Preview shows filtered content without saving it' in html and 'drafts are not available' not in html,'Formatting help explains preview without obsolete draft status text')
+    check('type="date"' in html and 'Publication time' in html and 'Gallery timezone:' in html and 'future dates are not supported' in html,'Date control explains local gallery time and historical use')
+    invalid_date={'submit_post':'1','post_header':'Future date','post_textarea':'<p>Not saved.</p>','post_date':'2999-01-01','post_time':'12:00'}
     check(page(manage,invalid_date)[0]==400,'Reject future-dated entries')
     no_file={ 'pwg_token':token,'upload_image':'1' }
     status,body,url=request(manage,no_file)
@@ -133,11 +133,11 @@ try:
     next_public=page('?/blog/id/'+ids[0])[1]
     check('rel="next"' in next_public and 'Next entry' in next_public,'Single-entry navigation links to the next chronological entry')
     check('class="gb-shortcut"' in html and 'role="tab"' not in html,'Admin shortcuts look like buttons and are not tabs')
-    removal=request('admin.php?page=plugin-gjallarblog-remove')[1]
+    removal=request('admin.php?page=plugin-GjallarBlog-remove')[1]
     check('Piwigo Restore uninstalls and reactivates the plugin' in removal and 'Review before removing' in removal and 'preserves entries, images and settings during Restore' in removal,'Removal has its own tab and explains Restore and permanent data removal separately')
     check('Plugin removal' not in request(config)[1] and 'Removal' in removal,'Removal controls are separated from Settings')
     count_before=len(ids)
-    status,html,url=page(manage,{'preview':'1','post_header':'Preview only','post_textarea':malicious,'post_date':'2020-01-02T12:00'})
+    status,html,url=page(manage,{'preview':'1','post_header':'Preview only','post_textarea':malicious,'post_date':'2020-01-02','post_time':'12:00'})
     check(status==200 and 'sandbox=""' in html and 'Preview — not published' in html,'Preview is sandboxed and retains form data')
     check('Preview only' not in page('?/blog')[1],'Preview does not publish')
     for size in [9998,9999,10000]:
@@ -151,7 +151,7 @@ try:
     first=ids[0]
     ordered_ids=sorted(ids,key=int,reverse=True)
     expected_edit_page=ordered_ids.index(first)//3+1
-    status,html,url=page(manage+'&npage=2',{'edit_post_id':first,'edit_post_header':'Edited oldest','edit_post_text':'<p>Changed.</p>','edit_post_date':'2020-01-02T12:00'})
+    status,html,url=page(manage+'&npage=2',{'edit_post_id':first,'edit_post_header':'Edited oldest','edit_post_text':'<p>Changed.</p>','edit_post_date':'2020-01-02','edit_post_time':'12:00'})
     page_match=re.search(r'[?&]npage=(\d+)',url)
     check(status==200 and page_match and int(page_match.group(1))==expected_edit_page and f'edit={first}' in url,'Editing returns to actual page and opens the edited entry')
     check('Entry updated.' in html,'Redirect displays one-time success message')
@@ -166,7 +166,7 @@ try:
     check('aria-current="page"' in home and 'aria-label="Page 1"' in home,'Pagination exposes current page and useful names')
 finally:
     for ident in ids: page(manage,{'del':ident,'confirm_delete':'1'})
-    page(config,{'posts_per_page':'3','blog_name':'Field notes','menu_label':'Journal','blog_description':'Alpha compatibility','date_format':'j F Y','show_date':'on','show_menu':'on','home_display':'hidden','album_display':'hidden','show_on_main_page':'on'})
+    page(config,{'posts_per_page':'3','recent_entries':'3','blog_name':'Field notes','menu_label':'Journal','blog_description':'Alpha compatibility','date_format':'j F Y','time_format':'24','show_date':'on','show_menu':'on','home_display':'hidden','album_display':'hidden','show_on_main_page':'on'})
 out=root/'docs/test-evidence'/f'{fixture}-usability.txt'
 out.write_text('\n'.join('PASS: '+x for x in checks)+f'\nTotal: {len(checks)} checks\n',encoding='utf-8',newline='\n')
 print(f'PASS: {len(checks)} usability/security checks on {fixture}')
