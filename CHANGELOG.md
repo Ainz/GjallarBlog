@@ -2,6 +2,23 @@
 
 The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository.
 
+## 0.94beta — 2026-12-30
+
+- Remove the link "Open entry" below entries that are shown in full. A link appears there only when an entry was shortened to an excerpt. The title still leads to the entry's own page.
+- Call the first date format "Long month", to match "Short month".
+- Separate the links at the top of each tab with vertical bars.
+
+## 0.93beta — 2026-12-30
+
+- Show excerpts instead of full entries where entries are listed, if you turn this on under Layout. An excerpt has the first image and the first words of the entry; you choose how many, from 10 to 500. The link below it says "Read more" in the visitor's language, or a text of your own.
+- Divide the settings between two tabs, Layout and Options. The tabs are now Entries, Layout, Options and Removal. Each has a short introduction and links to its sections, and saving one leaves the settings of the other alone.
+- Move the logo above the page title, at half its size. Beside it, a bar that opens and closes shows the version, the author and links.
+- Add German, Indonesian and Japanese, which makes ten languages.
+- Reserve the space of images while they load, so that the page no longer jumps, and load images further down only when they are needed.
+- Mark gaps in the page numbers: 1 2 3 4 … 8. A gap of one page shows that page.
+- Keep Piwigo's menu from covering the top of the plugin's pages on a phone.
+- Name the author, helpers, license and credits at the top of the main file, and the copyright and license in the plugin's other files.
+
 ## 0.92beta — 2026-12-29
 
 - Align text to the left, centre or right with three new buttons, in paragraphs, headings and table cells.

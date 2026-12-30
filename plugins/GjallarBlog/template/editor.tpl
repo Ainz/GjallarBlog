@@ -1,3 +1,4 @@
+{* GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
   <div class="gb-editor" data-gb-editor data-upload-limit="{$GB_UPLOAD_LIMIT}"
     data-image-action-label="{'Edit image %s'|translate|escape}"
     data-image-edit-message="{'Editing image %s.'|translate|escape}"

@@ -1,3 +1,7 @@
+/*
+ * GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+ * License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
+ */
 /* flow-root places the journal beside a floating side menu; min-width lets it shrink where the theme lays out the page with flexbox. */
 .gjallarblog-journal { display:flow-root; box-sizing:border-box; min-width:0; max-width:min(1080px,100%); margin:20px auto; padding:24px; text-align:start; color:inherit; overflow-wrap:anywhere; }
 .gjallarblog-heading { display:flex; justify-content:space-between; gap:24px; align-items:center; border-bottom:1px solid #8886; padding-bottom:20px; margin-bottom:20px; }
@@ -32,7 +36,7 @@
 .gjallarblog-post .post_description figure.gb-image--left { margin-left:0; margin-right:auto; }
 .gjallarblog-post .post_description figure.gb-image--right { margin-left:auto; margin-right:0; }
 .gjallarblog-post .post_description figure.gb-image figcaption { margin-top:.45em; color:inherit; opacity:.78; font-size:.9em; line-height:1.45; }
-.gjallarblog-post .post_description img.gb-image--inline { display:inline-block; width:auto; max-width:min(12em,40%); height:auto; margin:0 .25em; vertical-align:middle; }
+.gjallarblog-post .post_description img.gb-image--inline { display:inline-block; max-width:min(12em,40%); height:auto; margin:0 .25em; vertical-align:middle; }
 .gjallarblog-post .post_description blockquote { margin:1em 0; padding:.25em 1em; border-inline-start:3px solid currentColor; opacity:.9; }
 .gjallarblog-post .post_description code { color:inherit; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; padding:.1em .3em; border-radius:3px; background:rgba(127,127,127,.12); overflow-wrap:anywhere; }
 .gjallarblog-post .post_description pre { max-width:100%; margin:1em 0; overflow:visible; white-space:pre-wrap; overflow-wrap:anywhere; color:inherit; padding:.85em 1em; border:1px solid #8886; border-radius:4px; background:rgba(127,127,127,.08); }

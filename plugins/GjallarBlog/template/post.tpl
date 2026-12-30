@@ -1,3 +1,4 @@
+{* GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
 <article class="gjallarblog-journal gjallarblog-post gjallarblog-single">
   {if $GB_EDIT_LINK}{include file=$GB_EDIT_LINK_TEMPLATE}{/if}
   {if $show_date}<div class="gjallarblog-meta">{$row.date|escape:'html':'UTF-8'}</div>{/if}

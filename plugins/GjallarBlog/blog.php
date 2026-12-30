@@ -1,4 +1,7 @@
 <?php
+// GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+// License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
+
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 $settings = $page['gjallarblog'];
 [$count] = pwg_db_fetch_row(gjallarblog_query('SELECT COUNT(*) FROM ' . Gjallarblog_Table));
@@ -27,8 +30,15 @@ while ($row = pwg_db_fetch_assoc($result))
     {
         $row['header'] = get_user_language_desc($row['header']);
     }
-    $row['text'] = gjallarblog_render_body($row['text']);
-    $row['open_label'] = l10n('Open entry: %s', $row['header']);
+    $text = gjallarblog_render_body($row['text']);
+    $excerpt = $settings['excerpts'] ? gjallarblog_excerpt($text, $settings['excerpt_words']) : null;
+    $row['text'] = gjallarblog_add_image_sizes($excerpt ?? $text, !$rows);
+    // Only a shortened entry gets a link below it; the title always leads to the entry's own page.
+    $row['more'] = '';
+    if ($excerpt !== null)
+    {
+        $row['more'] = $settings['more_label'] !== '' ? $settings['more_label'] : l10n('Read more');
+    }
     $rows[] = $row;
 }
 if (!$embedded)

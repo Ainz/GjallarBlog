@@ -1,18 +1,18 @@
 # GjallarBlog
 
-A journal plugin for Piwigo, maintained by Ainz and derived from **Evil_Blog by EvilKant**, with contributions from Piwigo translators. The original Git history is preserved.
+A journal plugin for Piwigo, developed and maintained by Rikard Malmborg (Ainz) and derived from **Evil_Blog by EvilKant**, with contributions from Piwigo translators. The original Git history is preserved.
 
-**Release status:** 0.92beta is the current local test version. It has a visual editor for writing entries. The latest published package is 0.04-alpha.1. The [changelog](CHANGELOG.md) describes every version.
+**Release status:** 0.94beta is the current local test version. It has excerpts, ten languages and settings on two tabs. The latest published package is 0.04-alpha.1. The [changelog](CHANGELOG.md) describes every version.
 
 ## Installation
 
-1. For normal installation, download the latest published package from [Releases](https://github.com/Ainz/piwigo/releases). Version 0.92beta is a local test version and is not published.
+1. For normal installation, download the latest published package from [Releases](https://github.com/Ainz/piwigo/releases). Version 0.94beta is a local test version and is not published.
 2. Extract its single `GjallarBlog/` directory into your gallery's `plugins/` directory. Use this release ZIP rather than GitHub's source archive.
 3. In Piwigo Administration → Plugins, install and activate **GjallarBlog**.
-4. Open the plugin settings and configure the journal name, description and layout. The journal always has its own page. You can also show the latest one to five entries above or below the albums, separately for the home page and for album pages.
+4. Set the journal name and description on the Options tab, and what is shown where on the Layout tab. The journal always has its own page. You can also show the latest one to five entries above or below the albums, separately for the home page and for album pages.
 5. Create entries using the plugin's Entries tab. The journal is available at `?/blog`. RSS belongs to Piwigo; the plugin has no separate feed link.
 
-The Blog menu block uses Piwigo's menu manager. Reorder or hide it in Administration → Configuration → Menus. One plain-text Journal name controls the menu item, journal heading and entry return links; the active theme styles those labels. Use Settings → Site navigation to show or hide the link, and the menu manager to position it. Removal options have a separate tab.
+The Blog menu block uses Piwigo's menu manager. Reorder or hide it in Administration → Configuration → Menus. One plain-text Journal name controls the menu item, journal heading and entry return links; the active theme styles those labels. Use Options → Menu link to show or hide the link, and the menu manager to position it. Removal options have a separate tab.
 
 ## Repository layout
 
@@ -48,13 +48,15 @@ Entries are written in a visual editor that shows the text as the journal does. 
 
 Piwigo itself comes without a text editor, so the plugin has its own, written for GjallarBlog without third-party code. It offers only formatting that the journal keeps when saving: there are no fonts or colours, and text does not flow around images. HTML that the journal does not support is listed below the editor before you save. Opening an entry never changes it, and pasted text is reduced to the supported formatting. Without JavaScript the plain HTML field remains.
 
+Where entries are listed, the journal shows them in full. On the Layout tab you can choose excerpts instead: the first image and the first 10 to 500 words, with a link to the entry. Tables and further images are left out, and entries that are short enough are shown in full, without a link. The title always leads to the entry's own page. In Chinese and Japanese, two characters count as one word. The link says "Read more" in the visitor's language unless you enter a text of your own.
+
 Administrators see an **Add/Edit** link at the top right of the journal, which opens the Entries tab. On the page of a single entry it opens that entry.
 
 **Preview** shows filtered content without saving it; **Publish entry** and **Save changes** make entries public immediately. Drafts are not available. A browser warning helps prevent accidental navigation away from changed forms.
 
 Successful saves return to the saved entry on its actual list page. Deletion has a separate confirmation checkbox and names the entry in the browser confirmation.
 
-Entries support a gallery-timezone publication date for historical republishing; future dates are rejected. The date and the time have separate fields; the time is typed in the 24-hour or 12-hour format chosen under Settings. Images can be pasted from the clipboard or selected as files. Supported PNG, JPEG and WebP uploads are bounded, decoded and re-encoded to remove embedded metadata, then stored separately from post markup. The editor first shrinks images above the server's file limit, 16 megapixels or 12,000 pixels on a side to at most 2560 pixels on the longest side; the original is not kept in the journal. The beta.19 candidate retains beta.2's immediate image insertion with a centred block by default; use its image-list control to open layout options only when you want to change placement, size, alternative text or caption. Images do not wrap text unless inline placement is selected. Media is served through a Piwigo route. Uploads require GD with WebP support.
+Entries support a gallery-timezone publication date for historical republishing; future dates are rejected. The date and the time have separate fields; the time is typed in the 24-hour or 12-hour format chosen on the Layout tab. Images can be pasted from the clipboard or selected as files. Supported PNG, JPEG and WebP uploads are bounded, decoded and re-encoded to remove embedded metadata, then stored separately from post markup. The editor first shrinks images above the server's file limit, 16 megapixels or 12,000 pixels on a side to at most 2560 pixels on the longest side; the original is not kept in the journal. The beta.19 candidate retains beta.2's immediate image insertion with a centred block by default; use its image-list control to open layout options only when you want to change placement, size, alternative text or caption. Images do not wrap text unless inline placement is selected. Media is served through a Piwigo route. Uploads require GD with WebP support.
 
 ## Upgrading from 0.06-beta.22 or earlier
 
@@ -64,7 +66,7 @@ The plugin folder has a new name, so Piwigo sees a new plugin. Do this once:
 2. Upload the folder `GjallarBlog/` to `plugins/`.
 3. Activate GjallarBlog in Administration → Plugins, on the Deactivated tab.
 
-Entries, images, settings and the position in the menu are taken over. The image folder is renamed to `_data/GjallarBlog/`. The database tables keep their names. Later versions can be uploaded over the existing folder.
+Entries, images, settings and the position in the menu are taken over. The image folder is renamed to `_data/GjallarBlog/`. The database tables keep their names. Later versions can be uploaded over the existing folder. After an update from 0.92beta or earlier, the file `template/config.tpl` stays behind; it is not used and may be deleted.
 
 ## Upgrading from alpha.1
 
@@ -74,7 +76,7 @@ Back up the database and existing plugin folder, replace `plugins/GjallarBlog/` 
 
 - No automatic Evil_Blog migration. Old storage is neither changed nor removed. See [migration assessment](docs/LEGACY-MIGRATION.md).
 - Existing development tables are not automatically converted between character sets; install into a fresh GjallarBlog table for beta evaluation.
-- English, Chinese (simplified), Spanish, Arabic, French, Portuguese and Russian are complete; all except English are awaiting review by fluent readers. The journal follows the visitor's active Piwigo language and shows English when there is no translation, except for words that Piwigo itself translates. To add a language, add it to `gjallarblog_languages()` in `include/functions.inc.php`, copy `language/en_UK/`, name the copy after the Piwigo language code, such as `de_DE`, and translate the right-hand texts in `plugin.lang.php`. Add the code to `tools/test-languages.php` so that missing texts are reported.
+- English, Chinese (simplified), Spanish, Arabic, French, Portuguese, Russian, German, Indonesian and Japanese are complete; all except English are awaiting review by fluent readers. The journal follows the visitor's active Piwigo language and shows English when there is no translation, except for words that Piwigo itself translates. To add a language, add it to `gjallarblog_languages()` in `include/functions.inc.php`, copy `language/en_UK/`, name the copy after the Piwigo language code, such as `it_IT`, and translate the right-hand texts in `plugin.lang.php`. Add the code to `tools/test-languages.php` so that missing texts are reported.
 - Themes evaluated: Modus and Bootstrap Darkroom. Journal styles inherit theme colors and use scoped layout rules; custom themes may need local CSS adjustments and have not all been tested.
 - The date selector offers four formats: 22 October 2026, 22-Oct-2026, 2026-10-22 and 22/10/2026. Month names follow Piwigo's language, and the time is that of the gallery server.
 - The former `?/blog/feed` redirects to Piwigo’s core `feed.php`. Journal entries are not added to the core photo feed. Piwigo’s standard feed navigation and access rules apply; hiding its menu link alone does not disable its feed endpoint.

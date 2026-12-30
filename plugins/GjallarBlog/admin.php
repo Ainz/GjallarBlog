@@ -1,4 +1,7 @@
 <?php
+// GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+// License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
+
 // Check whether we are indeed included by Piwigo.
 if (!defined('PHPWG_ROOT_PATH'))
 {
@@ -12,7 +15,12 @@ include_once PHPWG_ROOT_PATH . 'admin/include/tabsheet.class.php';
 
 $page['tab'] = isset($_GET['tab']) ? $_GET['tab'] : 'manage';
 
-if (!in_array($page['tab'], ['manage', 'config', 'remove'], true))
+// Up to 0.92beta, Layout and Options were one tab named Settings.
+if ($page['tab'] === 'config')
+{
+    $page['tab'] = 'layout';
+}
+if (!in_array($page['tab'], ['manage', 'layout', 'options', 'remove'], true))
 {
     bad_request('Unknown blog tab');
 }
@@ -23,7 +31,8 @@ if (!gjallarblog_requirements_met())
         'GjallarBlog needs the PHP extension mbstring. The journal is switched off until the server has it.';
     return;
 }
-include Gjallarblog_PATH . $page['tab'] . '.inc.php';
+$settingsTab = in_array($page['tab'], ['layout', 'options'], true);
+include Gjallarblog_PATH . ($settingsTab ? 'config' : $page['tab']) . '.inc.php';
 if (!empty($gbRemovalComplete))
 {
     return;
@@ -54,11 +63,14 @@ $template->func_combine_css([
 
 $tabsheet = new tabsheet();
 $tabsheet->add('manage', l10n('Entries'), Gjallarblog_Admin . '-manage');
-$tabsheet->add('config', l10n('Settings'), Gjallarblog_Admin . '-config');
+$tabsheet->add('layout', l10n('Layout'), Gjallarblog_Admin . '-layout');
+$tabsheet->add('options', l10n('Options'), Gjallarblog_Admin . '-options');
 if (is_webmaster())
 {
     $tabsheet->add('remove', l10n('Removal'), Gjallarblog_Admin . '-remove');
 }
 $tabsheet->select($page['tab']);
 $tabsheet->assign();
+// The logo and the author information stand above the page title, in the same place on each tab.
+gjallarblog_admin_header();
 ?>

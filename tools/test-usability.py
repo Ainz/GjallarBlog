@@ -50,7 +50,7 @@ try:
     check(status==200 and 'Settings saved.' in html,'Unicode journal name saves with feedback')
     check('name="posts_per_page" min="1" max="999"' in html and 'name="recent_entries" min="1" max="5"' in html,'The latest entries are visibly capped at five, the journal page is not')
     check('Choose Hidden for both' in html and 'at every album level' in html,'Placement help explains the journal page and the independent choices')
-    check('Month in words: 22 October 2026' in html and 'Short month: 22-Oct-2026' in html and 'ISO: 2026-10-22' in html and 'Day/month/year: 22/10/2026' in html,'Date selector offers four concise common formats')
+    check('Long month: 22 October 2026' in html and 'Short month: 22-Oct-2026' in html and 'ISO: 2026-10-22' in html and 'Day/month/year: 22/10/2026' in html,'Date selector offers four concise common formats')
     check('These settings only choose how dates and times are written.' in html and 'datetime.format.php' not in html,'Date help says what the settings do and offers no unusable format reference')
     journal_html=page('?/blog')[1]
     check(journal_html.count('Journal 🌄 北')>=2,'One journal name appears in both heading and menu navigation')

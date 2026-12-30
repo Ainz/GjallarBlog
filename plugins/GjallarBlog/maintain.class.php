@@ -1,4 +1,7 @@
 <?php
+// GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+// License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
+
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 // While the plugin is still active in its old folder, these functions are loaded from there already.
 if (!function_exists('gjallarblog_query'))

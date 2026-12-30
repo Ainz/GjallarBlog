@@ -15,9 +15,41 @@ The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, Mari
 | 0.28beta | 29 December | Files match, no open faults |
 | 0.29beta | 29 December | 165 of 165 files match; guests do not see the Add/Edit link on seven kinds of page |
 | 0.91beta | 29 December | 165 of 165 files match. Ten entries of 500 to 2,500 characters with many images showed the three editor faults fixed in 0.92beta |
+| 0.94beta | 30 December | First upload damaged: twelve files that had become shorter kept the end of their 0.93beta version, and the journal stopped with a parse error in `blog.php`. After deleting the plugin folder on the server and uploading again, 175 of 175 files match, no plugin PHP file fails, and the journal, entries and administration work. Entries and settings were not affected |
+| 0.93beta | 30 December | 161 of 161 files match; all four administration tabs and five journal pages open without errors; settings kept. Excerpts were not turned on there |
 | 0.92beta | 29 December | 165 of 165 files match; the entries open. The new buttons were not tried there. The maintainer confirmed that the plugin works on a phone |
 
 Still untested in any version since 0.23beta: Safari, screen readers, MySQL, input methods for Chinese and similar, and pasting from a real Word window.
+
+## 30 December 2026: 0.94beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 and Chromium.
+
+| Check | Result |
+|---|---|
+| No link below full entries on the journal, home and album pages; "Read more" only below shortened ones, with excerpts on | Passed |
+| All 246 texts in ten languages; the four date formats save and show | Passed |
+| Bars between the links on all four tabs, light and dark, 1280 and 375 pixels, also in Arabic | Passed |
+| Security, languages, placement, dates, removal, Add/Edit link and the PHP tools | Passed |
+
+The visual editor has not changed since 0.93beta. Not tested: Safari, real phones and screen readers.
+
+## 30 December 2026: 0.93beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6, Chromium and Firefox.
+
+| Check | Result |
+|---|---|
+| Layout and Options save only their own settings; unsuitable values are refused; the old Settings address opens Layout | Passed |
+| Excerpts: image, word limit, short entries in full, translated and own link text, HTML in that text shown as text | Passed |
+| Page numbers with gaps; the page keeps its height while images load slowly | Passed |
+| Administration pages in English, German, Indonesian, Japanese, Russian and Arabic, light and dark, 1280 and 375 pixels: logo, bar, contrast, section links, no sideways scrolling (464 checks) | Passed |
+| All 248 texts translated in ten languages; visitors, regional variants and languages without a translation | Passed |
+| Visual editor, 92 checks each in Chromium and Firefox; alignment and inline images; dates | Passed |
+| Security (118 checks), placement, removal, Add/Edit link, PHP tools | Passed |
+| Modus, Bootstrap Darkroom and Elegant | As 0.92beta. Elegant does not adapt to phones by itself |
+
+Not tested: Safari, real phones and screen readers. The new translations have not been read by native speakers.
 
 ## 29 December 2026: 0.92beta
 

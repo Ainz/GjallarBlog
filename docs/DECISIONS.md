@@ -12,6 +12,9 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-28 | Write the name as GjallarBlog everywhere, including the plugin folder. Database tables, configuration key, CSS classes and PHP names stay lowercase. | One spelling for users, without converting any data. Costs older installations a one-time folder change. |
 | 2026-12-28 | Short versions: 0.06-beta.22 is followed by 0.23beta. | The old numbers were hard to read. |
 | 2026-12-28 | GPL version 2 or later instead of version 3. | Same license as Piwigo. The owner confirmed being the author of the earlier contributions, including those under the name SecCon, so no other consent was needed. |
+| 2026-12-30 | Keep GPL version 2 or later. | Confirmed by the owner. Same license as Piwigo, and recipients may choose version 3. |
+| 2026-12-30 | A credit block in `main.inc.php` in every build, a short notice in our other files, none in files from Piwigo or HTML Purifier. | The owner wants author, helpers, license and origins visible in the code. `tools/check-package.php` refuses a build without it. |
+| 2026-12-30 | Name Rikard Malmborg (Ainz) as author, "developed and maintained", not "written by". | The plugin derives from Evil_Blog. |
 | 2026-12-28 | The plugin card names only the current author, with links to GitHub and a contact address. EvilKant is credited in NOTICE.md and README.md. | Questions should reach the person who maintains the plugin. |
 | 2026-12-28 | Ship the approved logo unchanged, at the top of the settings. | Owner's decision. |
 | 2026-12-29 | Skip 0.30 to 0.90. The first full release is 1.0.0; everything before it is a beta or release candidate. | The number should show that the release is near. This replaces the plan to start at 1.0.1. |
@@ -30,6 +33,11 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-29 | 1 to 999 entries on the journal page, 1 to 5 on home and album pages, as separate settings. | The earlier limit of five made sense only beside albums. |
 | 2026-12-29 | No fixed visitor texts that belong in the settings, such as "Gallery journal". Translated navigation labels stay. | The gallery owner decides what the journal is called. |
 | 2026-12-29 | One Add/Edit link per page, for administrators only. | One per entry would clutter the page. On phones it sits at the left; not worth changing. |
+| 2026-12-30 | Excerpts are an option, off by default. The administrator chooses the number of words. | Full entries remain the normal view. |
+| 2026-12-30 | The "Read more" text is translated, and can be replaced in an input box. An empty box means the translation. | The text is too important to be fixed. |
+| 2026-12-30 | No "Open entry" link. A link below an entry appears only when text was cut. | It led to the same text again, and stood beside "Read more" with no clear difference. |
+| 2026-12-30 | Tabs Entries, Layout, Options and Removal, each with an introduction and a row of links. | One Settings tab had become too long. |
+| 2026-12-30 | The logo stands above the page title at 60 pixels and scrolls with the page, with author information in a bar that opens beside it. | Chosen by the owner from pictures; the same idea as on conram.it. |
 
 ## Languages, dates and times
 
@@ -41,6 +49,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-28 | Support only the most spoken languages: English, Chinese, Spanish, Arabic, French, Portuguese and Russian. | The owner asked for the ten most spoken; Piwigo supports seven of them. Swedish, German, Danish, Norwegian, Dutch and a separate Brazilian Portuguese existed only in 0.06-beta.18 and are kept in [archive](archive/languages-0.06-beta.18/). |
 | 2026-12-28 | Separate fields for date and time. The time is typed, in 24-hour or 12-hour format. | The browser's combined picker was awkward and followed the browser, not the gallery. |
 | 2026-12-29 | Date and time settings only choose how dates are written. No timezone setting and no free format field. | The language follows Piwigo and the time follows the server. A second timezone could disagree with the gallery. |
+| 2026-12-30 | Ten languages after all: add Indonesian, German and Japanese. | The next most spoken languages that Piwigo supports. Hindi, Bengali and Urdu cannot be used in Piwigo. |
 
 ## Editor and images
 
@@ -54,6 +63,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-29 | Write an own visual editor, without third-party code, and say above it why it exists. | Piwigo has no editor of its own. Standard Piwigo tools are preferred where they exist, so this can change when EditorPlus fits. |
 | 2026-12-29 | A click in the editor selects an image and never follows a link. | Authors expect to edit what they click. |
 | 2026-12-29 | Add alignment, but no text flow around images, colours or fonts. | Wrapped text breaks easily on narrow screens; colours and fonts belong to the theme. |
+| 2026-12-30 | Add image sizes when a page is shown, not to the stored entry. | Old entries benefit too, and nothing that the author wrote changes. |
 | 2026-12-29 | Editing on a phone is not a goal. | It works on the owner's phone, but journals are written at a desk. |
 
 ## Development and publishing

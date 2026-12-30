@@ -1,4 +1,8 @@
 /*
+ * GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+ * License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
+ */
+/*
  * GjallarBlog: visual editing on top of the HTML text field.
  * The text field stays the only thing that is saved. Opening an entry never writes to it; only an edit does.
  * Undo, the caret and the switch to HTML all use the same idea: the HTML text plus positions in it.

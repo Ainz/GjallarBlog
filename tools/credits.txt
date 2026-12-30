@@ -1,0 +1,17 @@
++---------------------------------------------------------+
+| CONRAM.IT · GjallarBlog {version}
+| A journal plugin for Piwigo (piwigo.org)
+| Based on Evil_Blog by EvilKant
++---------------------------------------------------------+
+| Author:  Rikard Malmborg (Ainz)
+| Code:    Claude (Anthropic)
+| Review:  Additional review and input by ChatGPT (OpenAI)
+| Web:     https://www.conram.it
+| Source:  https://github.com/Ainz/piwigo
+| Contact: dev [at] conram.it
++---------------------------------------------------------+
+| Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+| and contributors, see NOTICE.md
+| License: GNU GPL version 2 or later, as Piwigo
+| HTML Purifier (C) Edward Z. Yang, LGPL 2.1 or later
++---------------------------------------------------------+

@@ -1,4 +1,7 @@
 <?php
+// GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+// License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
+
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 check_status(ACCESS_ADMINISTRATOR);
 $settings = gjallarblog_settings($conf['gjallarblog'] ?? null);
@@ -217,6 +220,12 @@ while ($row = pwg_db_fetch_assoc($result))
     $rows[] = $row;
 }
 gjallarblog_admin_assign([
+    'GB_INTRO' => l10n('Write new entries, and edit or delete the ones you have published.'),
+    'GB_SECTIONS' => [
+        '#new-entry' => l10n('New journal entry'),
+        '#published-entries' => l10n('Published entries'),
+        get_root_url() . 'index.php?/blog' => l10n('Open journal')
+    ],
     'GB_ERRORS' => $errors,
     'GB_PREVIEW' => $preview,
     'GB_UNSAVED' => $unsaved,
@@ -228,7 +237,6 @@ gjallarblog_admin_assign([
     'GB_PAGE_COUNT' => $pages,
     'GB_ADMIN' => Gjallarblog_Admin . '-manage&npage=' . $npage,
     'GB_NEW_OPEN' => $npage === 1 || (!$editingId && $_SERVER['REQUEST_METHOD'] === 'POST'),
-    'GB_JOURNAL' => get_root_url() . 'index.php?/blog',
     'GB_TIME_EXAMPLE' => $settings['time_format'] === '12' ? '2:30 PM' : '14:30',
     'GB_TIMEZONE' => date_default_timezone_get()
 ]);

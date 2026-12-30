@@ -1,9 +1,10 @@
+{* GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
 <h2>GjallarBlog · {'Entries'|translate}</h2>
 <div class="gjallarblog-admin gb-theme-{$GB_ADMIN_THEME}">
-{include file=$GB_ICON_TEMPLATE}  {if $GB_NOTICE}<p class="gb-notice" role="status">{$GB_NOTICE|escape}</p>{/if}
+{include file=$GB_ICON_TEMPLATE}  {include file=$GB_INTRO_TEMPLATE}
+  {if $GB_NOTICE}<p class="gb-notice" role="status">{$GB_NOTICE|escape}</p>{/if}
   {if $GB_ERRORS}<div class="gb-error-summary" role="alert" tabindex="-1"><p>{'Please correct the highlighted fields. Your text has been kept.'|translate}</p><ul>{foreach from=$GB_ERRORS item=error}<li>{$error|escape}</li>{/foreach}</ul></div>{/if}
-  <nav class="gb-shortcuts" aria-label="{'Journal administration'|translate|escape}"><a class="gb-shortcut" href="#published-entries">{'Published entries'|translate}</a><a class="gb-shortcut" href="{$GB_JOURNAL|escape}">{'Open journal'|translate}</a></nav>
-  <details class="gb-new-entry" {if $GB_NEW_OPEN}open{/if}>
+  <details class="gb-new-entry" id="new-entry" {if $GB_NEW_OPEN}open{/if}>
     <summary>{'New journal entry'|translate}</summary>
     <form method="post" action="{$GB_ADMIN|escape}" data-gb-form {if $GB_UNSAVED=='new'}data-gb-unsaved{/if} data-upload-url="{$GB_ADMIN|escape}">
       <input type="hidden" name="pwg_token" value="{$PWG_TOKEN|escape}">
@@ -29,5 +30,5 @@
       </form>
     </details>
   {foreachelse}<p>{'No entries yet.'|translate}</p>{/foreach}
-  {if $GB_PAGE_COUNT>1}<nav class="gjallarblog-pagination" aria-label="{'Entry list pages'|translate|escape}">{foreach from=$GB_PAGES item=p}{if $p==$GB_PAGE}<span aria-current="page" aria-label="{'Page'|translate|escape} {$p}">{$p}</span>{else}<a href="{$GB_ADMIN|regex_replace:'/&npage=[0-9]+/':''|escape}&amp;npage={$p}#published-entries" aria-label="{'Page'|translate|escape} {$p}">{$p}</a>{/if}{/foreach}</nav>{/if}
+  {if $GB_PAGE_COUNT>1}<nav class="gjallarblog-pagination" aria-label="{'Entry list pages'|translate|escape}">{foreach from=$GB_PAGES item=p}{if $p===null}<span class="gb-page-gap">…</span>{elseif $p==$GB_PAGE}<span aria-current="page" aria-label="{'Page'|translate|escape} {$p}">{$p}</span>{else}<a href="{$GB_ADMIN|regex_replace:'/&npage=[0-9]+/':''|escape}&amp;npage={$p}#published-entries" aria-label="{'Page'|translate|escape} {$p}">{$p}</a>{/if}{/foreach}</nav>{/if}
 </div>

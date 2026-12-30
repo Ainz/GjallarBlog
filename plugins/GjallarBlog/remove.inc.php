@@ -1,4 +1,7 @@
 <?php
+// GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+// License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
+
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 check_status(ACCESS_WEBMASTER);
 [$postCount] = pwg_db_fetch_row(gjallarblog_query('SELECT COUNT(*) FROM ' . Gjallarblog_Table));
@@ -141,7 +144,13 @@ gjallarblog_admin_assign([
     'GB_DATA_ACTION' => is_string($mode) ? $mode : 'keep',
     'GB_CLEANUP' => $cleanup,
     'GB_ADMIN' => Gjallarblog_Admin . '-remove',
-    'GB_SETTINGS_URL' => Gjallarblog_Admin . '-config'
+    'GB_SETTINGS_URL' => Gjallarblog_Admin . '-options',
+    'GB_INTRO' => l10n('Remove the plugin from the gallery, and choose whether its entries stay or go.'),
+    'GB_SECTIONS' => [
+        '#before' => l10n('Before you remove'),
+        '#your-data' => l10n('Entries, images and settings'),
+        '#remove' => l10n('Remove plugin')
+    ]
 ]);
 $template->set_filename('gjallarblog_remove', __DIR__ . '/template/remove.tpl');
 $template->assign_var_from_handle('ADMIN_CONTENT', 'gjallarblog_remove');

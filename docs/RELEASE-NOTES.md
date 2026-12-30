@@ -1,9 +1,10 @@
-GjallarBlog **0.92beta** is a journal for Piwigo galleries: news and stories with pictures, on a page of its own or beside the albums.
+GjallarBlog **0.94beta** is a journal for Piwigo galleries: news and stories with pictures, on a page of its own or beside the albums.
 
 - Write in a visual editor with headings, lists, tables, quotes, code, links, images and text alignment. The HTML source is one click away.
 - Paste or upload PNG, JPEG and WebP images. Large photos are shrunk in the browser first.
 - Date entries back in time, in the format you choose.
-- The journal follows the gallery's theme and language: English, Chinese, Spanish, Arabic, French, Portuguese and Russian.
+- The journal follows the gallery's theme and language: English, Chinese, Spanish, Arabic, French, Portuguese, Russian, German, Indonesian and Japanese.
+- Show full entries, or excerpts with a "Read more" link in your own words.
 - New installations show the journal only on its own page. You can add the latest entries above or below the albums.
 - Removing the plugin keeps entries, images and settings unless a webmaster chooses to erase them.
 

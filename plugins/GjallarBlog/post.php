@@ -1,4 +1,7 @@
 <?php
+// GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+// License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
+
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 $id = gjallarblog_id($tokens[2] ?? null);
 $row = pwg_db_fetch_assoc(
@@ -32,7 +35,7 @@ if ($ExDesc['state'] === 'active')
 {
     $row['header'] = get_user_language_desc($row['header']);
 }
-$row['text'] = gjallarblog_render_body($row['text']);
+$row['text'] = gjallarblog_add_image_sizes(gjallarblog_render_body($row['text']), true);
 $page['gjallarblog_canonical'] = get_root_url() . 'index.php?/blog/id/' . $id;
 $page['title'] = gjallarblog_escape($row['header']);
 $page['section_title'] =

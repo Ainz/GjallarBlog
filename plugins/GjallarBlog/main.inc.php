@@ -1,6 +1,6 @@
 <?php
 /*
-Version: 0.92beta
+Version: 0.94beta
 Plugin Name: GjallarBlog
 Plugin URI: https://github.com/Ainz/piwigo/tree/main/plugins/gjallarblog
 Author: Ainz (dev@conram.it)
@@ -8,12 +8,32 @@ Author URI: https://github.com/Ainz/piwigo/tree/main/plugins/gjallarblog
 Description: A journal for your gallery, with photos, layouts and its own menu link.
 Has Settings: true
 */
+
+/*
+ * +---------------------------------------------------------+
+ * | CONRAM.IT · GjallarBlog 0.94beta
+ * | A journal plugin for Piwigo (piwigo.org)
+ * | Based on Evil_Blog by EvilKant
+ * +---------------------------------------------------------+
+ * | Author:  Rikard Malmborg (Ainz)
+ * | Code:    Claude (Anthropic)
+ * | Review:  Additional review and input by ChatGPT (OpenAI)
+ * | Web:     https://www.conram.it
+ * | Source:  https://github.com/Ainz/piwigo
+ * | Contact: dev [at] conram.it
+ * +---------------------------------------------------------+
+ * | Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+ * | and contributors, see NOTICE.md
+ * | License: GNU GPL version 2 or later, as Piwigo
+ * | HTML Purifier (C) Edward Z. Yang, LGPL 2.1 or later
+ * +---------------------------------------------------------+
+ */
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 global $prefixeTable;
 define('Gjallarblog_PATH', PHPWG_PLUGINS_PATH . basename(__DIR__) . '/');
 define('Gjallarblog_Admin', get_root_url() . 'admin.php?page=plugin-' . basename(__DIR__));
 // Used in CSS and JavaScript addresses; tools/check-package.php keeps it equal to the header above.
-define('GJALLARBLOG_VERSION', '0.92beta');
+define('GJALLARBLOG_VERSION', '0.94beta');
 define('Gjallarblog_Table', $prefixeTable . 'gjallarblog');
 define('Gjallarblog_Media_Table', $prefixeTable . 'gjallarblog_media');
 require_once __DIR__ . '/include/functions.inc.php';

@@ -1,4 +1,7 @@
 <?php
+// GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+// License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
+
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 
 const GJALLARBLOG_TITLE_LIMIT = 255;
@@ -6,6 +9,7 @@ const GJALLARBLOG_BODY_LIMIT = 10000;
 const GJALLARBLOG_PAGE_SIZE_LIMIT = 999;
 // Home and album pages show full entries above or below the albums, so only a few.
 const GJALLARBLOG_RECENT_LIMIT = 5;
+const GJALLARBLOG_EXCERPT_LIMIT = 500;
 // The Entries tab holds a complete editor for every entry on the page.
 const GJALLARBLOG_ADMIN_PAGE_LIMIT = 20;
 
@@ -23,6 +27,9 @@ function gjallarblog_defaults()
         'time_format' => '24',
         'menu_label' => 'Blog',
         'show_menu' => true,
+        'excerpts' => false,
+        'excerpt_words' => 60,
+        'more_label' => '',
         'home_display' => 'hidden',
         'album_display' => 'hidden'
     ];
@@ -66,6 +73,14 @@ function gjallarblog_settings($stored)
     {
         $result['time_format'] = $value['time_format'];
     }
+    if (isset($value['more_label']) && is_string($value['more_label']) && mb_check_encoding($value['more_label'], 'UTF-8'))
+    {
+        $result['more_label'] = mb_substr(trim($value['more_label']), 0, 60, 'UTF-8');
+    }
+    if (isset($value['excerpt_words']) && is_scalar($value['excerpt_words']))
+    {
+        $result['excerpt_words'] = max(10, min(GJALLARBLOG_EXCERPT_LIMIT, (int) $value['excerpt_words']));
+    }
     // Up to 0.24beta one number applied to the journal page and to home and album pages.
     $value['recent_entries'] ??= $value['posts_per_page'] ?? null;
     $limits = ['posts_per_page' => GJALLARBLOG_PAGE_SIZE_LIMIT, 'recent_entries' => GJALLARBLOG_RECENT_LIMIT];
@@ -76,7 +91,7 @@ function gjallarblog_settings($stored)
             $result[$key] = max(1, min($limit, (int) $value[$key]));
         }
     }
-    foreach (['show_on_main_page', 'show_on_category_page', 'show_date', 'show_menu'] as $key)
+    foreach (['show_on_main_page', 'show_on_category_page', 'show_date', 'show_menu', 'excerpts'] as $key)
     {
         if (array_key_exists($key, $value))
         {
@@ -111,7 +126,7 @@ function gjallarblog_public_settings($stored)
     $settings = gjallarblog_settings($stored);
     if (gjallarblog_extended_description_active())
     {
-        foreach (['blog_name', 'blog_description'] as $key)
+        foreach (['blog_name', 'blog_description', 'more_label'] as $key)
         {
             $settings[$key] = get_user_language_desc($settings[$key]);
         }
@@ -250,6 +265,145 @@ function gjallarblog_render_body($html)
     return gjallarblog_sanitize_html($html);
 }
 
+/**
+ * Shortens filtered HTML to a number of words, with the first large image on top.
+ * Returns null when the entry is short enough to be shown in full.
+ */
+function gjallarblog_excerpt($html, $limit)
+{
+    $image = '';
+    $isShortened = false;
+    // Take the images on rows of their own out of the text, and tables too. Small images in a line stay.
+    $text = preg_replace_callback(
+        '~<figure\b.*?</figure>|<table\b.*?</table>|(?:<a [^>]*>\s*)?<img (?![^>]*gb-image--inline)[^>]*>(?:\s*</a>)?~s',
+        function ($match) use (&$image, &$isShortened)
+        {
+            if ($image === '' && strpos($match[0], '<table') !== 0 && strpos($match[0], '<img') !== false)
+            {
+                $image = strpos($match[0], '<figure') === 0 ? $match[0] : '<p>' . $match[0] . '</p>';
+            }
+            else
+            {
+                $isShortened = true;
+            }
+            return '';
+        },
+        $html
+    );
+    if ($text === null)
+    {
+        return null;
+    }
+    // Chinese and Japanese are written without spaces; two characters count as one word.
+    $characters = '\p{Han}\p{Hiragana}\p{Katakana}';
+    $word = "~[$characters]{1,2}|[^\s\x{A0}$characters]+~u";
+    $parts = preg_split('~(<[^>]*>)~', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+    $count = 0;
+    $end = null;
+    $open = [];
+    $result = '';
+    foreach ($parts as $part)
+    {
+        if ($part[0] === '<')
+        {
+            if ($end !== null)
+            {
+                continue;
+            }
+            $result .= $part;
+            if (preg_match('~^</~', $part))
+            {
+                array_pop($open);
+            }
+            elseif (substr($part, -2) !== '/>' && preg_match('~^<([a-z0-9]+)~', $part, $tag))
+            {
+                $open[] = $tag[1];
+            }
+            continue;
+        }
+        preg_match_all($word, $part, $found, PREG_OFFSET_CAPTURE);
+        foreach ($found[0] as [$value, $offset])
+        {
+            if (!preg_match('~[\p{L}\p{N}]~u', $value))
+            {
+                continue;
+            }
+            $count++;
+            if ($count === $limit)
+            {
+                $end = $result . substr($part, 0, $offset + strlen($value)) . '…';
+                $closing = array_reverse($open);
+            }
+        }
+        $result .= $end === null ? $part : '';
+    }
+    if ($count > $limit)
+    {
+        return $image . $end . implode('', array_map(fn($tag) => "</$tag>", $closing));
+    }
+    return $isShortened ? $image . $text : null;
+}
+
+/**
+ * Tells the browser the size of each image, so that the text does not move while images load.
+ * Only the output changes, not the stored entry.
+ */
+function gjallarblog_add_image_sizes($html, $isFirst = false)
+{
+    return preg_replace_callback(
+        '~<img ([^>]*?)\s*/?>~',
+        function ($match) use (&$isFirst)
+        {
+            $attributes = $match[1];
+            $hasSize = preg_match('~\bwidth="\d+"~', $attributes) && preg_match('~\bheight="\d+"~', $attributes);
+            if (!$hasSize && !preg_match('~\b(?:width|height)="~', $attributes))
+            {
+                preg_match('~\bsrc="([^"]*)"~', $attributes, $source);
+                $path = gjallarblog_local_image(html_entity_decode($source[1] ?? '', ENT_QUOTES, 'UTF-8'));
+                $size = $path === null ? false : @getimagesize($path);
+                if ($size && $size[0] > 0 && $size[1] > 0)
+                {
+                    $attributes .= ' width="' . $size[0] . '" height="' . $size[1] . '"';
+                    $hasSize = true;
+                }
+            }
+            // The first image on a page is probably visible at once, so it is not delayed.
+            if ($hasSize && !$isFirst)
+            {
+                $attributes .= ' loading="lazy"';
+            }
+            $isFirst = false;
+            return '<img ' . $attributes . ' />';
+        },
+        $html
+    ) ?? $html;
+}
+
+/** The file of an uploaded journal image or a resized gallery photo, or null for any other address. */
+function gjallarblog_local_image($address)
+{
+    $address = preg_replace('~^https?:~', '', $address);
+    $gallery = preg_replace('~^https?:~', '', get_absolute_root_url());
+    if (strpos($address, $gallery) === 0)
+    {
+        $address = substr($address, strlen($gallery));
+    }
+    $address = preg_replace('~^\./~', '', $address);
+    if (preg_match('~^(?:index\.php)?\?/blog/media/([a-f0-9]{32})$~D', $address, $token))
+    {
+        return gjallarblog_media_path($token[1]);
+    }
+    if (!preg_match('~^_data/i/[^?#]+\.(?:jpe?g|png|webp|gif)$~Di', $address))
+    {
+        return null;
+    }
+    $directory = realpath(PHPWG_ROOT_PATH . '_data/i');
+    $path = realpath(PHPWG_ROOT_PATH . rawurldecode($address));
+    return $directory !== false && $path !== false && strpos($path, $directory . DIRECTORY_SEPARATOR) === 0
+        ? $path
+        : null;
+}
+
 function gjallarblog_extended_description_active()
 {
     global $pwg_loaded_plugins;
@@ -260,7 +414,24 @@ function gjallarblog_extended_description_active()
 
 function gjallarblog_page_links($current, $last)
 {
-    return array_values(array_unique(array_merge([1], range(max(1, $current - 3), min($last, $current + 3)), [$last])));
+    // The first, the last and three pages on either side. Null stands for a gap of two or more pages.
+    $numbers = array_merge([1], range(max(1, $current - 3), min($last, $current + 3)), [$last]);
+    $links = [];
+    $previous = 0;
+    foreach (array_unique($numbers) as $number)
+    {
+        if ($number - $previous === 2)
+        {
+            $links[] = $number - 1;
+        }
+        elseif ($number - $previous > 2)
+        {
+            $links[] = null;
+        }
+        $links[] = $number;
+        $previous = $number;
+    }
+    return $links;
 }
 
 function gjallarblog_entry_page($id, $perPage)
@@ -352,6 +523,26 @@ function gjallarblog_flash_redirect($message, $url)
     exit();
 }
 
+/** The logo with the version, author and links beside it, shown above the title of the administration page. */
+function gjallarblog_admin_header()
+{
+    global $template;
+    $template->assign([
+        'GB_LOGO' => get_root_url() . 'plugins/' . basename(Gjallarblog_PATH) . '/gjallarblog-logo.png',
+        'GB_VERSION' => GJALLARBLOG_VERSION,
+        'GB_ADMIN_THEME' => userprefs_get_param('admin_theme', 'clear') === 'roma' ? 'roma' : 'clear'
+    ]);
+    $template->set_filename('gjallarblog_header', __DIR__ . '/../template/header.tpl');
+    $template->assign('GB_HEADER', $template->parse('gjallarblog_header', true));
+    $template->set_prefilter('admin', 'gjallarblog_admin_prefilter');
+}
+
+/** Piwigo's page has no place for plugins above the title, so its template gets one while our pages are shown. */
+function gjallarblog_admin_prefilter($source)
+{
+    $place = strpos($source, '<h1>') === false ? '{$ADMIN_CONTENT}' : '<h1>';
+    return str_replace($place, '{$GB_HEADER}' . $place, $source);
+}
 function gjallarblog_admin_assign($values)
 {
     global $template;
@@ -370,6 +561,7 @@ function gjallarblog_admin_assign($values)
                 'GB_UNSAVED' => false,
                 'GB_TODAY' => date('Y-m-d'),
                 'GB_EDITOR_TEMPLATE' => __DIR__ . '/../template/editor.tpl',
+                'GB_INTRO_TEMPLATE' => __DIR__ . '/../template/intro.tpl',
                 'GB_ICON_TEMPLATE' => __DIR__ . '/../template/icons.tpl',
                 'PWG_TOKEN' => get_pwg_token()
             ],
@@ -403,11 +595,11 @@ function gjallarblog_media_url($token)
     return get_root_url() . 'index.php?/blog/media/' . rawurlencode($token);
 }
 
-function gjallarblog_serve_media($token)
+function gjallarblog_media_path($token)
 {
     if (!is_string($token) || !preg_match('/^[a-f0-9]{32}$/D', $token))
     {
-        page_not_found(l10n('This journal image does not exist.'));
+        return null;
     }
     $token = pwg_db_real_escape_string($token);
     $row = pwg_db_fetch_assoc(
@@ -416,21 +608,32 @@ function gjallarblog_serve_media($token)
     $filename = $row['filename'] ?? '';
     if (!preg_match('/^[a-f0-9]{32}\\.(?:jpg|png|webp)$/D', $filename))
     {
-        page_not_found(l10n('This journal image does not exist.'));
+        return null;
     }
     $directory = realpath(gjallarblog_media_directory());
     $path = $directory === false ? false : realpath($directory . DIRECTORY_SEPARATOR . $filename);
     if ($path === false || strpos($path, $directory . DIRECTORY_SEPARATOR) !== 0 || !is_file($path))
     {
+        return null;
+    }
+    return $path;
+}
+
+function gjallarblog_serve_media($token)
+{
+    $path = gjallarblog_media_path($token);
+    if ($path === null)
+    {
         page_not_found(l10n('This journal image does not exist.'));
     }
+    $filename = basename($path);
     $mime = ['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'][
         pathinfo($filename, PATHINFO_EXTENSION)
     ];
     header('Content-Type: ' . $mime);
     header('Content-Length: ' . (string) filesize($path));
     header('X-Content-Type-Options: nosniff');
-    header('Content-Disposition: inline; filename="' . basename($filename) . '"');
+    header('Content-Disposition: inline; filename="' . $filename . '"');
     header('Cache-Control: private, max-age=3600');
     readfile($path);
     exit();
@@ -765,12 +968,15 @@ function gjallarblog_languages(): array
 {
     return [
         'en_UK' => 'English [UK]',
+        'de_DE' => 'Deutsch [DE]',
         'es_ES' => 'Español [ES]',
         'fr_FR' => 'Français [FR]',
+        'id_ID' => 'Bahasa Indonesia [ID]',
         'pt_PT' => 'Português [PT]',
         'ru_RU' => 'Русский [RU]',
         'ar_SA' => 'العربية [AR]',
-        'zh_CN' => '简体中文 [CN]'
+        'zh_CN' => '简体中文 [CN]',
+        'ja_JP' => '日本語 [JP]'
     ];
 }
 
