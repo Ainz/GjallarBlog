@@ -2,11 +2,11 @@
 
 A journal plugin for Piwigo, developed and maintained by Rikard Malmborg (Ainz) and derived from **Evil_Blog by EvilKant**, with contributions from Piwigo translators. The original Git history is preserved.
 
-**Release status:** 0.94beta is the current local test version. It has excerpts, ten languages and settings on two tabs. The latest published package is 0.04-alpha.1. The [changelog](CHANGELOG.md) describes every version.
+**Release status:** 0.95beta is the current local test version. It has excerpts, ten languages and settings on two tabs. The latest published package is 0.04-alpha.1. The [changelog](CHANGELOG.md) describes every version.
 
 ## Installation
 
-1. For normal installation, download the latest published package from [Releases](https://github.com/Ainz/piwigo/releases). Version 0.94beta is a local test version and is not published.
+1. For normal installation, download the latest published package from [Releases](https://github.com/Ainz/piwigo/releases). Version 0.95beta is a local test version and is not published.
 2. Extract its single `GjallarBlog/` directory into your gallery's `plugins/` directory. Use this release ZIP rather than GitHub's source archive.
 3. In Piwigo Administration → Plugins, install and activate **GjallarBlog**.
 4. Set the journal name and description on the Options tab, and what is shown where on the Layout tab. The journal always has its own page. You can also show the latest one to five entries above or below the albums, separately for the home page and for album pages.
@@ -48,9 +48,11 @@ Entries are written in a visual editor that shows the text as the journal does. 
 
 Piwigo itself comes without a text editor, so the plugin has its own, written for GjallarBlog without third-party code. It offers only formatting that the journal keeps when saving: there are no fonts or colours, and text does not flow around images. HTML that the journal does not support is listed below the editor before you save. Opening an entry never changes it, and pasted text is reduced to the supported formatting. Without JavaScript the plain HTML field remains.
 
-Where entries are listed, the journal shows them in full. On the Layout tab you can choose excerpts instead: the first image and the first 10 to 500 words, with a link to the entry. Tables and further images are left out, and entries that are short enough are shown in full, without a link. The title always leads to the entry's own page. In Chinese and Japanese, two characters count as one word. The link says "Read more" in the visitor's language unless you enter a text of your own.
+Where entries are listed, the journal shows them in full. On the Layout tab you can choose excerpts instead: the first image and the first 10 to 500 words, with a link to the entry. The number of words alone decides: an entry with no more words than the limit is shown exactly as written, with all its images and tables and without a link. Words in tables and captions count too. In longer entries, tables and further images are left out. The title always leads to the entry's own page. In Chinese and Japanese, two characters count as one word. The link says "Read more" in the visitor's language unless you enter a text of your own.
 
 Administrators see an **Add/Edit** link at the top right of the journal, which opens the Entries tab. On the page of a single entry it opens that entry.
+
+Entries are at most 72 characters of the theme's font wide. That is about 620 to 660 pixels in the themes measured; full-width images fill the same column, and everything shrinks on smaller screens. To change it, set `max-width` for `.gjallarblog-post .post_description` in your theme's own CSS.
 
 **Preview** shows filtered content without saving it; **Publish entry** and **Save changes** make entries public immediately. Drafts are not available. A browser warning helps prevent accidental navigation away from changed forms.
 

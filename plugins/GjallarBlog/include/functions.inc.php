@@ -267,24 +267,29 @@ function gjallarblog_render_body($html)
 
 /**
  * Shortens filtered HTML to a number of words, with the first large image on top.
- * Returns null when the entry is short enough to be shown in full.
+ * The number of words alone decides: returns null when the entry has no more than that and is shown as written.
  */
 function gjallarblog_excerpt($html, $limit)
 {
+    // Chinese and Japanese are written without spaces; two characters count as one word.
+    $characters = '\p{Han}\p{Hiragana}\p{Katakana}';
+    $word = "~[$characters]{1,2}|[^\s\x{A0}$characters]+~u";
+    $isWord = fn($value) => preg_match('~[\p{L}\p{N}]~u', $value) === 1;
+    // Words in tables and captions count too, because leaving them out shortens the entry.
+    preg_match_all($word, preg_replace('~<[^>]*>~', ' ', $html), $all);
+    if (count(array_filter($all[0], $isWord)) <= $limit)
+    {
+        return null;
+    }
     $image = '';
-    $isShortened = false;
     // Take the images on rows of their own out of the text, and tables too. Small images in a line stay.
     $text = preg_replace_callback(
         '~<figure\b.*?</figure>|<table\b.*?</table>|(?:<a [^>]*>\s*)?<img (?![^>]*gb-image--inline)[^>]*>(?:\s*</a>)?~s',
-        function ($match) use (&$image, &$isShortened)
+        function ($match) use (&$image)
         {
             if ($image === '' && strpos($match[0], '<table') !== 0 && strpos($match[0], '<img') !== false)
             {
                 $image = strpos($match[0], '<figure') === 0 ? $match[0] : '<p>' . $match[0] . '</p>';
-            }
-            else
-            {
-                $isShortened = true;
             }
             return '';
         },
@@ -294,9 +299,6 @@ function gjallarblog_excerpt($html, $limit)
     {
         return null;
     }
-    // Chinese and Japanese are written without spaces; two characters count as one word.
-    $characters = '\p{Han}\p{Hiragana}\p{Katakana}';
-    $word = "~[$characters]{1,2}|[^\s\x{A0}$characters]+~u";
     $parts = preg_split('~(<[^>]*>)~', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
     $count = 0;
     $end = null;
@@ -324,7 +326,7 @@ function gjallarblog_excerpt($html, $limit)
         preg_match_all($word, $part, $found, PREG_OFFSET_CAPTURE);
         foreach ($found[0] as [$value, $offset])
         {
-            if (!preg_match('~[\p{L}\p{N}]~u', $value))
+            if (!$isWord($value))
             {
                 continue;
             }
@@ -341,7 +343,8 @@ function gjallarblog_excerpt($html, $limit)
     {
         return $image . $end . implode('', array_map(fn($tag) => "</$tag>", $closing));
     }
-    return $isShortened ? $image . $text : null;
+    // Few words outside the tables: the remaining text fits as it is.
+    return $image . $text;
 }
 
 /**

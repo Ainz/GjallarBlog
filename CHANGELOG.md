@@ -2,6 +2,12 @@
 
 The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository.
 
+## 0.95beta — 2026-12-30
+
+- Let the number of words alone decide whether an entry is shortened to an excerpt. An entry up to the limit is shown exactly as written, with all its images and tables. Before, a short entry could lose a table and get a "Read more" link.
+- Count words in tables and captions too, and say so on the Layout tab.
+- Say on the Layout tab how wide entries are.
+
 ## 0.94beta — 2026-12-30
 
 - Remove the link "Open entry" below entries that are shown in full. A link appears there only when an entry was shortened to an excerpt. The title still leads to the entry's own page.

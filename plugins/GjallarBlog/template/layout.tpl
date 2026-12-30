@@ -11,6 +11,7 @@
     <input type="number" id="gb-page-size" name="posts_per_page" min="1" max="999" value="{$GB_SETTINGS.posts_per_page|escape}" required aria-describedby="gb-help-page-size{if isset($GB_ERRORS.posts_per_page)} gb-error-page-size{/if}" {if isset($GB_ERRORS.posts_per_page)}aria-invalid="true"{/if}>
     {if isset($GB_ERRORS.posts_per_page)}<p class="gb-error" id="gb-error-page-size">{$GB_ERRORS.posts_per_page|escape}</p>{/if}
     <p class="gb-help" id="gb-help-page-size">{'Choose any number of entries for each page of the journal. Keep the length of the page and the layout of your site in mind.'|translate}</p>
+    <p class="gb-help">{'Entries are at most about 620 to 660 pixels wide, depending on the theme\'s font. Full-width images fill the same column. On smaller screens, entries shrink to fit.'|translate}</p>
   </fieldset>
   <fieldset id="home-albums" tabindex="-1"><legend>{'Home and album pages'|translate}</legend>
     <p>{'You can also show the latest entries on the home page and on album pages. The two choices are independent of each other. Choose Hidden for both to show entries on the journal page only.'|translate}</p>
@@ -37,11 +38,11 @@
   </fieldset>
   <fieldset id="excerpts" tabindex="-1"><legend>{'Excerpts'|translate}</legend>
     <label class="gb-check"><input type="checkbox" name="excerpts" aria-describedby="gb-help-excerpts" {if $GB_SETTINGS.excerpts}checked{/if}> {'Show an excerpt instead of the full entry'|translate}</label>
-    <p id="gb-help-excerpts" class="gb-help">{'Applies wherever entries are listed: on the journal page, the home page and album pages. An excerpt has the first image and the first words of the entry. Entries that are short enough are shown in full.'|translate}</p>
+    <p id="gb-help-excerpts" class="gb-help">{'Applies wherever entries are listed: on the journal page, the home page and album pages. An excerpt has the first image and the first words of the entry. Entries with no more words than that are shown exactly as written.'|translate}</p>
     <label for="gb-excerpt_words">{'Number of words'|translate}</label>
     <input type="number" id="gb-excerpt_words" name="excerpt_words" min="10" max="500" value="{$GB_SETTINGS.excerpt_words|escape}" required aria-describedby="gb-help-excerpt_words{if isset($GB_ERRORS.excerpt_words)} gb-error-excerpt_words{/if}" {if isset($GB_ERRORS.excerpt_words)}aria-invalid="true"{/if}>
     {if isset($GB_ERRORS.excerpt_words)}<p class="gb-error" id="gb-error-excerpt_words">{$GB_ERRORS.excerpt_words|escape}</p>{/if}
-    <p class="gb-help" id="gb-help-excerpt_words">{'From 10 to 500 words.'|translate}</p>
+    <p class="gb-help" id="gb-help-excerpt_words">{'From 10 to 500 words. Words in tables and captions count too.'|translate}</p>
     <label for="gb-more_label">{'Link text'|translate}</label>
     <input type="text" id="gb-more_label" name="more_label" value="{$GB_SETTINGS.more_label|escape:'html':'UTF-8'}" placeholder="{'Read more'|translate|escape}" data-max="60" aria-describedby="gb-help-more_label{if isset($GB_ERRORS.more_label)} gb-error-more_label{/if}" {if isset($GB_ERRORS.more_label)}aria-invalid="true"{/if}>
     {if isset($GB_ERRORS.more_label)}<p class="gb-error" id="gb-error-more_label">{$GB_ERRORS.more_label|escape}</p>{/if}

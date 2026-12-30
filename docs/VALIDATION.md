@@ -15,11 +15,25 @@ The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, Mari
 | 0.28beta | 29 December | Files match, no open faults |
 | 0.29beta | 29 December | 165 of 165 files match; guests do not see the Add/Edit link on seven kinds of page |
 | 0.91beta | 29 December | 165 of 165 files match. Ten entries of 500 to 2,500 characters with many images showed the three editor faults fixed in 0.92beta |
+| 0.95beta | 30 December | 175 of 175 files match; no plugin PHP file fails; settings kept. Excerpts are on, at 60 words: 26 entries on six pages, the short ones in full, with their images and tables, the longer ones shortened with "Read more" |
 | 0.94beta | 30 December | First upload damaged: twelve files that had become shorter kept the end of their 0.93beta version, and the journal stopped with a parse error in `blog.php`. After deleting the plugin folder on the server and uploading again, 175 of 175 files match, no plugin PHP file fails, and the journal, entries and administration work. Entries and settings were not affected |
 | 0.93beta | 30 December | 161 of 161 files match; all four administration tabs and five journal pages open without errors; settings kept. Excerpts were not turned on there |
 | 0.92beta | 29 December | 165 of 165 files match; the entries open. The new buttons were not tried there. The maintainer confirmed that the plugin works on a phone |
 
 Still untested in any version since 0.23beta: Safari, screen readers, MySQL, input methods for Chinese and similar, and pasting from a real Word window.
+
+## 30 December 2026: 0.95beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6 and Chromium.
+
+| Check | Result |
+|---|---|
+| Up to the limit, an entry with images and a table is the same with and without excerpts, and has no link | Passed |
+| Longer entries: first image, opening words and link; a long table alone counts as words | Passed |
+| All 247 texts in ten languages; administration pages in six languages, light and dark, 1280 and 375 pixels | Passed |
+| Security, placement and the PHP tools | Passed |
+
+Width of entries on a wide window: 621 pixels on the live gallery (Bootstrap Darkroom, Segoe UI), 628 with PT Sans, 641 with Arial (Elegant, Smart Pocket), 659 with Open Sans (Modus). The visual editor has not changed since 0.93beta. Not tested: Safari, real phones and screen readers.
 
 ## 30 December 2026: 0.94beta
 

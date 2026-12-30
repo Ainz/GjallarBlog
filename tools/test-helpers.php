@@ -35,7 +35,9 @@ verify(gjallarblog_excerpt('<p>一二三四五六</p>', 2) === '<p>一二三四�
 $figure = '<figure class="gb-image"><a href="x"><img src="a" alt="a &gt; b" /></a><figcaption>By me</figcaption></figure>';
 verify(gjallarblog_excerpt('<p>One two</p>'.$figure.$figure.'<p>three</p>', 2) === $figure.'<p>One two…</p>', 'First image with its caption on top');
 verify(gjallarblog_excerpt('<p>One</p>'.$figure, 5) === null, 'One image and few words are shown in full');
-verify(gjallarblog_excerpt('<p>One</p><table><tr><td>x</td></tr></table>', 5) === '<p>One</p>', 'A left-out table makes an excerpt');
+verify(gjallarblog_excerpt('<p>One</p>'.$figure.$figure.'<table><tr><td>x y</td></tr></table>', 10) === null, 'Up to the limit an entry keeps all images and tables');
+verify(gjallarblog_excerpt('<p>One</p><table><tr><td>a b c d e</td></tr></table>', 5) === '<p>One</p>', 'Words in tables count');
+verify(gjallarblog_excerpt('<p>a b c d – e</p>', 5) === null && gjallarblog_excerpt('<p>a b c d – e f</p>', 5) === '<p>a b c d – e…</p>', 'Exactly the limit is not shortened, one word more is');
 verify(gjallarblog_excerpt('<p>A <img class="gb-image--inline" src="i" alt="" /> b c</p>', 2) === '<p>A <img class="gb-image--inline" src="i" alt="" /> b…</p>', 'Inline images stay in their line');
 verify(gjallarblog_settings(['excerpt_words'=>9999])['excerpt_words'] === 500 && gjallarblog_settings([])['excerpts'] === false, 'Excerpts are off by default and bounded');
 verify(gjallarblog_parse_post_date('2000-02-29T12:34') === '2000-02-29 12:34:00', 'Parse historical date using gallery timezone');

@@ -35,6 +35,8 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-29 | One Add/Edit link per page, for administrators only. | One per entry would clutter the page. On phones it sits at the left; not worth changing. |
 | 2026-12-30 | Excerpts are an option, off by default. The administrator chooses the number of words. | Full entries remain the normal view. |
 | 2026-12-30 | The "Read more" text is translated, and can be replaced in an input box. An empty box means the translation. | The text is too important to be fixed. |
+| 2026-12-30 | No hyphenation. | It belongs in Piwigo's core. Browsers hyphenate by the language of the page, which is the visitor's and not the entry's. |
+| 2026-12-30 | The number of words alone decides whether an entry is shortened. Words in tables and captions count. | Short entries lost tables and images for no visible reason. |
 | 2026-12-30 | No "Open entry" link. A link below an entry appears only when text was cut. | It led to the same text again, and stood beside "Read more" with no clear difference. |
 | 2026-12-30 | Tabs Entries, Layout, Options and Removal, each with an introduction and a row of links. | One Settings tab had become too long. |
 | 2026-12-30 | The logo stands above the page title at 60 pixels and scrolls with the page, with author information in a bar that opens beside it. | Chosen by the owner from pictures; the same idea as on conram.it. |
