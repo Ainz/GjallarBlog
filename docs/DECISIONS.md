@@ -12,13 +12,11 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-28 | Write the name as GjallarBlog everywhere, including the plugin folder. Database tables, configuration key, CSS classes and PHP names stay lowercase. | One spelling for users, without converting any data. Costs older installations a one-time folder change. |
 | 2026-12-28 | Short versions: 0.06-beta.22 is followed by 0.23beta. | The old numbers were hard to read. |
 | 2026-12-28 | GPL version 2 or later instead of version 3. | Same license as Piwigo. The owner confirmed being the author of the earlier contributions, including those under the name SecCon, so no other consent was needed. |
+| 2026-12-28 | The plugin card names only the current author, with links to GitHub and a contact address. EvilKant is credited in NOTICE.md and README.md. | Questions should reach the person who maintains the plugin. |
+| 2026-12-29 | Skip 0.30 to 0.90. The first full release is 1.0.0; everything before it is a beta or release candidate. | The number should show that the release is near. This replaces the plan to start at 1.0.1. |
 | 2026-12-30 | Keep GPL version 2 or later. | Confirmed by the owner. Same license as Piwigo, and recipients may choose version 3. |
 | 2026-12-30 | A credit block in `main.inc.php` in every build, a short notice in our other files, none in files from Piwigo or HTML Purifier. | The owner wants author, helpers, license and origins visible in the code. `tools/check-package.php` refuses a build without it. |
 | 2026-12-30 | Name Rikard Malmborg (Ainz) as author, "developed and maintained", not "written by". | The plugin derives from Evil_Blog. |
-| 2026-12-28 | The plugin card names only the current author, with links to GitHub and a contact address. EvilKant is credited in NOTICE.md and README.md. | Questions should reach the person who maintains the plugin. |
-| 2026-12-28 | Ship the approved logo unchanged, at the top of the settings. | Owner's decision. |
-| 2026-12-29 | Skip 0.30 to 0.90. The first full release is 1.0.0; everything before it is a beta or release candidate. | The number should show that the release is near. This replaces the plan to start at 1.0.1. |
-| 2026-12-29 | Keep only the latest local build. This log, the build history and Git replace the old packages. | Too many files. |
 
 ## Journal and placement
 
@@ -38,9 +36,18 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-30 | No hyphenation. | It belongs in Piwigo's core. Browsers hyphenate by the language of the page, which is the visitor's and not the entry's. |
 | 2026-12-30 | The number of words alone decides whether an entry is shortened. Words in tables and captions count. | Short entries lost tables and images for no visible reason. |
 | 2026-12-30 | No "Open entry" link. A link below an entry appears only when text was cut. | It led to the same text again, and stood beside "Read more" with no clear difference. |
+
+## Administration pages
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-28 | Use the approved logo unchanged in the administration. | Owner's decision. |
 | 2026-12-30 | Tabs Entries, Layout, Options and Removal, each with an introduction and a row of links. | One Settings tab had become too long. |
-| 2026-12-30 | The logo shows only when the author information is open, beside the text. The title and arrow never move, and nothing is animated. | Chosen by the owner from a clickable mock-up. Replaces the logo that was always visible. |
-| 2026-12-30 | The logo stands above the page title at 60 pixels and scrolls with the page, with author information in a bar that opens beside it. | Chosen by the owner from pictures; the same idea as on conram.it. |
+| 2026-12-30 | Use Piwigo's own style, with its classes and icons where they exist. Texts and order stay as they were. | The pages had boxes, blue buttons and dark panels of their own and looked foreign in Piwigo. The owner found the structure fine, but not the style. |
+| 2026-12-30 | Differ from that style in three things: darker text, underlined links in running text, and real tick boxes drawn with Piwigo's icons. | Piwigo's palest text has a contrast of 2.2:1, where 4.5:1 is the usual minimum. Piwigo hides its tick boxes, so the keyboard cannot reach them. |
+| 2026-12-30 | Set off the introduction on each tab with a thin line, not a shaded background, and show the links to places on the page in bold. | The first lines ran together with the content. Piwigo's own pages have no introduction to copy. In the light theme a shaded box has the grey of the input fields and is mistaken for one. |
+| 2026-12-30 | Author, version and logo stand above the page title, in a section that opens and closes and starts closed. | The same idea as on conram.it. |
+| 2026-12-30 | Show the logo only while that section is open, close beside the text. The title and the arrow never move, and nothing is animated. | Chosen by the owner from a clickable mock-up with two versions. In the other one the title slid aside for the logo. In 0.93beta to 0.98beta the logo was always visible, first at 60 and then at 82 pixels, and took up space on every tab. |
 
 ## Languages, dates and times
 
@@ -66,14 +73,11 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-29 | Write an own visual editor, without third-party code, and say above it why it exists. | Piwigo has no editor of its own. Standard Piwigo tools are preferred where they exist, so this can change when EditorPlus fits. |
 | 2026-12-29 | A click in the editor selects an image and never follows a link. | Authors expect to edit what they click. |
 | 2026-12-29 | Add alignment, but no text flow around images, colours or fonts. | Wrapped text breaks easily on narrow screens; colours and fonts belong to the theme. |
+| 2026-12-29 | Editing on a phone is not a goal. | It works on the owner's phone, but journals are written at a desk. |
 | 2026-12-30 | Add image sizes when a page is shown, not to the stored entry. | Old entries benefit too, and nothing that the author wrote changes. |
 | 2026-12-30 | Allow 50,000 characters per entry instead of 10,000. | Ordinary entries stopped at about 1,600 words. The database column holds far more. |
 | 2026-12-30 | Always underline links inside entries, against the theme if needed. | In Modus and OS_glass_dark_2 they look like ordinary text. This is an exception to following the theme. |
 | 2026-12-30 | Mark the direction of each block when a page is shown, not in the stored entry, and leave tables and code as they are. | Entries stay as written, and the columns of a table must not change places because of one word. |
-| 2026-12-30 | Give the administration pages Piwigo's own style, with Piwigo's classes and icons where they exist. | The pages had boxes, blue buttons and dark panels of their own and looked foreign in Piwigo. |
-| 2026-12-30 | Differ from that style in three things: darker text, underlined links in running text, and real tick boxes drawn with Piwigo's icons. | Piwigo's palest text has a contrast of 2.2:1, where 4.5:1 is the usual minimum. Piwigo hides its tick boxes, so the keyboard cannot reach them. |
-| 2026-12-30 | Set off the introduction on each administration tab with a thin line, not a shaded background. | Piwigo's own pages have no introduction to copy. In the light theme a shaded box has the grey of the input fields and is mistaken for one. |
-| 2026-12-29 | Editing on a phone is not a goal. | It works on the owner's phone, but journals are written at a desk. |
 
 ## Development and publishing
 
@@ -83,9 +87,16 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-27 | Packages carry their build time. | A fixed file time of 1980 made the server's PHP cache keep running beta.2, so beta.3 to beta.7 had no visible effect. |
 | 2026-12-28 | Lay out the source by Piwigo's coding guidelines, in a build without other changes. | Readable source for the Piwigo team's review, and a comparison that proves nothing else changed. |
 | 2026-12-28 | Publish on piwigo.org/ext as a ZIP, not from Git. | The site expects the plugin in the root of a repository; ours is in a subfolder. |
+| 2026-12-29 | Do not keep every old package. This log, the build history and Git replace them. | Too many files. The latest builds stay until the owner has approved a successor. |
+| 2026-12-30 | Delete the plugin folder on the server before every upload. | The upload of 0.94beta did not shorten files that had become smaller. The ends of the old files stayed behind, and the journal stopped with a parse error. |
+| 2026-12-30 | Leave out themes that do not match the gallery's Piwigo version when testing. | Their faults would say nothing about the journal. |
+| 2026-12-30 | Commit a build only after the live check and the owner's approval of the look. | Git should hold versions that are known to work. |
+| 2026-12-30 | 0.99beta is approved. Next: update GitHub, write a manual as a PDF, submit to piwigo.org and, once it is accepted, write in the Piwigo forum. | The owner's plan. |
 
 ## Open
 
 - The version number for piwigo.org. 1.0.0 is suggested, not decided. That build also needs the extension number in its Plugin URI.
-- Pushing to GitHub. The link in `main.inc.php` must then change to `plugins/GjallarBlog`, because GitHub paths are case-sensitive.
-- Showing the time on public pages, and a review of the translations by fluent readers.
+- GitHub paths are case-sensitive. When the plugin folder is pushed as `plugins/GjallarBlog`, the links in `main.inc.php` must change with it.
+- Showing the time on public pages.
+- A review of the translations by fluent readers.
+- Support for EditorPlus, once it keeps CSS classes and loads on plugin pages.

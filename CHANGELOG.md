@@ -1,10 +1,10 @@
 # Changelog
 
-The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository.
+The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository. How to update is in `README.md`; since 0.94beta the advice is to delete the plugin folder on the server before uploading a new version.
 
 ## 0.99beta — 2026-12-30
 
-- Show the logo at the top of the administration tabs only when the author information is open, right beside its text. The title and the arrow stay in place when it opens and closes, so closed it takes a single line.
+- Show the logo only when the author information at the top of the administration tabs is open, close beside its text. Closed, that section takes a single line. The title and the arrow stay where they are when it opens and closes.
 - Remove the words "Show details" and "Hide details" beside the arrow.
 
 The public journal pages are the same as in 0.96beta.
@@ -12,7 +12,7 @@ The public journal pages are the same as in 0.96beta.
 ## 0.98beta — 2026-12-30
 
 - Separate the introduction at the top of each administration tab from the content with a thin line, and show the links on that page in bold.
-- Enlarge the logo at the top of the administration tabs to the height of the three lines about the author, level with the first and the last, and draw a line below that section.
+- Make the logo as high as the three lines about the author beside it, and draw a line below that section.
 - Align the status line in the image dialog with the rest of the dialog. It was centred.
 
 The public journal pages are the same as in 0.96beta.
@@ -21,7 +21,7 @@ The public journal pages are the same as in 0.96beta.
 
 - Give the administration pages the look of Piwigo's own, in the light and the dark theme: headings with icons instead of boxes, grey fields, orange buttons, and icons on the tabs. Texts, settings and order are unchanged.
 - Keep the button "Save settings" in view at the bottom of the window on the Layout and Options tabs, as Piwigo's configuration does.
-- Differ from Piwigo in three things, so that the pages are easier to read and use: darker text, underlined links in running text, and tick boxes that work with the keyboard.
+- Differ from Piwigo in three things that make the pages easier to read and use: darker text, underlined links in running text, and tick boxes that work with the keyboard.
 - Show "Settings saved" and error messages on a green or red background.
 
 The public journal pages are the same as in 0.96beta.
@@ -30,7 +30,7 @@ The public journal pages are the same as in 0.96beta.
 
 - Raise the length of an entry from 10,000 to 50,000 characters of HTML.
 - Underline links inside entries in every theme. In some themes they looked exactly like the text around them.
-- Start paragraphs, headings, list items, quotations and captions in Arabic, Hebrew and other right-to-left languages from the right, also in an entry that begins in English, and the other way round. Most of the letters decide, and the first text still decides for the entry as a whole.
+- Start paragraphs, headings, list items, quotations and captions in Arabic, Hebrew and other right-to-left languages from the right, even in an English entry, and English ones from the left in an Arabic entry. Most of the letters in each decide.
 - Keep the alignment of a centred or right-aligned line when the image on it is set to "Inline with text", and of the text after an image that splits a paragraph.
 - Put an image back at its place in a heading when it is set to "Inline with text".
 - End excerpts better: no full stop, comma or colon before the ellipsis, and no heading without its text.

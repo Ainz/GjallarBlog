@@ -1,105 +1,157 @@
 # GjallarBlog
 
-A journal plugin for Piwigo, developed and maintained by Rikard Malmborg (Ainz) and derived from **Evil_Blog by EvilKant**, with contributions from Piwigo translators. The original Git history is preserved.
+A journal for Piwigo galleries: news and stories with pictures, on a page of its own or beside the albums. GjallarBlog is developed and maintained by Rikard Malmborg (Ainz). It derives from **Evil_Blog by EvilKant** and keeps its Git history, and Piwigo's translators contributed to it.
 
-**Release status:** 0.99beta is the current local test version. It has excerpts, ten languages and settings on two tabs. The latest published package is 0.04-alpha.1. The [changelog](CHANGELOG.md) describes every version.
+**Status:** 0.99beta is the current test version. It runs on the maintainer's gallery and is not published yet. The latest published package is 0.04-alpha.1, which is much older. The [changelog](CHANGELOG.md) describes every version.
+
+## What it does
+
+- Write entries in a visual editor, with headings, lists, tables, quotes, code, links, images and text alignment. The HTML source is one click away.
+- Paste or upload PNG, JPEG and WebP images. Large photos are made smaller in the browser first.
+- Date entries back in time, in one of four date formats.
+- Show full entries, or excerpts with a "Read more" link in your own words.
+- Follow the gallery's theme and language. There are ten languages: English, Chinese (simplified), Spanish, Arabic, French, Portuguese, Russian, German, Indonesian and Japanese.
+- Keep entries, images and settings when the plugin is removed, unless a webmaster chooses to erase them.
+
+## Requirements
+
+- Piwigo 16. The current version was tested on Piwigo 16.5.0. Older versions passed tests on Piwigo 15 and 16; see [Compatibility](#compatibility).
+- A PHP version that your Piwigo supports, with the extensions `mysqli` and `mbstring`. Image uploads also need GD with WebP support.
 
 ## Installation
 
-1. For normal installation, download the latest published package from [Releases](https://github.com/Ainz/piwigo/releases). Version 0.99beta is a local test version and is not published.
-2. Extract its single `GjallarBlog/` directory into your gallery's `plugins/` directory. Use this release ZIP rather than GitHub's source archive.
-3. In Piwigo Administration → Plugins, install and activate **GjallarBlog**.
-4. Set the journal name and description on the Options tab, and what is shown where on the Layout tab. The journal always has its own page. You can also show the latest one to five entries above or below the albums, separately for the home page and for album pages.
-5. Create entries using the plugin's Entries tab. The journal is available at `?/blog`. RSS belongs to Piwigo; the plugin has no separate feed link.
+1. Get the package `GjallarBlog-<version>.zip`. Published packages are under [Releases](https://github.com/Ainz/piwigo/releases). Do not use GitHub's source archive; it has a different folder layout.
+2. Unpack it and upload the folder `GjallarBlog/` to `plugins/` on your server.
+3. In Piwigo, open Plugins and activate **GjallarBlog**.
+4. On the Options tab, set the name and description of the journal. On the Layout tab, choose what is shown where.
+5. Write entries on the Entries tab. The journal is at `index.php?/blog`.
 
-The Blog menu block uses Piwigo's menu manager. Reorder or hide it in Administration → Configuration → Menus. One plain-text Journal name controls the menu item, journal heading and entry return links; the active theme styles those labels. Use Options → Menu link to show or hide the link, and the menu manager to position it. Removal options have a separate tab.
+A new installation shows the journal only on its own page. You can also show the latest one to five entries above or below the albums, separately for the home page and for album pages.
 
-## Repository layout
+The journal has its own block in Piwigo's menu. Show or hide it under Options → Menu link, and move it in Configuration → Menus.
 
-The installable plugin source is in [`plugins/GjallarBlog/`](plugins/GjallarBlog/), matching the directory a gallery owner installs under Piwigo's `plugins/` folder. It contains `main.inc.php`, plugin PHP files, and `include/`, `language/` and `template/` directories. This follows Piwigo's [plugin development guide](https://github.com/Piwigo/Piwigo/wiki/Plugin-developpement) and [Skeleton plugin structure](https://github.com/Piwigo/Piwigo-Skeleton), which describe the plugin root and its common subfolders. Piwigo's [plugin documentation](https://doc.piwigo.org/piwigo-plugins/) explains installation, activation and configuration for gallery owners. Repository documentation and portable development checks stay outside `plugins/GjallarBlog/`. GitHub's source archive is not an installable plugin package; a release package places this folder under one `GjallarBlog/` directory.
+## Updating
 
-## Versioning
+**From 0.23beta or later**
 
-Versions before 1.0.0 are `0.NN`, with `beta` attached for test versions, for example `0.91beta`. Every build gets a higher number; 0.30 to 0.90 were skipped. **1.0.0** is the first full release. From then on, versions are `release.major.minor`. The metadata version, tag (`v` prefix), package filename and release title share the same version string.
+1. Delete the folder `plugins/GjallarBlog/` on the server.
+2. Upload the new folder `GjallarBlog/`.
 
-Earlier versions keep their names: `0.1.0-alpha.1` to `0.04-alpha.1` on GitHub and the unpublished betas up to `0.06-beta.22`, which is followed by `0.23beta`. See [versioning and upgrade verification](docs/VERSIONING.md) and the [changelog](CHANGELOG.md).
+Do not use the Removal tab for this, and do not uninstall the plugin. Entries, images and settings are stored elsewhere and stay.
 
-## Compatibility
+Delete the folder first because some upload programs do not shorten a file when the new one is smaller. The end of the old file then stays behind. This happened with 0.94beta, and the journal stopped with a parse error until the folder was deleted and uploaded again.
 
-Historical validation: **Piwigo 15.7.0 with PHP 8.2.35/8.3.36**, and **Piwigo 16.4.0 with PHP 8.2.35/8.3.36/8.4.27/8.5.12**. Beta.1 passed 51 integration, 30 helper and 84 usability/security checks in each combination; version comparison and upgrade checks passed on Piwigo 15 and 16. The maintainer's own gallery runs Piwigo 16.5.0, PHP 8.4.29, MariaDB 11.4.14 and GD 2.3.3. PHP requires `mysqli` and `mbstring`, in addition to the requirements of the selected Piwigo version. See [validation](docs/VALIDATION.md) for per-combination results and limits.
+**From 0.06-beta.22 or earlier, including the published alphas**
 
-The historical beta matrix targets Piwigo 15 and 16; only exact combinations with passing results in [validation](docs/VALIDATION.md) are claimed as tested. Piwigo 16.5.0 is the current stable test target. A clean installation of 0.23beta also passed the main tests on the prerelease Piwigo 17.0.0RC2; upgrading a gallery from Piwigo 16 to 17 is untested. Other combinations remain unverified. MariaDB 11.4 is the test database; MySQL and other database versions are unverified.
+The plugin folder was called `gjallarblog` then, so Piwigo sees a new plugin. Do this once:
 
-PHP 8.2–8.5 compatibility is a development target where the underlying Piwigo release supports it, not a blanket support claim. Use currently maintained PHP and Piwigo releases. See [PHP support](https://www.php.net/supported-versions.php).
+1. Back up the database.
+2. Delete the folder `plugins/gjallarblog/` on the server. Do not use the Removal tab with permanent erasure.
+3. Upload the folder `GjallarBlog/` to `plugins/`.
+4. Activate GjallarBlog under Plugins, on the Deactivated tab.
 
-## Security and data behavior
+Entries, images, settings and the position in the menu are taken over. The image folder is renamed to `_data/GjallarBlog/`; the database tables keep their names.
 
-Only gallery administrators can manage entries and settings. Changes require Piwigo CSRF tokens. Titles and form values are escaped; identifiers, pagination, UTF-8 and input sizes are validated.
-
-**Post bodies are filtered through an HTML allowlist on save, preview and public display.** HTML Purifier removes scripts, event attributes, inline styles, active embeds and unsupported URL schemes. Existing stored bodies are not rewritten on upgrade; their displayed output is filtered. Editing and saving an older entry persists the filtered content. Do not grant administrator access to untrusted authors. There is no public submission, dedicated author role, private-post permission model, or draft workflow. Published journal posts are public when the gallery permits public access; album restrictions do not make journal entries private.
-
-Disabling or uninstalling the plugin preserves its posts, settings and image files. Reinstalling reconnects to the post and media records. Back up the `<prefix>gjallarblog` and `<prefix>gjallarblog_media` tables, `gjallarblog` configuration entry and `_data/GjallarBlog/media/` directory. The Removal tab shows the current entry count and offers verified folder removal. Keeping data is the default. Only a webmaster can remove the plugin through this screen. Erasure additionally requires typing `GjallarBlog` and checking confirmation; data is erased only after successful folder removal. Piwigo’s plugin-manager delete action preserves journal data for reinstalling. Use the Removal tab for the counted choice between keeping it or erasing it. Read-only installations must be removed by the server administrator.
+Entries from the first alpha may contain scripts, embedded content or inline styles. The journal no longer shows these. After settings have been saved in a newer version, going back to 0.1.0-alpha.1 requires the backup.
 
 ## Writing entries
 
-Titles accept **255 characters** and content accepts **50,000 characters of HTML source**, including tags. The editor shows live counters and the server enforces both limits. Characters mean Unicode code points; a combined emoji or accented character can contain more than one. Line endings are normalized. Text is retained when ordinary validation fails.
+A title has up to **255 characters** and an entry up to **50,000 characters of HTML**, tags included. The editor counts them as you type, and the server checks both. If something is wrong, your text is kept.
 
-Entries are written in a visual editor that shows the text as the journal does. Its toolbar has undo and redo, paragraph and heading styles, code blocks, bold, italic, underline, strikethrough, inline code, links, images, tables, quotes, alignment, lists and lines. While the caret is in a table, buttons appear to add and delete rows and columns. Click an image to select it, then choose **Image layout** to change its placement, size, alternative text, caption or link, or remove it. **Edit HTML** shows the source of the entry; the browser remembers which view you used last.
+**The editor.** The text looks as it does in the journal. The toolbar has undo and redo, paragraph and heading styles, code blocks, bold, italic, underline, strikethrough, inline code, links, images, tables, quotes, alignment, lists and lines. When the caret is in a table, buttons appear for adding and deleting rows and columns. **Edit HTML** shows the source, and the browser remembers which view you used last. Without JavaScript, the plain HTML field remains.
 
-Piwigo itself comes without a text editor, so the plugin has its own, written for GjallarBlog without third-party code. It offers only formatting that the journal keeps when saving: there are no fonts or colours, and text does not flow around images. HTML that the journal does not support is listed below the editor before you save. Opening an entry never changes it, and pasted text is reduced to the supported formatting. Without JavaScript the plain HTML field remains.
+Piwigo comes without a text editor, so the plugin has its own, written for GjallarBlog without third-party code. It offers only what the journal keeps when saving: no fonts or colours, and no text flowing around images. Unsupported HTML is listed below the editor before you save. Opening an entry never changes it, and pasted text is reduced to the supported formatting.
 
-Where entries are listed, the journal shows them in full. On the Layout tab you can choose excerpts instead: the first image and the first 10 to 500 words, with a link to the entry. The number of words alone decides: an entry with no more words than the limit is shown exactly as written, with all its images and tables and without a link. Words in tables and captions count too. In longer entries, tables and further images are left out. The title always leads to the entry's own page. In Chinese and Japanese, two characters count as one word. The link says "Read more" in the visitor's language unless you enter a text of your own.
+**Images.** Paste them from the clipboard or select a file. An image is inserted at once, centred and at medium width. Click it to select it, then choose **Image layout** to change its placement, size, alternative text, caption or link, or to remove it. "Inline with text" puts it on the line, also several on the same line.
 
-Administrators see an **Add/Edit** link at the top right of the journal, which opens the Entries tab. On the page of a single entry it opens that entry.
+Photos above the server's file limit, 16 megapixels or 12,000 pixels on a side are first reduced to at most 2560 pixels on the longest side. The journal does not keep the original. The server checks every image and stores it again without its embedded data, such as the place where a photo was taken.
 
-Entries are at most 72 characters of the theme's font wide. That is about 620 to 660 pixels in the themes measured; full-width images fill the same column, and everything shrinks on smaller screens. To change it, set `max-width` for `.gjallarblog-post .post_description` in your theme's own CSS.
+**Date and time.** An entry can have any date in the past, but not in the future. The date and the time have separate fields; the time is typed, in the 24-hour or 12-hour format chosen on the Layout tab. The time is that of the gallery server. Public pages show the date only.
 
-**Preview** shows filtered content without saving it; **Publish entry** and **Save changes** make entries public immediately. Drafts are not available. A browser warning helps prevent accidental navigation away from changed forms.
+**Publishing.** **Preview** shows the filtered entry without saving it. **Publish entry** and **Save changes** make it public at once; there are no drafts. The browser warns before you leave a page with unsaved text. Deleting an entry needs a ticked box and a confirmation.
 
-Successful saves return to the saved entry on its actual list page. Deletion has a separate confirmation checkbox and names the entry in the browser confirmation.
+**Add/Edit.** Administrators see this link at the top right of the journal. It opens the Entries tab or, on the page of a single entry, that entry.
 
-Entries support a gallery-timezone publication date for historical republishing; future dates are rejected. The date and the time have separate fields; the time is typed in the 24-hour or 12-hour format chosen on the Layout tab. Images can be pasted from the clipboard or selected as files. Supported PNG, JPEG and WebP uploads are bounded, decoded and re-encoded to remove embedded metadata, then stored separately from post markup. The editor first shrinks images above the server's file limit, 16 megapixels or 12,000 pixels on a side to at most 2560 pixels on the longest side; the original is not kept in the journal. The beta.19 candidate retains beta.2's immediate image insertion with a centred block by default; use its image-list control to open layout options only when you want to change placement, size, alternative text or caption. Images do not wrap text unless inline placement is selected. Media is served through a Piwigo route. Uploads require GD with WebP support.
+## How entries are shown
 
-## Upgrading from 0.06-beta.22 or earlier
+**Excerpts.** Entries are listed in full. On the Layout tab you can choose excerpts instead: the first image and the first 10 to 500 words, with a link to the entry. The number of words alone decides. An entry with no more words than the limit is shown exactly as written, without a link. Words in tables and captions count too. Longer entries are shown without their tables and further images. In Chinese and Japanese, two characters count as one word. The link says "Read more" in the visitor's language, unless you enter a text of your own.
 
-The plugin folder has a new name, so Piwigo sees a new plugin. Do this once:
+**Width.** Entries are at most 72 characters of the theme's font wide, about 620 to 660 pixels in the themes measured. Full-width images fill the same column, and everything shrinks on smaller screens. To change it, set `max-width` for `.gjallarblog-post .post_description` in your theme's own CSS.
 
-1. Delete the folder `plugins/gjallarblog/` from the server. Do not use the Removal tab with permanent erasure. Entries and settings are in the database, images in `_data/`.
-2. Upload the folder `GjallarBlog/` to `plugins/`.
-3. Activate GjallarBlog in Administration → Plugins, on the Deactivated tab.
+**Themes.** The journal takes its colours and fonts from the theme. One exception: links inside entries are always underlined, because in some themes they look like ordinary text.
 
-Entries, images, settings and the position in the menu are taken over. The image folder is renamed to `_data/GjallarBlog/`. The database tables keep their names. Later versions can be uploaded over the existing folder. After an update from 0.92beta or earlier, the file `template/config.tpl` stays behind; it is not used and may be deleted.
+**Languages.** The journal follows the language that the visitor has in Piwigo. In a language without a translation it appears in English, except for words that Piwigo itself translates. Text in Arabic, Hebrew and other right-to-left languages starts from the right, also inside an entry in English.
 
-## Upgrading from alpha.1
+## Compatibility
 
-Back up the database and existing plugin folder, replace `plugins/GjallarBlog/` with the release package, and reload the administration page. Posts and site branding are preserved. Review older content that uses scripts, embeds or inline styles because those elements are now removed from displayed output. Existing entries above the 50,000-character limit remain readable, but must be shortened before they can be saved again. Settings change to JSON on their next save or plugin reinstall.
+| Tested | Result |
+|---|---|
+| Piwigo 16.5.0, PHP 8.4.29, MariaDB 11.4.14 | The maintainer's own gallery, where finished builds are checked |
+| Piwigo 16.5.0, PHP 8.3.6, MariaDB 11.4 | Test gallery for the builds since December 2026 |
+| Piwigo 17.0.0RC2, a prerelease | A new installation of 0.23beta passed the main tests. Updating a gallery from Piwigo 16 was not tested |
+| Piwigo 15.7.0 with PHP 8.2 and 8.3; Piwigo 16.4.0 with PHP 8.2 to 8.5 | Passed with 0.06-beta.1 in October 2026, not repeated since |
+
+Themes tried with 0.95beta or 0.96beta: Modus, Bootstrap Darkroom, Elegant, Smart Pocket, OS_glass_dark_2, Pure_autumn, Wipi and Luciano. The journal works in all of them. Elegant, Pure_autumn, OS_glass_dark_2 and Wipi are wider than a phone screen on every page of the gallery, with or without the journal.
+
+Not tested: Safari, screen readers and MySQL. [Validation](docs/VALIDATION.md) has the results for each version.
+
+## Security and data
+
+Only gallery administrators can write entries and change settings. Every change needs Piwigo's security token. Titles and form values are escaped, and all input is checked.
+
+Entries are filtered through a list of allowed HTML when they are saved, previewed and shown, using HTML Purifier. It removes scripts, event attributes, inline styles, embedded content and unsafe addresses. Even so, make only people you trust administrators.
+
+**Entries are as public as the gallery.** Restrictions on albums do not hide journal entries. Hiding the menu link does not make the journal private.
+
+To back up the journal, save the tables `<prefix>gjallarblog` and `<prefix>gjallarblog_media`, the entry `gjallarblog` in Piwigo's configuration table, and the folder `_data/GjallarBlog/media/`.
+
+## Removing the plugin
+
+Deactivating or uninstalling the plugin in Piwigo keeps entries, images and settings. If you install it again, they are back.
+
+The Removal tab, for webmasters only, deletes the plugin folder. It shows how many entries and images there are and lets you choose:
+
+- **Keep** entries, images and settings. This is the default.
+- **Erase** them permanently. You must type `GjallarBlog` and tick a box. The data is erased only after the plugin folder has been deleted.
+
+If the server does not allow Piwigo to delete the folder, the server's administrator has to do it.
 
 ## Known limitations
 
-- No automatic Evil_Blog migration. Old storage is neither changed nor removed. See [migration assessment](docs/LEGACY-MIGRATION.md).
-- Existing development tables are not automatically converted between character sets; install into a fresh GjallarBlog table for beta evaluation.
-- English, Chinese (simplified), Spanish, Arabic, French, Portuguese, Russian, German, Indonesian and Japanese are complete; all except English are awaiting review by fluent readers. The journal follows the visitor's active Piwigo language and shows English when there is no translation, except for words that Piwigo itself translates. To add a language, add it to `gjallarblog_languages()` in `include/functions.inc.php`, copy `language/en_UK/`, name the copy after the Piwigo language code, such as `it_IT`, and translate the right-hand texts in `plugin.lang.php`. Add the code to `tools/test-languages.php` so that missing texts are reported.
-- Themes evaluated: Modus and Bootstrap Darkroom. Journal styles inherit theme colors and use scoped layout rules; custom themes may need local CSS adjustments and have not all been tested.
-- The date selector offers four formats: 22 October 2026, 22-Oct-2026, 2026-10-22 and 22/10/2026. Month names follow Piwigo's language, and the time is that of the gallery server.
-- The former `?/blog/feed` redirects to Piwigo’s core `feed.php`. Journal entries are not added to the core photo feed. Piwigo’s standard feed navigation and access rules apply; hiding its menu link alone does not disable its feed endpoint.
-- ExtendedDescription integration is optional and guarded, but has not been tested as part of the beta matrix. The old FCKEditor dependency is not required.
-- Settings are stored as ASCII-escaped JSON to preserve emoji in the core configuration table. Legacy serialized settings remain readable. Downgrading to alpha.1 after saving alpha.2 settings requires restoring the backed-up configuration entry.
-- No independent penetration test, full static-analysis certification, or guarantee covering all third-party plugins.
+- One journal per gallery, without categories.
+- No drafts, no future dates, and no separate role for authors.
+- No text flow around images, and no colours, fonts or video.
+- Excerpts leave out tables, so the text can refer to a table that is only on the entry's own page.
+- All translations except English are awaiting review by fluent readers.
+- No RSS feed of its own. The old address `index.php?/blog/feed` leads to Piwigo's feed, which does not contain journal entries.
+- No automatic import from Evil_Blog; its data is neither changed nor removed. See the [migration assessment](docs/LEGACY-MIGRATION.md).
+- Working together with ExtendedDescription is prepared but not tested.
+- There has been no independent security review.
 
-## Development and packaging
+## Development
 
-The public `tools/` folder contains source checks, focused tests, and the package/release utilities. Run `python tools/build-package.py` to create `dist/GjallarBlog-<version>.zip`; the archive contains the plugin under `GjallarBlog/`. The Docker/WSL gallery setup, fixture seeding, local credentials and raw test logs stay in the maintainer's checkout and are ignored by Git. The compatibility matrix and its limits are summarized in [validation](docs/VALIDATION.md).
+The plugin is in [`plugins/GjallarBlog/`](plugins/GjallarBlog/). Tests and build tools are in `tools/`, documentation is in `docs/`; neither is part of the package.
 
-See [changelog](CHANGELOG.md), [attribution/licensing](NOTICE.md), and [source provenance](docs/UPSTREAM.md). Report defects through [GitHub issues](https://github.com/Ainz/piwigo/issues); report sensitive security details privately to the maintainer before posting publicly.
+`python tools/build-package.py` checks the source and creates `dist/GjallarBlog-<version>.zip`. It needs Python 3 and PHP. The [release process](docs/VERSIONING.md#release-process) describes every step.
+
+To add a language:
+
+1. Copy `language/en_UK/` and name the copy after Piwigo's language code, such as `it_IT`.
+2. Translate `description.txt` and the right-hand texts in `plugin.lang.php`.
+3. Add the code to `gjallarblog_languages()` in `include/functions.inc.php`, and to `tools/test-languages.php`, which reports missing texts.
+
+Report faults under [GitHub issues](https://github.com/Ainz/piwigo/issues). Please report security problems privately to the maintainer, dev@conram.it, before writing about them in public.
+
+## Documentation
+
+- [Changelog](CHANGELOG.md): what changed in each version
+- [Release notes](docs/RELEASE-NOTES.md): the current version in short
+- [Decision log](docs/DECISIONS.md): what was decided, and why
+- [Build history](docs/BUILDS.md): every package with its checksum
+- [Validation](docs/VALIDATION.md): what was tested, and what was not
+- [Versioning](docs/VERSIONING.md): version numbers and the release process
+- [Attribution and licensing](NOTICE.md), [origin of the code](docs/UPSTREAM.md) and [migration from Evil_Blog](docs/LEGACY-MIGRATION.md)
 
 ## License
 
 GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
-
-## Documentation guide
-
-- Gallery owners: this README covers installation, use, compatibility and limitations.
-- Test results: [validation](docs/VALIDATION.md) summarizes the current version first, followed by earlier versions in release order.
-- Maintainers: [decisions](docs/DECISIONS.md) records what was decided and why; [build history](docs/BUILDS.md) lists every package; [versioning](docs/VERSIONING.md) covers tags and Piwigo updates; [legacy migration](docs/LEGACY-MIGRATION.md) records the Evil_Blog assessment; [upstream provenance](docs/UPSTREAM.md) records attribution and lineage.
-- Release preparation: [release notes](docs/RELEASE-NOTES.md) and [changelog](CHANGELOG.md) describe candidate changes and version history. Development automation stays on the maintainer's machine.
-

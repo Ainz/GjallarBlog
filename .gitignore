@@ -16,3 +16,6 @@
 
 # Test site backups (database dump and gallery files); never commit.
 /backups-of-test-site_gallert.conram.com/
+
+# ZIP of the whole checkout, including the test galleries.
+/GjallarBlog.zip

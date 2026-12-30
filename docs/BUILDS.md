@@ -2,7 +2,9 @@
 
 Every package built so far, with its SHA-256, so that a copy found later can be identified. "Live" means a check on the maintainer's gallery is on record; other builds may have been uploaded too. What changed is in the [changelog](../CHANGELOG.md).
 
-Only the four packages marked "On GitHub" and the latest build are kept. The source of beta.1 is in Git (commit `f4ed66e`); the builds from beta.2 to 0.91beta were never committed one by one, so they cannot be rebuilt once their packages are deleted.
+The four packages marked "On GitHub" are published. Older local packages are deleted from time to time. The source of the versions marked "committed to Git" can be found there, and so can that of 0.06-beta.1 (`f4ed66e`). The other builds were never committed one by one and cannot be rebuilt once their packages are gone.
+
+A new package gets a new checksum even if the source is the same, because its files carry the build time.
 
 | Version | Date | Notes | SHA-256 |
 |---|---|---|---|
@@ -46,10 +48,10 @@ Only the four packages marked "On GitHub" and the latest build are kept. The sou
 | 0.29beta | 2026-12-29 | Live | `93f2557dd86c839b070042ad760a06a22ec453399af2eb8cfe0fbbf041f259a8` |
 | 0.91beta | 2026-12-29 | Live | `d1e366cf243c98b4b91faa6b811a7e15f7c393e2d3d5f4df98930eb6e4babd9c` |
 | 0.92beta | 2026-12-29 | Live; committed to Git (`583c08d`) | `7f2e8b55123e1f9febc6a0582cb5d94aa0e2ba7fe3f970b91f00c251bc919cc3` |
-| 0.93beta | 2026-12-30 | Live | `0afc40d6db36692395f7649bd92e834cb3aae29dd282ef9c6d0ed9253b164058` |
-| 0.94beta | 2026-12-30 | Live; committed to Git (`13ae2d9`) | `caaf9a5b9a503ade904bb7640addc7ae8eb5392f0ab8d700bc394125ed0a106d` |
+| 0.93beta | 2026-12-30 | Live; excerpts, four tabs, ten languages | `0afc40d6db36692395f7649bd92e834cb3aae29dd282ef9c6d0ed9253b164058` |
+| 0.94beta | 2026-12-30 | Live after a second upload, the first was damaged; committed to Git (`13ae2d9`) | `caaf9a5b9a503ade904bb7640addc7ae8eb5392f0ab8d700bc394125ed0a106d` |
 | 0.95beta | 2026-12-30 | Live; committed to Git (`91810c7`) | `dd89067b623d8ee0229a7be1f17a76a0cee3711efea20ab4586b73f9c8bce8b6` |
-| 0.96beta | 2026-12-30 | Live; kept until its successor is approved | `2e36d3329e83ad28cc61db375b409f4bf6b254531f34b14effc2bffb299f8a9d` |
-| 0.97beta | 2026-12-30 | Live; administration in Piwigo's style | `4c4225d823bad5ebcc36446dba633b494aa9cd4a969797ae751155fd472e5d96` |
-| 0.98beta | 2026-12-30 | Live; line below the introduction on each tab, larger logo | `656b60d39b3868490d8e96d062745348f7d2a6436671efb6b5311e8f5a914aac` |
-| 0.99beta | 2026-12-30 | Logo only beside the open author information | `7d84b5ff1f07bfaea586b5210cac4f0567d9a9f69ef035c1746442c5ef666bc7` |
+| 0.96beta | 2026-12-30 | Live; longer entries, mixed text directions; committed to Git (`b40fa64`) | `2e36d3329e83ad28cc61db375b409f4bf6b254531f34b14effc2bffb299f8a9d` |
+| 0.97beta | 2026-12-30 | Live; administration in Piwigo's style; committed as part of 0.99beta | `4c4225d823bad5ebcc36446dba633b494aa9cd4a969797ae751155fd472e5d96` |
+| 0.98beta | 2026-12-30 | Live; line below the introduction on each tab, larger logo; committed as part of 0.99beta | `656b60d39b3868490d8e96d062745348f7d2a6436671efb6b5311e8f5a914aac` |
+| 0.99beta | 2026-12-30 | Live; logo only beside the open author information; approved by the owner; committed to Git (`4ca0c4b`). README, changelog and notices were revised after this build, the code was not | `7d84b5ff1f07bfaea586b5210cac4f0567d9a9f69ef035c1746442c5ef666bc7` |

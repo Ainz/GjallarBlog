@@ -14,6 +14,10 @@ A comparison of 0.92beta with the original code (30 December 2026) found no unch
 
 Claude (Anthropic) wrote most of the current code under the maintainer's direction. ChatGPT (OpenAI) wrote parts of the earlier versions and gave additional review and input.
 
+Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT and contributors. The main file, `main.inc.php`, names the author, helpers, license and origin; our other files carry a short notice. Files from Piwigo and HTML Purifier keep their own notices and nothing else.
+
+The icons on the administration pages come from the icon font that Piwigo loads there. No font is part of the package. The icons in the editor's toolbar were drawn for GjallarBlog.
+
 The unused inherited RSS bitmap is not part of the plugin package; its historical copy remains in Git history.
 
 ## Bundled HTML Purifier

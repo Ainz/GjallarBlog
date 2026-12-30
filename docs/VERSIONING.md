@@ -12,7 +12,7 @@ Adopted 28 December 2026 by the owner's decision, revised 29 December 2026. Vers
 
 Earlier versions, from `0.1.0-alpha.1` to `0.06-beta.22`, keep their names. `0.06-beta.22` is followed by `0.23beta`; Piwigo and PHP sort it after all of them.
 
-**0.99beta** is the current version. It is not published. [Build history](BUILDS.md) lists every package with its checksum. The builder stamps files with the build time (UTC), so two builds of the same source have different checksums.
+**0.99beta** is the current version, approved by the owner on 30 December 2026. It is not published. [Build history](BUILDS.md) lists every package with its checksum. The builder stamps files with the build time (UTC), so two builds of the same source have different checksums.
 
 ## History of the convention
 
@@ -40,18 +40,36 @@ Official source references: [Piwigo 16 core updater](https://github.com/Piwigo/P
 
 ## Release process
 
-A commit is not a release. Every published version needs a new, unused number with matching tag, package name and release metadata.
+A commit is not a release. Every build gets a new, unused number, and the plugin header, tag, package name and release title all use it.
 
-1. Update `plugins/GjallarBlog/main.inc.php`, current README/release notes and the changelog, and add the new package to `docs/BUILDS.md` and any decision to `docs/DECISIONS.md`; preserve historical version references.
-   The credit block near the top of `main.inc.php` names the version too. Its text is in `tools/credits.txt`, with `{version}` in place of the number; copy it from there, one line per comment line. Every other PHP, template, CSS and JavaScript file of our own starts with the two-line copyright notice. Leave files from Piwigo and HTML Purifier alone. `tools/check-package.php` stops the build if the block, its version number or a notice is missing. When the year changes, update the years there as well.
-2. Run `php tools/check-package.php` and `python tools/build-package.py`. The package builder reads the version from `plugins/GjallarBlog/main.inc.php`, writes a ZIP with the required `GjallarBlog/` install folder, and creates its SHA-256 file. It excludes local test evidence and the unused RSS image.
-3. Test version ordering and core upgrade behavior on disposable Piwigo 15/16 galleries with `tools/test-versioning.php --upgrade` and `GJALLARBLOG_DISPOSABLE=1`. Keep raw results in the ignored local `docs/test-evidence/` folder; summarize outcomes in `docs/VALIDATION.md`.
-4. Commit, push and create a new `v<version>` tag at the exact tested commit. `python tools/publish-release.py publish` verifies this tag, metadata, archive contents, checksum and clean working tree before creating the GitHub release. It derives prerelease status from the suffix.
-5. For piwigo.org, build with the Plugin URI `https://piwigo.org/ext/extension_view.php?eid=NNN` and upload the ZIP. Without that address, galleries are not told about updates. There is no beta channel: a revision is offered to every gallery with the chosen Piwigo versions.
-6. When updating a gallery by hand, delete `plugins/GjallarBlog/` on the server before uploading, but do not use the Removal tab. The upload of 0.94beta over the old folder left the ends of longer old files in place. Entries, images and settings are stored elsewhere and stay.
-7. Run `python tools/publish-release.py verify` to download published assets again and verify their hashes and metadata. Preserve older releases.
+**Prepare**
 
-The Piwigo updater can compare the installed version with revisions advertised by PEM. The normal update-notification screen cannot discover this source version until GjallarBlog has a PEM extension identity and published revision. GitHub prerelease status alone is not queried by Piwigo. See the official [extension publishing guide](https://github.com/Piwigo/Piwigo/wiki/Publishing-an-extension).
+1. Set the version in `plugins/GjallarBlog/main.inc.php`, in three places: the plugin header, the credit block and `GJALLARBLOG_VERSION`.
+2. Name the version in `README.md`, `docs/RELEASE-NOTES.md` and above, and describe the changes in `CHANGELOG.md`. Do not change what is written about older versions.
+3. Write decisions and their reasons in `docs/DECISIONS.md`.
 
-Version-order and autoupdate results are summarized by release in [validation](VALIDATION.md). Raw gallery logs are local maintainer files and are not part of the GitHub repository.
+**Credits**
 
+The text of the credit block is in `tools/credits.txt`, with `{version}` in place of the number. Copy it into `main.inc.php`, one line per comment line. Every other PHP, template, CSS and JavaScript file of our own starts with a short copyright notice. Files from Piwigo and HTML Purifier stay as they are. Update the years when the year changes.
+
+**Build**
+
+4. Run `python tools/build-package.py`. It first runs `php tools/check-package.php`, which stops the build if the version differs between files or a credit block or notice is missing. The package and its checksum are written to `dist/`. It contains the plugin folder and `LICENSE`, `NOTICE.md`, `README.md` and `CHANGELOG.md`; `docs/` and `tools/` are not in it. Files carry the build time, never a fixed time, because the server's PHP cache otherwise keeps running the old code.
+5. Add the package and its checksum to `docs/BUILDS.md`.
+
+**Test**
+
+6. Run `php tools/test-helpers.php` and `php tools/test-languages.php`.
+7. Install the package on a disposable gallery and test what changed. `tools/test-versioning.php --upgrade`, with `GJALLARBLOG_DISPOSABLE=1`, tests the version order and Piwigo's own update there. Summarize the results in `docs/VALIDATION.md`.
+8. On a real gallery, delete `plugins/GjallarBlog/` on the server, then upload the new folder. Do not use the Removal tab. Entries, images and settings are stored elsewhere and stay. Compare the uploaded files with the package, and open the PHP files, the journal and the four tabs.
+
+**Publish**
+
+9. Commit, push, and create the tag `v<version>` at exactly the tested commit.
+10. Run `python tools/publish-release.py publish`. It checks the tag, the metadata, the package, its checksum and the working tree, and then creates the GitHub release. Versions ending in `beta` become prereleases.
+11. Run `python tools/publish-release.py verify`, which downloads the published files and checks them again. Leave older releases as they are.
+12. For piwigo.org, build with the Plugin URI `https://piwigo.org/ext/extension_view.php?eid=NNN`, where NNN is the number of the extension page, and upload the ZIP. Without that address, galleries are not told about updates. There is no beta channel: a revision is offered to every gallery with the chosen Piwigo versions.
+
+Piwigo finds updates only on piwigo.org, not on GitHub. Until GjallarBlog has a page there, updates are made by hand. See Piwigo's [guide to publishing an extension](https://github.com/Piwigo/Piwigo/wiki/Publishing-an-extension).
+
+Raw test results stay on the maintainer's machine; [validation](VALIDATION.md) has the summaries.
