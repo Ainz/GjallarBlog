@@ -1,11 +1,11 @@
 {* GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
 <h2>GjallarBlog · {'Layout'|translate}</h2>
-<form method="post" action="{$GB_ADMIN|escape}" class="gjallarblog-admin gb-theme-{$GB_ADMIN_THEME}" data-gb-form {if $GB_UNSAVED}data-gb-unsaved{/if} data-limit-message="{'Use no more than %s characters.'|translate|escape}">
+<form method="post" action="{$GB_ADMIN|escape}" class="gjallarblog-admin gb-with-savebar gb-theme-{$GB_ADMIN_THEME}" data-gb-form {if $GB_UNSAVED}data-gb-unsaved{/if} data-limit-message="{'Use no more than %s characters.'|translate|escape}">
   <input type="hidden" name="pwg_token" value="{$PWG_TOKEN|escape}">
   {include file=$GB_INTRO_TEMPLATE}
   {if $GB_NOTICE}<p class="gb-notice" role="status">{$GB_NOTICE|escape}</p>{/if}
   {if $GB_ERRORS}<div class="gb-error-summary" role="alert" tabindex="-1"><p>{'Please correct the highlighted fields. Your text has been kept.'|translate}</p><ul>{foreach from=$GB_ERRORS item=error}<li>{$error|escape}</li>{/foreach}</ul></div>{/if}
-  <fieldset id="journal-page" tabindex="-1"><legend>{'Journal page'|translate}</legend>
+  <fieldset id="journal-page" tabindex="-1"><legend><span class="icon-book icon-blue gb-round-icon" aria-hidden="true"></span>{'Journal page'|translate}</legend>
     <p>{'The journal always has a page of its own, with page numbers when there are more entries than fit on one page.'|translate} <a href="{$GB_JOURNAL|escape}">{'Open the journal page'|translate}</a></p>
     <label for="gb-page-size">{'Entries per page'|translate}</label>
     <input type="number" id="gb-page-size" name="posts_per_page" min="1" max="999" value="{$GB_SETTINGS.posts_per_page|escape}" required aria-describedby="gb-help-page-size{if isset($GB_ERRORS.posts_per_page)} gb-error-page-size{/if}" {if isset($GB_ERRORS.posts_per_page)}aria-invalid="true"{/if}>
@@ -13,7 +13,7 @@
     <p class="gb-help" id="gb-help-page-size">{'Choose any number of entries for each page of the journal. Keep the length of the page and the layout of your site in mind.'|translate}</p>
     <p class="gb-help">{'Entries are at most about 620 to 660 pixels wide, depending on the theme\'s font. Full-width images fill the same column. On smaller screens, entries shrink to fit.'|translate}</p>
   </fieldset>
-  <fieldset id="home-albums" tabindex="-1"><legend>{'Home and album pages'|translate}</legend>
+  <fieldset id="home-albums" tabindex="-1"><legend><span class="icon-home icon-green gb-round-icon" aria-hidden="true"></span>{'Home and album pages'|translate}</legend>
     <p>{'You can also show the latest entries on the home page and on album pages. The two choices are independent of each other. Choose Hidden for both to show entries on the journal page only.'|translate}</p>
     <label for="gb-home_display">{'Gallery home'|translate}</label>
     <select id="gb-home_display" name="home_display" aria-describedby="gb-help-home_display{if isset($GB_ERRORS.home_display)} gb-error-home_display{/if}" {if isset($GB_ERRORS.home_display)}aria-invalid="true"{/if}>
@@ -36,7 +36,7 @@
     {if isset($GB_ERRORS.recent_entries)}<p class="gb-error" id="gb-error-recent">{$GB_ERRORS.recent_entries|escape}</p>{/if}
     <p class="gb-help" id="gb-help-recent">{'For the home page and album pages: 1 to 5 entries. A link below them opens the journal page with all entries.'|translate}</p>
   </fieldset>
-  <fieldset id="excerpts" tabindex="-1"><legend>{'Excerpts'|translate}</legend>
+  <fieldset id="excerpts" tabindex="-1"><legend><span class="icon-docs icon-purple gb-round-icon" aria-hidden="true"></span>{'Excerpts'|translate}</legend>
     <label class="gb-check"><input type="checkbox" name="excerpts" aria-describedby="gb-help-excerpts" {if $GB_SETTINGS.excerpts}checked{/if}> {'Show an excerpt instead of the full entry'|translate}</label>
     <p id="gb-help-excerpts" class="gb-help">{'Applies wherever entries are listed: on the journal page, the home page and album pages. An excerpt has the first image and the first words of the entry. Entries with no more words than that are shown exactly as written.'|translate}</p>
     <label for="gb-excerpt_words">{'Number of words'|translate}</label>
@@ -48,7 +48,7 @@
     {if isset($GB_ERRORS.more_label)}<p class="gb-error" id="gb-error-more_label">{$GB_ERRORS.more_label|escape}</p>{/if}
     <p class="gb-help" id="gb-help-more_label">{'Leave this empty to show "Read more" in each visitor\'s language. Your own text is shown to everyone as you write it. Up to 60 characters.'|translate}</p>
   </fieldset>
-  <fieldset id="date-time" tabindex="-1"><legend>{'Date and time'|translate}</legend>
+  <fieldset id="date-time" tabindex="-1"><legend><span class="icon-clock icon-yellow gb-round-icon" aria-hidden="true"></span>{'Date and time'|translate}</legend>
     <label class="gb-check"><input type="checkbox" name="show_date" aria-describedby="gb-help-show_date" {if $GB_SETTINGS.show_date}checked{/if}> {'Show dates'|translate}</label>
     <p id="gb-help-show_date" class="gb-help">{'Show the publication date alongside each entry on journal, home and album pages.'|translate}</p>
     <p id="gb-help-date_format" class="gb-help">{'These settings only choose how dates and times are written. The language follows Piwigo, and the time is that of the gallery server.'|translate}</p>
@@ -68,5 +68,10 @@
     {if isset($GB_ERRORS.time_format)}<p id="gb-error-time_format" class="gb-error">{$GB_ERRORS.time_format|escape}</p>{/if}
     <p id="gb-help-time_format" class="gb-help">{'Used when you write and manage entries. Public pages show the date only.'|translate}</p>
   </fieldset>
-  <button class="gb-primary" type="submit" name="submit_config" value="1">{'Save settings'|translate}</button>
+  <div class="savebar-footer">
+    <div class="savebar-footer-start"></div>
+    <div class="savebar-footer-end">
+      <div class="savebar-footer-block"><button class="buttonLike" type="submit" name="submit_config" value="1"><i class="icon-floppy" aria-hidden="true"></i> {'Save settings'|translate}</button></div>
+    </div>
+  </div>
 </form>

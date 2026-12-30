@@ -62,12 +62,12 @@ $template->func_combine_css([
 ]);
 
 $tabsheet = new tabsheet();
-$tabsheet->add('manage', l10n('Entries'), Gjallarblog_Admin . '-manage');
-$tabsheet->add('layout', l10n('Layout'), Gjallarblog_Admin . '-layout');
-$tabsheet->add('options', l10n('Options'), Gjallarblog_Admin . '-options');
+$tabsheet->add('manage', '<span class="icon-pencil"></span>' . l10n('Entries'), Gjallarblog_Admin . '-manage');
+$tabsheet->add('layout', '<span class="icon-th-large"></span>' . l10n('Layout'), Gjallarblog_Admin . '-layout');
+$tabsheet->add('options', '<span class="icon-cog"></span>' . l10n('Options'), Gjallarblog_Admin . '-options');
 if (is_webmaster())
 {
-    $tabsheet->add('remove', l10n('Removal'), Gjallarblog_Admin . '-remove');
+    $tabsheet->add('remove', '<span class="icon-trash-1"></span>' . l10n('Removal'), Gjallarblog_Admin . '-remove');
 }
 $tabsheet->select($page['tab']);
 $tabsheet->assign();

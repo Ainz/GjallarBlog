@@ -238,8 +238,6 @@ $lang['Remove the plugin from the gallery, and choose whether its entries stay o
 $lang['Before you remove'] = 'Avant la suppression';
 $lang['Entries, images and settings'] = 'Billets, images et réglages';
 $lang['The author'] = 'L\'auteur';
-$lang['Show details'] = 'Afficher les détails';
-$lang['Hide details'] = 'Masquer les détails';
 $lang['GjallarBlog gives a Piwigo gallery its own journal. It is developed and maintained by %s.'] = 'GjallarBlog donne à une galerie Piwigo son propre journal. Il est développé et maintenu par %s.';
 $lang['Project page on GitHub'] = 'Page du projet sur GitHub';
 $lang['On this page'] = 'Sur cette page';

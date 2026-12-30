@@ -1,4 +1,4 @@
-GjallarBlog **0.96beta** is a journal for Piwigo galleries: news and stories with pictures, on a page of its own or beside the albums.
+GjallarBlog **0.99beta** is a journal for Piwigo galleries: news and stories with pictures, on a page of its own or beside the albums.
 
 - Write in a visual editor with headings, lists, tables, quotes, code, links, images and text alignment. The HTML source is one click away.
 - Paste or upload PNG, JPEG and WebP images. Large photos are shrunk in the browser first.

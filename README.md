@@ -2,11 +2,11 @@
 
 A journal plugin for Piwigo, developed and maintained by Rikard Malmborg (Ainz) and derived from **Evil_Blog by EvilKant**, with contributions from Piwigo translators. The original Git history is preserved.
 
-**Release status:** 0.96beta is the current local test version. It has excerpts, ten languages and settings on two tabs. The latest published package is 0.04-alpha.1. The [changelog](CHANGELOG.md) describes every version.
+**Release status:** 0.99beta is the current local test version. It has excerpts, ten languages and settings on two tabs. The latest published package is 0.04-alpha.1. The [changelog](CHANGELOG.md) describes every version.
 
 ## Installation
 
-1. For normal installation, download the latest published package from [Releases](https://github.com/Ainz/piwigo/releases). Version 0.96beta is a local test version and is not published.
+1. For normal installation, download the latest published package from [Releases](https://github.com/Ainz/piwigo/releases). Version 0.99beta is a local test version and is not published.
 2. Extract its single `GjallarBlog/` directory into your gallery's `plugins/` directory. Use this release ZIP rather than GitHub's source archive.
 3. In Piwigo Administration → Plugins, install and activate **GjallarBlog**.
 4. Set the journal name and description on the Options tab, and what is shown where on the Layout tab. The journal always has its own page. You can also show the latest one to five entries above or below the albums, separately for the home page and for album pages.

@@ -15,6 +15,8 @@ The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, Mari
 | 0.28beta | 29 December | Files match, no open faults |
 | 0.29beta | 29 December | 165 of 165 files match; guests do not see the Add/Edit link on seven kinds of page |
 | 0.91beta | 29 December | 165 of 165 files match. Ten entries of 500 to 2,500 characters with many images showed the three editor faults fixed in 0.92beta |
+| 0.98beta | 30 December | 175 of 175 files match, and all 263 PHP files answer as on the test gallery. 28 views of public pages open without errors. The four administration tabs in the light and dark theme, the author panel open and closed, and the image dialog |
+| 0.97beta | 30 December | 175 of 175 files match, and all 263 PHP files answer as on the test gallery. Four journal pages and ten entries open without errors at 1280 and 375 pixels. All four administration tabs in the light and dark theme: contrast, tick boxes with the keyboard, the save bar on both settings tabs, the editor and the image dialog. Opening saved entries changes nothing |
 | 0.96beta | 30 December | 175 of 175 files match, and all 263 PHP files answer as on the test gallery. Four journal pages and ten entries open without errors at 1280 and 375 pixels, with side margins, underlined links and better excerpt endings; the Arabic and Hebrew paragraphs of one entry start on the right. The four administration tabs work, and opening saved entries changes nothing. The image fixes were tried in the editor without saving |
 | 0.95beta | 30 December | 175 of 175 files match; no plugin PHP file fails; settings kept. Excerpts are on, at 60 words: 26 entries on six pages, the short ones in full, with their images and tables, the longer ones shortened with "Read more" |
 | 0.94beta | 30 December | First upload damaged: twelve files that had become shorter kept the end of their 0.93beta version, and the journal stopped with a parse error in `blog.php`. After deleting the plugin folder on the server and uploading again, 175 of 175 files match, no plugin PHP file fails, and the journal, entries and administration work. Entries and settings were not affected |
@@ -22,6 +24,28 @@ The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, Mari
 | 0.92beta | 29 December | 165 of 165 files match; the entries open. The new buttons were not tried there. The maintainer confirmed that the plugin works on a phone |
 
 Still untested in any version since 0.23beta: Safari, screen readers, MySQL, input methods for Chinese and similar, and pasting from a real Word window.
+
+## 30 December 2026: 0.99beta
+
+Only the author information at the top of the administration tabs changed, with its stylesheet, and two unused texts were removed from the language files. Checked on the same disposable gallery, in ten languages at 1280 and 375 pixels, and in English also in the dark theme and at 650 and 820 pixels: closed it is one line without the logo, the title and the arrow stay in place when it opens, and the logo stands beside the text, on the left in Arabic. It works with the keyboard and stays as it was left after a reload. The four tabs, contrast, keyboard, settings and the editor in Chromium were checked again. All passed. The editor in Firefox, security, removal, dates and links were not repeated.
+
+## 30 December 2026: 0.98beta
+
+Only the administration stylesheet and the size of the logo in one template changed. Checked on the same disposable gallery: the four tabs in ten languages, light and dark, at 1280 and 375 pixels, the author panel open and closed, the Arabic layout, contrast, keyboard, the editor in Chromium and Firefox, and the settings. All passed. The checks of security, removal, dates and links were not repeated.
+
+## 30 December 2026: 0.97beta
+
+Only the administration pages changed. Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6, Chromium and Firefox.
+
+| Check | Result |
+|---|---|
+| The four tabs in ten languages, light and dark, at 1280 and 375 pixels | Passed |
+| Contrast of every text on the four tabs, in messages, tool panels and the image dialog, light and dark: at least 4.5:1, except in disabled buttons | Passed |
+| Tick boxes and choices with the keyboard only, with a visible focus ring | Passed |
+| The save bar saves, and leaves the last setting visible, and does not disappear in Arabic under Piwigo's menu | Passed |
+| The older checks of the editor in both browsers; languages, layout, dates, links, security, removal and the PHP tools | Passed |
+
+At about 700 pixels the page is a little wider than the window, as Piwigo's own configuration page is. Not tested: Safari, real phones and screen readers.
 
 ## 30 December 2026: 0.96beta
 

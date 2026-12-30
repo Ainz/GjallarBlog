@@ -102,7 +102,7 @@
     <label>{'Link address (https://… or a gallery path)'|translate}<input type="text" data-image-link autocomplete="off" spellcheck="false" dir="ltr"></label>
     <label>{'Placement'|translate}<select data-image-layout><option value="center">{'Own row · centred'|translate}</option><option value="left">{'Own row · left'|translate}</option><option value="right">{'Own row · right'|translate}</option><option value="inline">{'Inline with text'|translate}</option></select></label>
     <label data-image-size-label>{'Image width'|translate}<select data-image-size><option value="small">{'Small'|translate}</option><option value="medium" selected>{'Medium'|translate}</option><option value="full">{'Full width'|translate}</option></select></label>
-    <div class="gb-actions"><button type="button" data-image-insert>{'Save image layout'|translate}</button><button type="button" class="gb-danger" data-image-remove>{'Remove image'|translate}</button><button type="button" data-image-cancel>{'Cancel'|translate}</button></div>
+    <div class="gb-actions"><button type="button" class="buttonLike" data-image-insert>{'Save image layout'|translate}</button><button type="button" class="gb-danger" data-image-remove>{'Remove image'|translate}</button><button type="button" data-image-cancel>{'Cancel'|translate}</button></div>
     <p class="gb-image-status" data-image-status role="status" aria-live="polite"></p>
   </dialog>
   <div class="gjallarblog-post gb-visual-frame" data-visual-frame hidden><div class="post_description gb-visual" data-visual contenteditable="true" role="textbox" aria-multiline="true" dir="auto" aria-labelledby="gb-body-label-{$editor_id}" aria-describedby="gb-body-count-{$editor_id} gb-body-help-{$editor_id}"></div></div>
@@ -129,7 +129,7 @@
 &lt;img src="_data/example.jpg" alt="{'Describe the image'|translate}"&gt;</pre>
   </details>
   <div class="gb-actions">
-    <button class="gb-primary" type="submit" name="submit_post" value="1">{$submit_label|escape}</button>
+    <button class="buttonLike" type="submit" name="submit_post" value="1">{$submit_label|escape}</button>
     <button type="submit" name="preview" value="1">{'Preview'|translate}</button>
     {if $editor_id}<a href="{$ROOT_URL}index.php?/blog/id/{$editor_id}">{'View published entry'|translate}</a>{/if}
   </div>

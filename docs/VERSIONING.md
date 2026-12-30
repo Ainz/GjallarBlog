@@ -12,7 +12,7 @@ Adopted 28 December 2026 by the owner's decision, revised 29 December 2026. Vers
 
 Earlier versions, from `0.1.0-alpha.1` to `0.06-beta.22`, keep their names. `0.06-beta.22` is followed by `0.23beta`; Piwigo and PHP sort it after all of them.
 
-**0.96beta** is the current version. It is not published. [Build history](BUILDS.md) lists every package with its checksum. The builder stamps files with the build time (UTC), so two builds of the same source have different checksums.
+**0.99beta** is the current version. It is not published. [Build history](BUILDS.md) lists every package with its checksum. The builder stamps files with the build time (UTC), so two builds of the same source have different checksums.
 
 ## History of the convention
 

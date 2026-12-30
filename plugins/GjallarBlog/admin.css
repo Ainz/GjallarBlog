@@ -2,57 +2,86 @@
  * GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
  * License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
  */
-.gjallarblog-admin { --gb-paper:#fff; --gb-ink:#242424; --gb-muted:#4b4b4b; --gb-field:#fff; --gb-line:#858585; --gb-link:#185485; --gb-primary:#185485; --gb-danger:#9b2020; --gb-bar:#f3f3f3; --gb-hover:#dcdcdc; max-width:980px; margin:24px 0; padding:0 20px; box-sizing:border-box; text-align:start; color:var(--gb-ink); font-size:15px; line-height:1.55; background:var(--gb-paper); }
+/* The pages follow Piwigo's own administration: icon headings without boxes, flat grey fields, orange buttons.
+   Three things differ on purpose: the text is darker, links in running text are underlined, and tick boxes work with the keyboard. */
+.gjallarblog-admin { --gb-paper:#fff; --gb-sheet:#fafafa; --gb-ink:#3c3c3c; --gb-muted:#666; --gb-field:#f3f3f3; --gb-line:#ddd; --gb-link:#3a3a3a; --gb-danger:#b03024; --gb-bar:#f3f3f3; --gb-hover:#ddd; --gb-button:#e8e8e8; --gb-tick:#777; max-width:1009px; margin:0; padding:0 20px; box-sizing:border-box; text-align:start; color:var(--gb-ink); font-size:14px; line-height:1.55; }
 /* Piwigo switches its administration color stylesheet; inherit that choice. */
-.gjallarblog-admin.gb-theme-roma { --gb-paper:#222; --gb-ink:#f5f5f5; --gb-muted:#ddd; --gb-field:#333; --gb-line:#aaa; --gb-link:#a8d4ff; --gb-primary:#245b87; --gb-danger:#ffb5b5; --gb-bar:#2c2c2c; --gb-hover:#4a4a4a; }
-.gjallarblog-admin.gb-header { display:flex; align-items:flex-start; gap:20px; margin:10px 0; }
-.gb-header > img { flex:none; display:block; width:61px; height:60px; }
-.gb-header details { flex:1; min-width:0; padding:0; }
-.gb-header summary { display:flex; align-items:center; gap:4px 16px; min-height:60px; box-sizing:border-box; list-style:none; }
+.gjallarblog-admin.gb-theme-roma { --gb-paper:#444; --gb-sheet:#333; --gb-ink:#ddd; --gb-muted:#bbb; --gb-field:#333; --gb-line:#666; --gb-link:#eee; --gb-danger:#ffb5b5; --gb-bar:#3a3a3a; --gb-hover:#666; --gb-button:#525252; --gb-tick:#aaa; }
+/* The title never moves: the logo appears beside the text when the details are open, as high as its three lines. On narrow screens it starts below the title, so that the title does not wrap. */
+.gjallarblog-admin.gb-header { max-width:none; padding:12px 20px; border-bottom:1px solid var(--gb-line); }
+.gb-header details { position:relative; width:fit-content; max-width:100%; padding:0; }
+.gb-header details[open] { min-height:88px; }
+.gjallarblog-admin.gb-header summary { display:flex; align-items:center; gap:14px; width:fit-content; margin:-6px 0; padding:6px 0; line-height:22px; list-style:none; }
 .gb-header summary::-webkit-details-marker { display:none; }
-.gb-header summary::after { content:""; flex:none; width:8px; height:8px; margin:0 6px 4px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.gb-header summary::after { content:""; flex:none; width:8px; height:8px; margin:0 4px 4px; margin-inline-start:0; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
 .gb-header details[open] > summary::after { margin-bottom:-4px; transform:rotate(225deg); }
-.gb-header .gb-about-toggle { margin-inline-start:auto; font-weight:400; color:var(--gb-muted); }
-.gb-header details[open] .gb-about-show, .gb-header details:not([open]) .gb-about-hide { display:none; }
-@media(max-width:700px) { .gb-header .gb-about-toggle { display:none; } .gb-header summary::after { margin-inline-start:auto; } }
-.gb-header details p { margin:0 0 10px; padding:0; text-align:start; }
-.gb-header details ul { display:flex; flex-wrap:wrap; gap:4px 24px; margin:0 0 14px; padding:0; list-style:none; }
-.gjallarblog-admin fieldset, .gjallarblog-admin .gb-new-entry, .gjallarblog-admin .gjallarblog-edit { box-sizing:border-box; min-width:0; padding:20px; margin:18px 0; border:1px solid var(--gb-line); border-radius:6px; color:inherit; }
-.gjallarblog-admin label { display:block; font-weight:600; margin:16px 0 6px; color:var(--gb-ink); }
-.gjallarblog-admin select, .gjallarblog-admin input[type=text], .gjallarblog-admin input[type=number], .gjallarblog-admin input[type=date], .gjallarblog-admin textarea { box-sizing:border-box; display:block; width:100%; max-width:100%; padding:10px; margin:0; background:var(--gb-field); color:var(--gb-ink); border:1px solid var(--gb-line); border-radius:3px; font-size:16px; }
-.gjallarblog-admin input[type=number] { max-width:120px; }
+.gb-header details img { position:absolute; top:4px; inset-inline-end:0; display:block; width:83px; height:82px; }
+.gb-header details p { margin:11px 0; padding:0; padding-inline-end:107px; line-height:22px; text-align:start; }
+.gb-header details ul { display:flex; flex-wrap:wrap; gap:4px 24px; margin:0; padding:0; padding-inline-end:107px; line-height:22px; list-style:none; }
+@media(max-width:700px) { .gb-header details[open] { min-height:120px; } .gb-header details img { top:37px; } }
+.gjallarblog-admin :is(fieldset,.gb-new-entry) { box-sizing:border-box; min-width:0; padding:0; padding-inline-start:20px; margin:0 0 22px; border:0; color:inherit; }
+.gjallarblog-admin .gjallarblog-edit { --gb-field:#eee; box-sizing:border-box; padding:6px 14px; margin:0 0 8px; margin-inline-start:20px; background:var(--gb-sheet); box-shadow:0 2px #00000024; }
+.gjallarblog-admin.gb-theme-roma .gjallarblog-edit { --gb-field:#3d3d3d; }
+.gjallarblog-admin fieldset > legend, .gjallarblog-admin .gb-new-entry > summary, .gjallarblog-admin #published-entries { display:flex; align-items:center; margin:0 0 4px; padding:0; font-size:14px; font-weight:700; color:var(--gb-ink); }
+.gjallarblog-admin fieldset > legend { width:calc(100% + 20px); }
+.gjallarblog-admin :is(fieldset > legend,.gb-new-entry > summary) { margin-inline-start:-20px; }
+.gjallarblog-admin .gb-new-entry > summary::after { content:""; flex:none; width:6px; height:6px; margin:0 10px 4px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.gjallarblog-admin .gb-new-entry[open] > summary::after { margin-bottom:-4px; transform:rotate(225deg); }
+.gjallarblog-admin .gb-new-entry > summary::-webkit-details-marker { display:none; }
+.gjallarblog-admin .gb-round-icon { flex:none; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:30px; height:30px; border-radius:50%; }
+.gjallarblog-admin.gjallarblog-admin .gb-round-icon { margin:0; margin-inline-end:7px; }
+.gjallarblog-admin .gb-round-icon::before { width:auto; margin:0; font-size:15px; }
+.gjallarblog-admin label { display:block; font-size:14px; font-weight:700; margin:12px 0 5px; color:var(--gb-ink); }
+.gjallarblog-admin :is(select,textarea,input[type=text],input[type=number],input[type=date]) { box-sizing:border-box; display:block; width:100%; max-width:100%; height:auto; padding:8px 12px; margin:0; background:var(--gb-field); color:var(--gb-ink); border:0; border-radius:0; font-family:inherit; font-size:14px; line-height:20px; }
+.gjallarblog-admin.gb-theme-roma :is(select,input[type=text],input[type=number],input[type=date]) { border:1px solid var(--gb-line); padding:7px 11px; }
+.gjallarblog-admin fieldset input[type=text] { width:526px; }
+.gjallarblog-admin.gjallarblog-admin select { padding-inline:8px; }
+.gjallarblog-admin fieldset select[name] { width:auto; min-width:min(260px,100%); }
+.gjallarblog-admin fieldset input[type=number] { width:90px; }
 .gjallarblog-admin textarea { font-family:ui-monospace,monospace; line-height:1.55; resize:vertical; }
 .gjallarblog-admin .gb-date-time { display:flex; flex-wrap:wrap; gap:0 16px; }
 .gjallarblog-admin .gb-date-time > div { flex:0 1 220px; }
-.gjallarblog-admin .gb-date-time input { height:42px; font-family:inherit; }
+.gjallarblog-admin .gb-date-time input { height:36px; }
 .gjallarblog-admin.gb-theme-roma input[type=date] { color-scheme:dark; }
-.gjallarblog-admin .gb-error { text-align:start; }
-.gjallarblog-admin .gb-check, .gjallarblog-admin .gb-delete-form label { font-weight:400; }
-.gjallarblog-admin input[type=checkbox] { margin-inline-end:8px; }
-.gjallarblog-admin button { display:inline-block; padding:9px 15px; margin:6px 0; min-height:40px; font:inherit; cursor:pointer; color:var(--gb-ink); background:var(--gb-field); border:1px solid var(--gb-line); border-radius:4px; }
-.gjallarblog-admin button.gb-primary { background:var(--gb-primary); color:#fff; border-color:var(--gb-primary); font-weight:600; }
-.gjallarblog-admin button.gb-danger { color:var(--gb-danger); border-color:var(--gb-danger); }
+.gjallarblog-admin p.gb-error { margin:5px 0; padding:0; text-align:start; }
+/* Piwigo's tick boxes hide the real one, so the keyboard cannot reach them. These are the real ones, drawn with the same icons. */
+.gjallarblog-admin :is(.gb-check,.gb-delete-form label) { display:flex; align-items:center; }
+.gjallarblog-admin :is(input[type=checkbox],input[type=radio]) { appearance:none; flex:none; display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin:0; margin-inline-end:8px; border:0; background:none; color:var(--gb-tick); font:18px/1 fontello; cursor:pointer; }
+.gjallarblog-admin input[type=checkbox]::before { content:"\e820"; }
+.gjallarblog-admin input[type=checkbox]:checked::before { content:"\e81f"; }
+.gjallarblog-admin input[type=radio]::before { content:"\f10c"; }
+.gjallarblog-admin input[type=radio]:checked::before { content:"\f192"; }
+.gjallarblog-admin :is(input[type=checkbox],input[type=radio]):checked { color:#ffa646; }
+@media(forced-colors:active) { .gjallarblog-admin :is(input[type=checkbox],input[type=radio]) { appearance:auto; } .gjallarblog-admin :is(input[type=checkbox],input[type=radio])::before { content:none !important; } }
+.gjallarblog-admin button { display:inline-block; padding:9px 12px; margin:6px 0; border:0; border-radius:0; font:bold 12px Arial,sans-serif; cursor:pointer; }
+.gjallarblog-admin button:not(.buttonLike) { color:var(--gb-ink); background:var(--gb-button); }
+.gjallarblog-admin button:not(.buttonLike):not(:disabled):hover { background:var(--gb-hover); }
+.gjallarblog-admin button.gb-danger { color:var(--gb-danger); }
 .gjallarblog-admin a { color:var(--gb-link); text-decoration:underline; }
-.gjallarblog-admin :is(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--gb-link); outline-offset:3px; }
+.gjallarblog-admin :is(a,button,input,select,textarea,summary):focus-visible { outline:2px solid var(--gb-link); outline-offset:2px; }
 .gjallarblog-admin summary { cursor:pointer; padding:6px 0; font-weight:600; overflow-wrap:anywhere; }
 .gjallarblog-admin summary small { font-weight:400; color:var(--gb-muted); }
-.gjallarblog-admin h3 { text-align:start; font-size:20px; scroll-margin-top:20px; }
-.gjallarblog-admin .gb-help { font-size:14px; color:var(--gb-muted); margin:6px 0 14px; }
-.gjallarblog-admin fieldset > p:not([class]) { margin:14px 0; padding:0; text-align:start; }
+.gjallarblog-admin h3 { text-align:start; font-size:14px; scroll-margin-top:20px; }
+.gjallarblog-admin .gb-help { max-width:90ch; font-size:13px; line-height:1.5; color:var(--gb-muted); margin:5px 0 10px; }
+.gjallarblog-admin fieldset > p:not([class]) { max-width:85ch; margin:8px 0 12px; padding:0; text-align:start; }
 .gjallarblog-admin .gb-counter { display:block; text-align:end; font-size:13px; color:var(--gb-muted); padding:3px 0; }
 .gjallarblog-admin .gb-error, .gjallarblog-admin .gb-over-limit { color:var(--gb-danger); font-weight:600; }
-.gjallarblog-admin [aria-invalid=true] { border:2px solid var(--gb-danger); }
-.gjallarblog-admin .gb-error-summary, .gjallarblog-admin .gb-notice { padding:14px; border:2px solid currentColor; }
-.gjallarblog-admin .gb-error-summary { color:var(--gb-danger); }
+.gjallarblog-admin :is(input,select,textarea)[aria-invalid=true][aria-invalid=true] { border:2px solid var(--gb-danger); }
+.gjallarblog-admin :is(.gb-error-summary,.gb-notice) { padding:12px 14px; margin:14px 0; border-inline-start:4px solid currentColor; text-align:start; }
+.gjallarblog-admin .gb-notice { color:#1d5a1d; background:#c2f5c2; font-weight:700; }
+.gjallarblog-admin .gb-error-summary > * { margin:0; text-align:start; }
+.gjallarblog-admin.gb-theme-roma .gb-notice { color:#d5f5d5; background:#2c4c2c; }
+.gjallarblog-admin .gb-error-summary { color:#8c1f16; background:#ffd5dc; }
+.gjallarblog-admin.gb-theme-roma .gb-error-summary { color:#ffdcdc; background:#6b2c2c; }
 .gjallarblog-admin .gb-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
-.gjallarblog-admin .gb-intro { margin:0 0 14px; padding:0; max-width:75ch; text-align:start; font-size:16px; }
-.gjallarblog-admin .gb-sections { display:flex; flex-wrap:wrap; margin:0 0 18px; border-bottom:1px solid var(--gb-line); text-align:start; }
-.gjallarblog-admin .gb-sections a { display:inline-flex; align-items:center; min-height:40px; text-decoration:none; }
-.gjallarblog-admin .gb-sections a:hover { text-decoration:underline; }
+.gjallarblog-admin .gb-intro { margin:16px 0 4px; padding:0; max-width:75ch; text-align:start; color:var(--gb-muted); }
+.gjallarblog-admin .gb-sections { display:flex; flex-wrap:wrap; margin:0 0 18px; padding:0 0 12px; border-bottom:1px solid var(--gb-line); text-align:start; }
+.gjallarblog-admin .gb-sections a { display:inline-flex; align-items:center; min-height:30px; font-weight:700; }
+.gjallarblog-admin .gb-sections a, .gb-header.gjallarblog-admin ul a { text-decoration:none; }
+.gjallarblog-admin .gb-sections a:hover, .gb-header.gjallarblog-admin ul a:hover { text-decoration:underline; }
 .gb-sections .gb-pipe { margin:0 12px; color:var(--gb-muted); }
-.gjallarblog-admin fieldset { padding-top:4px; scroll-margin-top:12px; }
-.gjallarblog-admin fieldset > legend { margin-bottom:0; }
-.gjallarblog-admin .gb-image-tools { box-sizing:border-box; width:min(720px,calc(100vw - 32px)); max-width:none; max-height:calc(100vh - 32px); overflow:auto; margin:auto; padding:18px; border:1px solid var(--gb-line); border-radius:6px; color:var(--gb-ink); background:var(--gb-paper); }
+.gjallarblog-admin fieldset { scroll-margin-top:12px; }
+.gjallarblog-admin .gb-image-tools { box-sizing:border-box; width:min(720px,calc(100vw - 32px)); max-width:none; max-height:calc(100vh - 32px); overflow:auto; margin:auto; padding:18px; border:0; color:var(--gb-ink); background:var(--gb-paper); }
 .gjallarblog-admin .gb-image-tools::backdrop { background:rgba(0,0,0,.58); }
 .gjallarblog-admin .gb-image-dialog-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .gjallarblog-admin .gb-image-dialog-heading strong { font-size:1.15em; }
@@ -62,32 +91,31 @@
 .gjallarblog-admin .gb-existing-images { margin:10px 0; padding:10px 0; border-top:1px solid var(--gb-line); }
 .gjallarblog-admin .gb-existing-images [data-image-list] { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
 .gjallarblog-admin .gb-existing-images button { min-height:34px; padding:5px 9px; }
-.gjallarblog-admin .gb-image-status { min-height:1.5em; margin:6px 0 0; }
+.gjallarblog-admin .gb-image-status { min-height:1.5em; margin:6px 0 0; padding:0; text-align:start; }
 .gjallarblog-admin .gb-image-insert-status { min-height:1.5em; margin:6px 0; }
 /* The hidden attribute alone does not hide an SVG, which would leave an empty space of 150 pixels. */
 .gjallarblog-admin .gb-icons { display:none; }
-.gjallarblog-admin .gb-writer { border:1px solid var(--gb-line); border-radius:4px; background:var(--gb-field); }
+.gjallarblog-admin .gb-writer { background:var(--gb-sheet); }
 .gjallarblog-admin .gb-format-tools, .gjallarblog-admin .gb-tool-panel { display:flex; flex-wrap:wrap; align-items:center; gap:4px 3px; padding:5px 4px; border-bottom:1px solid var(--gb-line); background:var(--gb-bar); }
 .gjallarblog-admin .gb-toolbox { position:sticky; top:0; z-index:2; }
-.gjallarblog-admin .gb-format-tools { border-radius:3px 3px 0 0; }
 .gjallarblog-admin .gb-tool-panel { gap:8px; }
 .gjallarblog-admin :is(.gb-format-tools,.gb-tool-panel,.gb-visual-frame,.gb-writer textarea,.gb-tool-group button,.gb-tool-panel button)[hidden] { display:none; }
 .gjallarblog-admin .gb-tool-group { display:inline-flex; flex-wrap:wrap; gap:0; padding-inline-end:3px; border-inline-end:1px solid var(--gb-line); }
 .gjallarblog-admin .gb-tool-group:not(:has(> :not([hidden]))) { display:none; }
 .gjallarblog-admin .gb-tool-group:has(+ .gb-html-switch) { border:0; }
-.gjallarblog-admin .gb-tool-group button { display:inline-flex; align-items:center; justify-content:center; width:29px; height:34px; min-height:0; margin:0; padding:0; border-color:transparent; background:transparent; }
-.gjallarblog-admin .gb-tool-group button:not(:disabled):hover { background:var(--gb-hover); }
-.gjallarblog-admin .gb-tool-group button[aria-pressed=true], .gjallarblog-admin .gb-html-switch[aria-pressed=true] { background:var(--gb-hover); border-color:var(--gb-line); }
+.gjallarblog-admin .gb-tool-group button { display:inline-flex; align-items:center; justify-content:center; width:29px; height:34px; min-height:0; margin:0; padding:0; }
+.gjallarblog-admin .gb-tool-group button:not(:hover):not([aria-pressed=true]) { background:none; }
+.gjallarblog-admin .gb-tool-group button[aria-pressed=true], .gjallarblog-admin .gb-html-switch[aria-pressed=true] { background:var(--gb-hover); box-shadow:inset 0 -2px currentColor; }
 .gjallarblog-admin .gb-format-tools :disabled { opacity:.35; cursor:default; }
 .gjallarblog-admin .gb-tool-group svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-.gjallarblog-admin .gb-format-tools select { width:auto; max-width:130px; height:34px; margin:0; padding:2px 4px; font-size:14px; }
-.gjallarblog-admin .gb-html-switch, .gjallarblog-admin .gb-tool-panel button { min-height:34px; margin:0; padding:4px 10px; font-size:14px; }
+.gjallarblog-admin.gjallarblog-admin .gb-format-tools select { width:auto; max-width:130px; height:34px; margin:0; margin-inline-end:4px; padding:2px 4px; background:var(--gb-paper); }
+.gjallarblog-admin .gb-html-switch, .gjallarblog-admin .gb-tool-panel button { min-height:34px; margin:0; padding:4px 10px; }
 .gjallarblog-admin .gb-html-switch { margin-inline-start:auto; }
 .gjallarblog-admin .gb-tool-panel label { flex:1 1 260px; margin:0; font-size:14px; }
-.gjallarblog-admin .gb-tool-panel input[type=text] { margin-top:4px; padding:6px 8px; }
+.gjallarblog-admin .gb-tool-panel input[type=text] { margin-top:4px; padding:6px 8px; background:var(--gb-paper); }
 .gjallarblog-admin .gb-removed-note { text-align:start; margin:8px 0; padding:8px 12px; border-inline-start:4px solid #c77700; background:var(--gb-bar); overflow-wrap:anywhere; }
 .gjallarblog-admin [data-link-panel] { align-items:end; }
-.gjallarblog-admin .gb-writer textarea { border:0; border-radius:0 0 3px 3px; field-sizing:content; min-height:240px; }
+.gjallarblog-admin .gb-writer textarea { background:none; field-sizing:content; min-height:240px; }
 @media(max-width:700px) { .gjallarblog-admin .gb-toolbox { position:static; } }
 /* The entry looks as it does in the journal; the frame grows with the text instead of scrolling. */
 .gjallarblog-admin .gb-visual-frame { padding:0; border:0; }
@@ -107,13 +135,21 @@
 .gjallarblog-admin .gb-visual [data-gb-chosen] img { outline:0; }
 .gjallarblog-admin .gb-visual figure:hover img, .gjallarblog-admin .gb-visual img:hover { outline:2px solid var(--gb-link); outline-offset:2px; }
 .gjallarblog-admin .gb-visual :is(td,th) { min-width:3em; }
-.gjallarblog-admin .gb-delete-form { border-top:1px solid var(--gb-line); margin-top:24px; padding-top:12px; }
+.gjallarblog-admin .gb-delete-form { border-top:1px solid var(--gb-line); margin-top:20px; padding-top:8px; }
 .gjallarblog-admin .gb-preview iframe { width:100%; min-height:440px; border:1px solid var(--gb-line); background:#fff; }
 .gjallarblog-admin pre { max-width:100%; white-space:pre-wrap; overflow-wrap:anywhere; }
 #content .gjallarblog-admin .gjallarblog-pagination { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:20px 0; }
 #content .gjallarblog-admin .gjallarblog-pagination > * { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; min-width:36px; min-height:36px; padding:6px 10px; }
-.gjallarblog-admin [aria-current=page] { outline:2px solid currentColor; font-weight:bold; }
-@media(max-width:600px) { .gjallarblog-admin { padding:0 10px; margin:12px 0; } .gjallarblog-admin fieldset, .gjallarblog-admin .gb-new-entry, .gjallarblog-admin .gjallarblog-edit { padding:12px; } }
+#content .gjallarblog-admin .gjallarblog-pagination a { background:var(--gb-bar); text-decoration:none; }
+#content .gjallarblog-admin .gjallarblog-pagination a:hover { background:var(--gb-hover); }
+.gjallarblog-admin [aria-current=page] { color:#493c21; background:#ffa646; font-weight:bold; }
+/* Piwigo's menu stays on the left in Arabic, so the save button has to stay on the right. */
+@media(min-width:701px) { [dir=rtl] .gjallarblog-admin .savebar-footer { flex-direction:row-reverse; } }
+/* Piwigo's dark theme gives this icon a colour of its own, also on tabs. */
+body.gb-admin-page #tabsheet .icon-th-large { color:inherit; }
+/* Room for Piwigo's save bar, which stays at the bottom of the window. */
+.gjallarblog-admin.gb-with-savebar { padding-bottom:62px; }
+@media(max-width:700px) { .gjallarblog-admin { padding:0 10px; } .gjallarblog-admin :is(fieldset,.gb-new-entry) { padding-inline-start:0; } .gjallarblog-admin :is(fieldset > legend,.gb-new-entry > summary,.gjallarblog-edit) { margin-inline-start:0; } .gjallarblog-admin fieldset > legend { width:100%; } .gjallarblog-admin .savebar-footer { box-sizing:border-box; } .gjallarblog-admin .savebar-footer-start { margin:0; } }
 
 @media(max-width:700px) {
   body.gb-admin-page #menubar { position:relative; top:0; float:none; width:auto; height:auto; min-height:0; margin:0; padding:8px; display:flex; flex-wrap:wrap; gap:8px; }
@@ -132,6 +168,5 @@
   body#theAdminPage.gb-admin-page #footer { display:none; }
 }
 
-.content form.gjallarblog-admin, .gjallarblog-admin .gb-help { text-align:start; }
-body.gb-admin-page:has(.gb-theme-roma) #tabsheet a { color:#f5f5f5; background:#333; }
-body.gb-admin-page:has(.gb-theme-roma) #tabsheet .selected_tab a { background:#222; }
+.content form.gjallarblog-admin, .content .gjallarblog-admin form { margin:0; text-align:start; }
+.gjallarblog-admin .gb-help { text-align:start; }

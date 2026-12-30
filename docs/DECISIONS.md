@@ -39,6 +39,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-30 | The number of words alone decides whether an entry is shortened. Words in tables and captions count. | Short entries lost tables and images for no visible reason. |
 | 2026-12-30 | No "Open entry" link. A link below an entry appears only when text was cut. | It led to the same text again, and stood beside "Read more" with no clear difference. |
 | 2026-12-30 | Tabs Entries, Layout, Options and Removal, each with an introduction and a row of links. | One Settings tab had become too long. |
+| 2026-12-30 | The logo shows only when the author information is open, beside the text. The title and arrow never move, and nothing is animated. | Chosen by the owner from a clickable mock-up. Replaces the logo that was always visible. |
 | 2026-12-30 | The logo stands above the page title at 60 pixels and scrolls with the page, with author information in a bar that opens beside it. | Chosen by the owner from pictures; the same idea as on conram.it. |
 
 ## Languages, dates and times
@@ -69,6 +70,9 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-30 | Allow 50,000 characters per entry instead of 10,000. | Ordinary entries stopped at about 1,600 words. The database column holds far more. |
 | 2026-12-30 | Always underline links inside entries, against the theme if needed. | In Modus and OS_glass_dark_2 they look like ordinary text. This is an exception to following the theme. |
 | 2026-12-30 | Mark the direction of each block when a page is shown, not in the stored entry, and leave tables and code as they are. | Entries stay as written, and the columns of a table must not change places because of one word. |
+| 2026-12-30 | Give the administration pages Piwigo's own style, with Piwigo's classes and icons where they exist. | The pages had boxes, blue buttons and dark panels of their own and looked foreign in Piwigo. |
+| 2026-12-30 | Differ from that style in three things: darker text, underlined links in running text, and real tick boxes drawn with Piwigo's icons. | Piwigo's palest text has a contrast of 2.2:1, where 4.5:1 is the usual minimum. Piwigo hides its tick boxes, so the keyboard cannot reach them. |
+| 2026-12-30 | Set off the introduction on each administration tab with a thin line, not a shaded background. | Piwigo's own pages have no introduction to copy. In the light theme a shaded box has the grey of the input fields and is mistaken for one. |
 | 2026-12-29 | Editing on a phone is not a goal. | It works on the owner's phone, but journals are written at a desk. |
 
 ## Development and publishing

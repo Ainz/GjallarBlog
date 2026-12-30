@@ -5,14 +5,14 @@
   {if $GB_NOTICE}<p class="gb-notice" role="status">{$GB_NOTICE|escape}</p>{/if}
   {if $GB_ERRORS}<div class="gb-error-summary" role="alert" tabindex="-1"><p>{'Please correct the highlighted fields. Your text has been kept.'|translate}</p><ul>{foreach from=$GB_ERRORS item=error}<li>{$error|escape}</li>{/foreach}</ul></div>{/if}
   <details class="gb-new-entry" id="new-entry" {if $GB_NEW_OPEN}open{/if}>
-    <summary>{'New journal entry'|translate}</summary>
+    <summary><span class="icon-plus-circled icon-blue gb-round-icon" aria-hidden="true"></span>{'New journal entry'|translate}</summary>
     <form method="post" action="{$GB_ADMIN|escape}" data-gb-form {if $GB_UNSAVED=='new'}data-gb-unsaved{/if} data-upload-url="{$GB_ADMIN|escape}">
       <input type="hidden" name="pwg_token" value="{$PWG_TOKEN|escape}">
         {include file=$GB_EDITOR_TEMPLATE editor=$GB_NEW editor_id=0 title_name='post_header' body_name='post_textarea' date_name='post_date' time_name='post_time' submit_label='Publish entry'|translate}
     </form>
   </details>
   {if $GB_PREVIEW}<section class="gb-preview" id="gb-preview" tabindex="-1"><h3>{'Preview — not published'|translate}</h3><p>{'Content preview; the gallery theme supplies the final page styling.'|translate}</p><iframe title="{'Entry preview'|translate|escape}" sandbox="" referrerpolicy="no-referrer" srcdoc="{$GB_PREVIEW|escape:'html':'UTF-8'}"></iframe></section>{/if}
-  <h3 id="published-entries" tabindex="-1">{'Published entries'|translate}</h3>
+  <h3 id="published-entries" tabindex="-1"><span class="icon-book icon-purple gb-round-icon" aria-hidden="true"></span>{'Published entries'|translate}</h3>
   <p class="gb-help">{'Times use the gallery server timezone:'|translate} {$GB_TIMEZONE|escape}</p>
   {foreach from=$GB_POSTS item=entry}
     <details class="gjallarblog-edit" id="entry-{$entry.id}" {if $GB_OPEN_ID==$entry.id}open{/if}>

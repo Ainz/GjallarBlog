@@ -2,6 +2,30 @@
 
 The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository.
 
+## 0.99beta — 2026-12-30
+
+- Show the logo at the top of the administration tabs only when the author information is open, right beside its text. The title and the arrow stay in place when it opens and closes, so closed it takes a single line.
+- Remove the words "Show details" and "Hide details" beside the arrow.
+
+The public journal pages are the same as in 0.96beta.
+
+## 0.98beta — 2026-12-30
+
+- Separate the introduction at the top of each administration tab from the content with a thin line, and show the links on that page in bold.
+- Enlarge the logo at the top of the administration tabs to the height of the three lines about the author, level with the first and the last, and draw a line below that section.
+- Align the status line in the image dialog with the rest of the dialog. It was centred.
+
+The public journal pages are the same as in 0.96beta.
+
+## 0.97beta — 2026-12-30
+
+- Give the administration pages the look of Piwigo's own, in the light and the dark theme: headings with icons instead of boxes, grey fields, orange buttons, and icons on the tabs. Texts, settings and order are unchanged.
+- Keep the button "Save settings" in view at the bottom of the window on the Layout and Options tabs, as Piwigo's configuration does.
+- Differ from Piwigo in three things, so that the pages are easier to read and use: darker text, underlined links in running text, and tick boxes that work with the keyboard.
+- Show "Settings saved" and error messages on a green or red background.
+
+The public journal pages are the same as in 0.96beta.
+
 ## 0.96beta — 2026-12-30
 
 - Raise the length of an entry from 10,000 to 50,000 characters of HTML.

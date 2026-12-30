@@ -49,4 +49,7 @@ Only the four packages marked "On GitHub" and the latest build are kept. The sou
 | 0.93beta | 2026-12-30 | Live | `0afc40d6db36692395f7649bd92e834cb3aae29dd282ef9c6d0ed9253b164058` |
 | 0.94beta | 2026-12-30 | Live; committed to Git (`13ae2d9`) | `caaf9a5b9a503ade904bb7640addc7ae8eb5392f0ab8d700bc394125ed0a106d` |
 | 0.95beta | 2026-12-30 | Live; committed to Git (`91810c7`) | `dd89067b623d8ee0229a7be1f17a76a0cee3711efea20ab4586b73f9c8bce8b6` |
-| 0.96beta | 2026-12-30 | Live; the package that is kept | `2e36d3329e83ad28cc61db375b409f4bf6b254531f34b14effc2bffb299f8a9d` |
+| 0.96beta | 2026-12-30 | Live; kept until its successor is approved | `2e36d3329e83ad28cc61db375b409f4bf6b254531f34b14effc2bffb299f8a9d` |
+| 0.97beta | 2026-12-30 | Live; administration in Piwigo's style | `4c4225d823bad5ebcc36446dba633b494aa9cd4a969797ae751155fd472e5d96` |
+| 0.98beta | 2026-12-30 | Live; line below the introduction on each tab, larger logo | `656b60d39b3868490d8e96d062745348f7d2a6436671efb6b5311e8f5a914aac` |
+| 0.99beta | 2026-12-30 | Logo only beside the open author information | `7d84b5ff1f07bfaea586b5210cac4f0567d9a9f69ef035c1746442c5ef666bc7` |
