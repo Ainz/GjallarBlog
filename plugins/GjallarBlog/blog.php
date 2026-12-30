@@ -32,7 +32,7 @@ while ($row = pwg_db_fetch_assoc($result))
     }
     $text = gjallarblog_render_body($row['text']);
     $excerpt = $settings['excerpts'] ? gjallarblog_excerpt($text, $settings['excerpt_words']) : null;
-    $row['text'] = gjallarblog_add_image_sizes($excerpt ?? $text, !$rows);
+    $row['text'] = gjallarblog_add_directions(gjallarblog_add_image_sizes($excerpt ?? $text, !$rows));
     // Only a shortened entry gets a link below it; the title always leads to the entry's own page.
     $row['more'] = '';
     if ($excerpt !== null)

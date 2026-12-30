@@ -2,11 +2,11 @@
 
 A journal plugin for Piwigo, developed and maintained by Rikard Malmborg (Ainz) and derived from **Evil_Blog by EvilKant**, with contributions from Piwigo translators. The original Git history is preserved.
 
-**Release status:** 0.95beta is the current local test version. It has excerpts, ten languages and settings on two tabs. The latest published package is 0.04-alpha.1. The [changelog](CHANGELOG.md) describes every version.
+**Release status:** 0.96beta is the current local test version. It has excerpts, ten languages and settings on two tabs. The latest published package is 0.04-alpha.1. The [changelog](CHANGELOG.md) describes every version.
 
 ## Installation
 
-1. For normal installation, download the latest published package from [Releases](https://github.com/Ainz/piwigo/releases). Version 0.95beta is a local test version and is not published.
+1. For normal installation, download the latest published package from [Releases](https://github.com/Ainz/piwigo/releases). Version 0.96beta is a local test version and is not published.
 2. Extract its single `GjallarBlog/` directory into your gallery's `plugins/` directory. Use this release ZIP rather than GitHub's source archive.
 3. In Piwigo Administration → Plugins, install and activate **GjallarBlog**.
 4. Set the journal name and description on the Options tab, and what is shown where on the Layout tab. The journal always has its own page. You can also show the latest one to five entries above or below the albums, separately for the home page and for album pages.
@@ -42,7 +42,7 @@ Disabling or uninstalling the plugin preserves its posts, settings and image fil
 
 ## Writing entries
 
-Titles accept **255 characters** and content accepts **10,000 characters of HTML source**, including tags. The editor shows live counters and the server enforces both limits. Characters mean Unicode code points; a combined emoji or accented character can contain more than one. Line endings are normalized. Text is retained when ordinary validation fails.
+Titles accept **255 characters** and content accepts **50,000 characters of HTML source**, including tags. The editor shows live counters and the server enforces both limits. Characters mean Unicode code points; a combined emoji or accented character can contain more than one. Line endings are normalized. Text is retained when ordinary validation fails.
 
 Entries are written in a visual editor that shows the text as the journal does. Its toolbar has undo and redo, paragraph and heading styles, code blocks, bold, italic, underline, strikethrough, inline code, links, images, tables, quotes, alignment, lists and lines. While the caret is in a table, buttons appear to add and delete rows and columns. Click an image to select it, then choose **Image layout** to change its placement, size, alternative text, caption or link, or remove it. **Edit HTML** shows the source of the entry; the browser remembers which view you used last.
 
@@ -72,7 +72,7 @@ Entries, images, settings and the position in the menu are taken over. The image
 
 ## Upgrading from alpha.1
 
-Back up the database and existing plugin folder, replace `plugins/GjallarBlog/` with the release package, and reload the administration page. Posts and site branding are preserved. Review older content that uses scripts, embeds or inline styles because those elements are now removed from displayed output. Existing entries above the new 10,000-character limit remain readable, but must be shortened before they can be saved again. Settings change to JSON on their next save or plugin reinstall.
+Back up the database and existing plugin folder, replace `plugins/GjallarBlog/` with the release package, and reload the administration page. Posts and site branding are preserved. Review older content that uses scripts, embeds or inline styles because those elements are now removed from displayed output. Existing entries above the 50,000-character limit remain readable, but must be shortened before they can be saved again. Settings change to JSON on their next save or plugin reinstall.
 
 ## Known limitations
 

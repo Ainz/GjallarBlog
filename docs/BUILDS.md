@@ -48,4 +48,5 @@ Only the four packages marked "On GitHub" and the latest build are kept. The sou
 | 0.92beta | 2026-12-29 | Live; committed to Git (`583c08d`) | `7f2e8b55123e1f9febc6a0582cb5d94aa0e2ba7fe3f970b91f00c251bc919cc3` |
 | 0.93beta | 2026-12-30 | Live | `0afc40d6db36692395f7649bd92e834cb3aae29dd282ef9c6d0ed9253b164058` |
 | 0.94beta | 2026-12-30 | Live; committed to Git (`13ae2d9`) | `caaf9a5b9a503ade904bb7640addc7ae8eb5392f0ab8d700bc394125ed0a106d` |
-| 0.95beta | 2026-12-30 | Live; the package that is kept | `dd89067b623d8ee0229a7be1f17a76a0cee3711efea20ab4586b73f9c8bce8b6` |
+| 0.95beta | 2026-12-30 | Live; committed to Git (`91810c7`) | `dd89067b623d8ee0229a7be1f17a76a0cee3711efea20ab4586b73f9c8bce8b6` |
+| 0.96beta | 2026-12-30 | Live; the package that is kept | `2e36d3329e83ad28cc61db375b409f4bf6b254531f34b14effc2bffb299f8a9d` |

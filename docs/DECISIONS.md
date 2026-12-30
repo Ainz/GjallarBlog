@@ -66,6 +66,9 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-29 | A click in the editor selects an image and never follows a link. | Authors expect to edit what they click. |
 | 2026-12-29 | Add alignment, but no text flow around images, colours or fonts. | Wrapped text breaks easily on narrow screens; colours and fonts belong to the theme. |
 | 2026-12-30 | Add image sizes when a page is shown, not to the stored entry. | Old entries benefit too, and nothing that the author wrote changes. |
+| 2026-12-30 | Allow 50,000 characters per entry instead of 10,000. | Ordinary entries stopped at about 1,600 words. The database column holds far more. |
+| 2026-12-30 | Always underline links inside entries, against the theme if needed. | In Modus and OS_glass_dark_2 they look like ordinary text. This is an exception to following the theme. |
+| 2026-12-30 | Mark the direction of each block when a page is shown, not in the stored entry, and leave tables and code as they are. | Entries stay as written, and the columns of a table must not change places because of one word. |
 | 2026-12-29 | Editing on a phone is not a goal. | It works on the owner's phone, but journals are written at a desk. |
 
 ## Development and publishing

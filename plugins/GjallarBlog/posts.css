@@ -9,6 +9,8 @@
 .gjallarblog-heading h1, .gjallarblog-heading h2 { font-size:32px; line-height:1.2; margin:10px 0; padding:0; text-align:start; }
 .gjallarblog-edit-link { flex:none; display:inline-flex; flex-direction:column; align-items:center; gap:4px; font-size:12px; font-weight:bold; line-height:1.3; text-align:center; }
 .gjallarblog-edit-link svg { display:block; }
+/* The entry page is journal and entry in one, and keeps the side margins of the journal. */
+.gjallarblog-journal.gjallarblog-single { padding:24px; }
 .gjallarblog-single > .gjallarblog-edit-link { float:right; margin-inline-start:20px; }
 [dir=rtl] .gjallarblog-single > .gjallarblog-edit-link { float:left; }
 .gjallarblog-heading p { margin:0; font-size:15px; }
@@ -22,6 +24,8 @@
 .gjallarblog-post .post_description .gb-text--left { text-align:left; }
 .gjallarblog-post .post_description .gb-text--center { text-align:center; }
 .gjallarblog-post .post_description .gb-text--right { text-align:right; }
+/* Some themes give links the colour of the text and no line, which hides them in an entry. */
+.gjallarblog-post .post_description a, .gjallarblog-post .post_description a:is(:hover,:focus) { text-decoration:underline; }
 .gjallarblog-post .post_description :is(ul,ol) { margin:1em 0; padding:0; padding-inline-start:2em; }
 .gjallarblog-post .post_description ul { list-style:disc; }
 .gjallarblog-post .post_description ol { list-style:decimal; }
@@ -60,9 +64,12 @@
 /* Keep an entry on the side its own language starts from, also when the gallery runs the other way. */
 .gjallarblog-post .post_description:dir(ltr) { margin-left:0; margin-right:auto; }
 .gjallarblog-post .post_description:dir(rtl) { margin-left:auto; margin-right:0; }
+/* An item in the other direction has its bullet or number on its own side. */
+.gjallarblog-post .post_description :is(ul,ol):dir(ltr) > li:dir(rtl) { margin-left:-2em; margin-right:2em; }
+.gjallarblog-post .post_description :is(ul,ol):dir(rtl) > li:dir(ltr) { margin-left:2em; margin-right:-2em; }
 /* Arrows point the other way in right-to-left languages. */
 .gb-arrow { display:inline-block; }
 [dir=rtl] .gb-arrow { transform:scaleX(-1); }
 .gjallarblog-journal a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 /* On narrow screens Modus floats its menu button over the start of the page. */
-@media(max-width:600px) { .gjallarblog-journal { padding:16px; margin:12px auto; } #menuSwitcher + .gjallarblog-journal { padding-top:48px; } .gjallarblog-heading { gap:12px; align-items:flex-start; flex-wrap:wrap; } .gjallarblog-heading h1, .gjallarblog-heading h2, .gjallarblog-single > h1 { font-size:26px; } .gjallarblog-post .post_description figure.gb-image--small, .gjallarblog-post .post_description figure.gb-image--medium { width:100%; } .gjallarblog-entry-navigation { grid-template-columns:1fr 1fr; } .gjallarblog-entry-navigation .gjallarblog-back { grid-column:1 / -1; grid-row:1; } }
+@media(max-width:600px) { .gjallarblog-journal, .gjallarblog-journal.gjallarblog-single { padding:16px; margin:12px auto; } #menuSwitcher + .gjallarblog-journal { padding-top:48px; } .gjallarblog-heading { gap:12px; align-items:flex-start; flex-wrap:wrap; } .gjallarblog-heading h1, .gjallarblog-heading h2, .gjallarblog-single > h1 { font-size:26px; } .gjallarblog-post .post_description figure.gb-image--small, .gjallarblog-post .post_description figure.gb-image--medium { width:100%; } .gjallarblog-entry-navigation { grid-template-columns:1fr 1fr; } .gjallarblog-entry-navigation .gjallarblog-back { grid-column:1 / -1; grid-row:1; } }

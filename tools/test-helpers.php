@@ -31,6 +31,10 @@ verify(gjallarblog_excerpt('<p>One two <b>three</b>.</p>', 3) === null, 'A short
 verify(gjallarblog_excerpt('<p>One – two <b>three four</b> five.</p>', 3) === '<p>One – two <b>three…</b></p>', 'Excerpt ends after the last word and closes its elements');
 verify(gjallarblog_excerpt('<p>One</p><h2>Two three</h2><p>four</p>', 1) === '<p>One…</p>', 'No empty blocks after the end');
 verify(gjallarblog_excerpt('<ul><li>One</li><li>Two<br />three &amp; four</li></ul>', 3) === '<ul><li>One</li><li>Two<br />three…</li></ul>', 'Lists and line breaks');
+verify(gjallarblog_excerpt('<p>One idea. Two</p>', 2) === '<p>One idea…</p>' && gjallarblog_excerpt('<p>One AT&amp; two</p>', 2) === '<p>One AT&amp;…</p>', 'No full stop before the ellipsis, entities stay whole');
+verify(gjallarblog_excerpt('<p>One two.</p><h2>Where the road ends</h2><p>x</p>', 4) === '<p>One two.</p>' && gjallarblog_excerpt('<h2>Where the road</h2><p>x</p>', 2) === '<h2>Where the…</h2>', 'An excerpt does not end in a heading, unless it has nothing else');
+verify(gjallarblog_add_directions('<p>One</p><p>مرحبا</p><p>5</p><table><tr><td>مرحبا</td></tr></table>') === '<p>One</p><p dir="rtl">مرحبا</p><p>5</p><table><tr><td>مرحبا</td></tr></table>', 'Text after the first gets its own direction, tables do not');
+verify(gjallarblog_add_directions('<p>One</p><ul><li>مرحبا (marhaban), Arabic</li></ul>') === '<p>One</p><ul><li dir="ltr">مرحبا (marhaban), Arabic</li></ul>', 'Most letters decide the direction');
 verify(gjallarblog_excerpt('<p>一二三四五六</p>', 2) === '<p>一二三四…</p>', 'Two Chinese characters count as one word');
 $figure = '<figure class="gb-image"><a href="x"><img src="a" alt="a &gt; b" /></a><figcaption>By me</figcaption></figure>';
 verify(gjallarblog_excerpt('<p>One two</p>'.$figure.$figure.'<p>three</p>', 2) === $figure.'<p>One two…</p>', 'First image with its caption on top');

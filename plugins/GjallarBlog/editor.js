@@ -12,7 +12,8 @@
     const insertBlock = (content, start, end, block) => {
         let before = content.slice(0, start),
             after = content.slice(end),
-            split = '';
+            split = '',
+            line = null;
         const paragraph = before.match(/<p(?:\s[^>]*)?>(?![^]*<p[\s>])([^]*)$/i);
         if (paragraph && !/<\/p>/i.test(paragraph[1]) && /<\/p>/i.test(after)) {
             // Formatting that is open at the cursor, such as bold, is closed before the block and reopened after it.
@@ -29,14 +30,16 @@
                 .reverse()
                 .join('');
             const opening = open.map(({ tag }) => tag).join('');
+            const paragraphTag = paragraph[0].slice(0, paragraph[0].length - paragraph[1].length);
             const emptyEnd = /^(?:\s|&nbsp;|<br\b[^>]*>|<\/[a-z][a-z0-9]*>)*?<\/p>/i;
             const hasStart = /<img\b/i.test(paragraph[1]) || paragraph[1].replace(/<[^>]*>|&nbsp;/g, '').trim() !== '';
             const hasEnd = !emptyEnd.test(after);
             before = hasStart ? `${before}${closing}</p>\n` : before.slice(0, paragraph.index);
-            after = hasEnd ? `\n<p>${opening}${after}` : after.replace(emptyEnd, '');
+            after = hasEnd ? `\n${paragraphTag}${opening}${after}` : after.replace(emptyEnd, '');
             split = (hasStart ? 'before' : '') + (hasEnd ? 'after' : '');
+            line = { className: split ? '' : paragraphTag.match(/\bclass="([^"]*)"/)?.[1] || '' };
         }
-        return { content: before + block + after, cursor: before.length + block.length, split };
+        return { content: before + block + after, cursor: before.length + block.length, split, line };
     };
     // Remembers, for this browser tab, the text around an image that split a paragraph.
     // Choosing "Inline with text" later puts the image back into that text, but only if the text is unchanged.
@@ -81,6 +84,35 @@
         } catch (error) {
             return '';
         }
+    };
+    // Remembers in the same way the line an image replaced or the place in the heading it was inserted at.
+    const lineKey = (image) => splitKey(image).replace('split', 'line');
+    const rememberLine = (image, line) => {
+        try {
+            sessionStorage.setItem(lineKey(image), JSON.stringify(line || {}));
+        } catch (error) {
+            /* not remembered */
+        }
+    };
+    const rememberedLine = (image) => {
+        try {
+            return JSON.parse(sessionStorage.getItem(lineKey(image))) || {};
+        } catch (error) {
+            return {};
+        }
+    };
+    const insertInText = (element, offset, unit) => {
+        const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        let left = offset;
+        while (walker.nextNode()) {
+            const text = walker.currentNode;
+            if (left <= text.length) {
+                text.splitText(left).before(unit);
+                return;
+            }
+            left -= text.length;
+        }
+        element.append(unit);
     };
     const imageMarkup = (url, alt, caption, layout, size) => {
         const src = escapeAttribute(url);
@@ -545,10 +577,11 @@
                     throw new Error(editor.dataset.messageOverLimit);
                 }
                 textarea.value = visual.withoutEmptyEnd(inserted.content);
-                if (inserted.split) {
-                    const image = entryImages(parseBody().body).find((item) => item.getAttribute('src') === result.url);
-                    const figure = image?.closest('figure');
-                    if (figure) {
+                const image = entryImages(parseBody().body).find((item) => item.getAttribute('src') === result.url);
+                const figure = image?.closest('figure');
+                if (figure) {
+                    rememberLine(image, savedSelection.heading ? { heading: savedSelection.heading } : inserted.line);
+                    if (inserted.split) {
                         rememberSplit(image, figure, inserted.split);
                     }
                 }
@@ -683,7 +716,12 @@
                 if (layoutInput.value === 'inline') {
                     image.className = 'gb-image--inline';
                     const sides = currentFigure ? splitSides(image, currentFigure) : '';
-                    if (sides) {
+                    const line = currentFigure ? rememberedLine(image) : {};
+                    const above = currentFigure?.previousElementSibling;
+                    if (line.heading && above?.matches('h2,h3,h4') && above.textContent === line.heading.text) {
+                        insertInText(above, line.heading.offset, unit);
+                        currentFigure.remove();
+                    } else if (sides) {
                         const before = sides.startsWith('before') && currentFigure.previousElementSibling;
                         const after = sides.endsWith('after') && currentFigure.nextElementSibling;
                         // The line breaks that separated the blocks in the HTML go too.
@@ -705,6 +743,9 @@
                         const paragraph = doc.createElement('p');
                         currentFigure.replaceWith(paragraph);
                         paragraph.append(unit);
+                        if (line.className) {
+                            paragraph.className = line.className;
+                        }
                     }
                 } else {
                     image.removeAttribute('class');
@@ -713,11 +754,23 @@
                     if (!currentFigure) {
                         // A figure cannot be inside a paragraph: move the text after the image into a paragraph of its own.
                         const paragraph = image.closest('p');
-                        if (paragraph) {
+                        const heading = image.closest('h2,h3,h4');
+                        if (heading) {
+                            const range = doc.createRange();
+                            range.selectNodeContents(heading);
+                            range.setEndBefore(unit);
+                            const offset = range.toString().length;
+                            heading.after(figure);
+                            figure.append(unit);
+                            rememberLine(image, { heading: { text: heading.textContent, offset } });
+                            if (!heading.textContent.trim() && !heading.querySelector('img')) {
+                                heading.remove();
+                            }
+                        } else if (paragraph) {
                             const range = doc.createRange();
                             range.setStartAfter(unit);
                             range.setEndAfter(paragraph.lastChild);
-                            const rest = doc.createElement('p');
+                            const rest = paragraph.cloneNode(false);
                             rest.append(range.extractContents());
                             paragraph.after(figure, rest);
                             figure.append(unit);
@@ -727,6 +780,7 @@
                                 }
                             });
                             const sides = (paragraph.isConnected ? 'before' : '') + (rest.isConnected ? 'after' : '');
+                            rememberLine(image, { className: sides ? '' : paragraph.className });
                             if (sides) {
                                 rememberSplit(image, figure, sides);
                             }
@@ -749,7 +803,7 @@
                         caption.remove();
                     }
                 }
-                const index = pendingImage.imageIndex;
+                const index = entryImages(doc.body).indexOf(image);
                 textarea.value = visual.withoutEmptyEnd(toHtml(doc.body));
                 announce();
                 closeImageTools();

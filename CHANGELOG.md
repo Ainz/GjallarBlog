@@ -2,6 +2,17 @@
 
 The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository.
 
+## 0.96beta — 2026-12-30
+
+- Raise the length of an entry from 10,000 to 50,000 characters of HTML.
+- Underline links inside entries in every theme. In some themes they looked exactly like the text around them.
+- Start paragraphs, headings, list items, quotations and captions in Arabic, Hebrew and other right-to-left languages from the right, also in an entry that begins in English, and the other way round. Most of the letters decide, and the first text still decides for the entry as a whole.
+- Keep the alignment of a centred or right-aligned line when the image on it is set to "Inline with text", and of the text after an image that splits a paragraph.
+- Put an image back at its place in a heading when it is set to "Inline with text".
+- End excerpts better: no full stop, comma or colon before the ellipsis, and no heading without its text.
+- Give an entry's own page the same side margins as the journal page. In several themes the text touched the edge.
+- Show text alignment and right-to-left text correctly in the preview too.
+
 ## 0.95beta — 2026-12-30
 
 - Let the number of words alone decide whether an entry is shortened to an excerpt. An entry up to the limit is shown exactly as written, with all its images and tables. Before, a short entry could lose a table and get a "Read more" link.

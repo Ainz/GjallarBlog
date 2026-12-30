@@ -211,6 +211,46 @@ window.gjallarblogVisualEditor = (area, textarea, onChange, onSelect) => {
         return element && element !== area && area.contains(element) ? element : null;
     };
 
+    // Each block starts from the side of most of its letters, except the text that comes first: that decides for the entry.
+    // The same rule as gjallarblog_add_directions() in functions.inc.php. The mark is not saved; clean() removes it.
+    const directions = () => {
+        const marked = new Map();
+        const walker = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
+        let first;
+        while (walker.nextNode()) {
+            const letters = walker.currentNode.data.match(/\p{L}/gu);
+            if (!letters) {
+                continue;
+            }
+            const fromRight = letters.filter((letter) =>
+                /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}]/u.test(letter),
+            );
+            const parent = walker.currentNode.parentElement;
+            const inside = (selector) => {
+                const element = parent.closest(selector);
+                return element && element !== area && area.contains(element) ? element : null;
+            };
+            let block = null;
+            if (!inside('table,pre')) {
+                block = inside('blockquote') || inside('li') || inside('p,h2,h3,h4,figcaption');
+                while (block?.localName === 'blockquote' && area.contains(block.parentElement.closest('blockquote'))) {
+                    block = block.parentElement.closest('blockquote');
+                }
+            }
+            first ??= block || area;
+            if (block && block !== first) {
+                marked.set(block, (marked.get(block) || 0) + 2 * fromRight.length - letters.length);
+            }
+        }
+        area.querySelectorAll('[dir]').forEach((element) => marked.has(element) || element.removeAttribute('dir'));
+        marked.forEach((balance, element) => {
+            const direction = balance > 0 ? 'rtl' : 'ltr';
+            if (element.dir !== direction) {
+                element.dir = direction;
+            }
+        });
+    };
+
     // Returns the HTML of the visual area and where the selection lies in that text.
     const read = () => {
         const copy = document.implementation.createHTMLDocument('').importNode(area, true);
@@ -297,6 +337,7 @@ window.gjallarblogVisualEditor = (area, textarea, onChange, onSelect) => {
                 points.push({ node: area.firstChild, offset: 0 });
             }
         }
+        directions();
         // An empty text node at the top level means the position was between two blocks.
         const loose = points[0]?.node;
         if (loose && isText(loose) && !loose.previousElementSibling && loose.nextElementSibling?.matches('figure,hr')) {
@@ -340,6 +381,7 @@ window.gjallarblogVisualEditor = (area, textarea, onChange, onSelect) => {
         onChange();
     };
     const record = (typing = false) => {
+        directions();
         const state = read();
         const joins = typing && position > 0 && position === states.length - 1 && Date.now() - lastTyped < 800;
         lastTyped = typing ? Date.now() : 0;
@@ -1045,13 +1087,20 @@ window.gjallarblogVisualEditor = (area, textarea, onChange, onSelect) => {
         // Where an image goes in the HTML text. A heading or code block is not split but followed by the image.
         insertionPoint() {
             const block = closest('h2,h3,h4,pre,table');
+            let heading = null;
             if (block) {
                 const range = document.createRange();
+                if (block.matches('h2,h3,h4')) {
+                    const current = currentRange();
+                    range.selectNodeContents(block);
+                    range.setEnd(current.endContainer, current.endOffset);
+                    heading = { text: block.textContent, offset: range.toString().length };
+                }
                 range.setStartAfter(block);
                 select(range);
             }
             const { html, end } = read();
-            return { html, start: end ?? html.length, end: end ?? html.length };
+            return { html, start: end ?? html.length, end: end ?? html.length, heading };
         },
         chosenImage: () => chosen,
         choose,

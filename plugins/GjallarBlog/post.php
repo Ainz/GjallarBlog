@@ -35,7 +35,9 @@ if ($ExDesc['state'] === 'active')
 {
     $row['header'] = get_user_language_desc($row['header']);
 }
-$row['text'] = gjallarblog_add_image_sizes(gjallarblog_render_body($row['text']), true);
+$row['text'] = gjallarblog_add_directions(
+    gjallarblog_add_image_sizes(gjallarblog_render_body($row['text']), true)
+);
 $page['gjallarblog_canonical'] = get_root_url() . 'index.php?/blog/id/' . $id;
 $page['title'] = gjallarblog_escape($row['header']);
 $page['section_title'] =

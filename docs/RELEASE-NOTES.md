@@ -1,4 +1,4 @@
-GjallarBlog **0.95beta** is a journal for Piwigo galleries: news and stories with pictures, on a page of its own or beside the albums.
+GjallarBlog **0.96beta** is a journal for Piwigo galleries: news and stories with pictures, on a page of its own or beside the albums.
 
 - Write in a visual editor with headings, lists, tables, quotes, code, links, images and text alignment. The HTML source is one click away.
 - Paste or upload PNG, JPEG and WebP images. Large photos are shrunk in the browser first.
@@ -12,6 +12,6 @@ GjallarBlog **0.95beta** is a journal for Piwigo galleries: news and stories wit
 
 **Updating:** from 0.23beta or later, upload the new folder over the old one. From 0.06-beta.22 or earlier, including the published alphas, follow the one-time folder change in the README.
 
-**Limits:** one journal without categories, no drafts or future dates, at most 10,000 characters of HTML per entry, no text flow around images, no colours, fonts or video.
+**Limits:** one journal without categories, no drafts or future dates, at most 50,000 characters of HTML per entry, no text flow around images, no colours, fonts or video.
 
 The [changelog](../CHANGELOG.md) lists all changes since the last published package, 0.04-alpha.1.

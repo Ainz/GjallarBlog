@@ -15,12 +15,29 @@ The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, Mari
 | 0.28beta | 29 December | Files match, no open faults |
 | 0.29beta | 29 December | 165 of 165 files match; guests do not see the Add/Edit link on seven kinds of page |
 | 0.91beta | 29 December | 165 of 165 files match. Ten entries of 500 to 2,500 characters with many images showed the three editor faults fixed in 0.92beta |
+| 0.96beta | 30 December | 175 of 175 files match, and all 263 PHP files answer as on the test gallery. Four journal pages and ten entries open without errors at 1280 and 375 pixels, with side margins, underlined links and better excerpt endings; the Arabic and Hebrew paragraphs of one entry start on the right. The four administration tabs work, and opening saved entries changes nothing. The image fixes were tried in the editor without saving |
 | 0.95beta | 30 December | 175 of 175 files match; no plugin PHP file fails; settings kept. Excerpts are on, at 60 words: 26 entries on six pages, the short ones in full, with their images and tables, the longer ones shortened with "Read more" |
 | 0.94beta | 30 December | First upload damaged: twelve files that had become shorter kept the end of their 0.93beta version, and the journal stopped with a parse error in `blog.php`. After deleting the plugin folder on the server and uploading again, 175 of 175 files match, no plugin PHP file fails, and the journal, entries and administration work. Entries and settings were not affected |
 | 0.93beta | 30 December | 161 of 161 files match; all four administration tabs and five journal pages open without errors; settings kept. Excerpts were not turned on there |
 | 0.92beta | 29 December | 165 of 165 files match; the entries open. The new buttons were not tried there. The maintainer confirmed that the plugin works on a phone |
 
 Still untested in any version since 0.23beta: Safari, screen readers, MySQL, input methods for Chinese and similar, and pasting from a real Word window.
+
+## 30 December 2026: 0.96beta
+
+Tested on a disposable Piwigo 16.5.0 gallery with PHP 8.3.6, Chromium and Firefox.
+
+| Check | Result |
+|---|---|
+| Entries of 50,000 characters are saved whole, 50,001 are refused; typing in an entry of 49,000 characters stays quick | Passed |
+| Images set to "Inline with text" on centred and right-aligned lines, in the middle, at the start and at the end of headings, and back again | Passed |
+| Arabic and Hebrew paragraphs, list items, quotations and captions in an English entry, and English ones in an Arabic entry; the editor and the public page agree; nothing is added to the stored entry | Passed |
+| Endings of excerpts: punctuation, entities, headings, lists, Chinese and Japanese | Passed |
+| Side margins of entry pages and underlined links in Modus, Elegant, Bootstrap Darkroom, Pure_autumn and Luciano at 1280 and 375 pixels, and in Smart Pocket | Passed |
+| Copies of the ten long live entries, opened and edited in Firefox: only the typed letter changes | Passed |
+| The older checks of the editor in both browsers; languages, layout, dates, links, security, removal and the PHP tools | Passed |
+
+Earlier the same day 0.95beta was tried on the live gallery in Modus 16.5.0, Bootstrap Darkroom 16.f, Elegant 16.5.0, Smart Pocket 16.5.0, OS_glass_dark_2 2.4.0, Pure_autumn 1.5.1 and Wipi 14.a. The journal works in all of them. The missing side margins and the invisible links found there are fixed in this version. Wipi, Elegant, Pure_autumn and OS_glass_dark_2 are wider than a phone on every page of the gallery. Not tested: Safari, real phones and screen readers.
 
 ## 30 December 2026: 0.95beta
 

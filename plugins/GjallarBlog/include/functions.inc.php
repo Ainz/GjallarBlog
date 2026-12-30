@@ -5,7 +5,7 @@
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 
 const GJALLARBLOG_TITLE_LIMIT = 255;
-const GJALLARBLOG_BODY_LIMIT = 10000;
+const GJALLARBLOG_BODY_LIMIT = 50000;
 const GJALLARBLOG_PAGE_SIZE_LIMIT = 999;
 // Home and album pages show full entries above or below the albums, so only a few.
 const GJALLARBLOG_RECENT_LIMIT = 5;
@@ -304,6 +304,7 @@ function gjallarblog_excerpt($html, $limit)
     $end = null;
     $open = [];
     $result = '';
+    $beforeHeading = null;
     foreach ($parts as $part)
     {
         if ($part[0] === '<')
@@ -312,10 +313,15 @@ function gjallarblog_excerpt($html, $limit)
             {
                 continue;
             }
+            if (preg_match('~^<h[2-4]\b~', $part))
+            {
+                $beforeHeading = [$result, $open];
+            }
             $result .= $part;
             if (preg_match('~^</~', $part))
             {
                 array_pop($open);
+                $beforeHeading = preg_match('~^</h[2-4]>~', $part) ? null : $beforeHeading;
             }
             elseif (substr($part, -2) !== '/>' && preg_match('~^<([a-z0-9]+)~', $part, $tag))
             {
@@ -333,18 +339,90 @@ function gjallarblog_excerpt($html, $limit)
             $count++;
             if ($count === $limit)
             {
-                $end = $result . substr($part, 0, $offset + strlen($value)) . '…';
-                $closing = array_reverse($open);
+                $end = gjallarblog_excerpt_end($result . substr($part, 0, $offset + strlen($value)));
+                $closing = $open;
+                if ($beforeHeading !== null)
+                {
+                    // A heading without its text is no ending; stop before it, unless nothing comes before it.
+                    [$start, $startOpen] = $beforeHeading;
+                    $start = preg_replace('~(?:\s*<(h[2-4])\b[^>]*>(?:(?!</\1>).)*</\1>)+\s*$~s', '', $start) ?? $start;
+                    while (preg_match('~<[a-z][a-z0-9]*>\s*$~', $start) && $startOpen)
+                    {
+                        $start = preg_replace('~<[a-z][a-z0-9]*>\s*$~', '', $start);
+                        array_pop($startOpen);
+                    }
+                    if (preg_match('~[\p{L}\p{N}]~u', strip_tags($start)))
+                    {
+                        [$end, $closing] = [$start, $startOpen];
+                    }
+                }
             }
         }
         $result .= $end === null ? $part : '';
     }
     if ($count > $limit)
     {
-        return $image . $end . implode('', array_map(fn($tag) => "</$tag>", $closing));
+        return $image . $end . implode('', array_map(fn($tag) => "</$tag>", array_reverse($closing)));
     }
     // Few words outside the tables: the remaining text fits as it is.
     return $image . $text;
+}
+
+/**
+ * Ends a shortened text with an ellipsis instead of the full stop, comma or colon after the last word.
+ */
+function gjallarblog_excerpt_end($text)
+{
+    // The semicolon of an entity such as &amp; belongs to its character.
+    $marks = '(?:[.,:…。，、：；]|(?<!&amp|&lt|&gt|&quot|&#039);)+';
+    return (preg_replace('~' . $marks . '([\'"”’»)\]]*)$~u', '$1', $text) ?? $text) . '…';
+}
+
+/**
+ * Lets each paragraph, heading, list item and quotation start from the side of its own language.
+ * Most of its letters decide, so an English line about an Arabic word stays an English line.
+ * The text that comes first decides the direction of the whole entry and stays unmarked.
+ * Only the output changes, not the stored entry. The visual editor does the same in directions().
+ */
+function gjallarblog_add_directions($html)
+{
+    $parts = preg_split('~(<[^>]*>)~', $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+    $open = [];
+    $first = null;
+    foreach ($parts as $index => $part)
+    {
+        if (preg_match('~^</([a-z0-9]+)~', $part))
+        {
+            array_pop($open);
+        }
+        elseif (preg_match('~^<([a-z0-9]+)~', $part, $tag))
+        {
+            if (substr($part, -2) !== '/>')
+            {
+                $open[$index] = $tag[1];
+            }
+        }
+        elseif ($letters = preg_match_all('~\p{L}~u', $text = html_entity_decode($part, ENT_QUOTES | ENT_HTML5, 'UTF-8')))
+        {
+            $fromRight = preg_match_all('~(?=\p{L})[\p{Arabic}\p{Hebrew}\p{Syriac}\p{Thaana}\p{Nko}]~u', $text);
+            $find = fn($names) => array_keys(array_intersect($open, $names));
+            $quotes = $find(['blockquote']);
+            $items = $find(['li']);
+            $texts = $find(['p', 'h2', 'h3', 'h4', 'figcaption']);
+            $block = $find(['table', 'pre']) ? false : $quotes[0] ?? (end($items) ?: end($texts));
+            // Keys are positions in $parts; the first tag has position 0.
+            $first ??= $block === false ? -1 : $block;
+            if ($block !== false && $block !== $first)
+            {
+                $marked[$block] = ($marked[$block] ?? 0) + 2 * $fromRight - $letters;
+            }
+        }
+    }
+    foreach ($marked ?? [] as $index => $balance)
+    {
+        $parts[$index] = substr($parts[$index], 0, -1) . ($balance > 0 ? ' dir="rtl">' : ' dir="ltr">');
+    }
+    return implode('', $parts);
 }
 
 /**
@@ -575,11 +653,11 @@ function gjallarblog_admin_assign($values)
 
 function gjallarblog_preview_document($title, $body)
 {
-    return '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src http: https:; style-src &#39;unsafe-inline&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;"><style>body{font:16px/1.7 system-ui,sans-serif;color:#202124;background:#fff;max-width:72ch;padding:20px;margin:auto;overflow-wrap:anywhere}img{max-width:100%;height:auto}figure.gb-image{box-sizing:border-box;max-width:100%;margin:1.25em 0}figure.gb-image img{display:block;width:100%;height:auto;border-radius:4px}figure.gb-image.gb-image--small{width:35%}figure.gb-image.gb-image--medium{width:65%}figure.gb-image.gb-image--full{width:100%}figure.gb-image.gb-image--center{margin-left:auto;margin-right:auto}figure.gb-image.gb-image--right{margin-left:auto}figure.gb-image figcaption{font-size:.9em;opacity:.8;margin-top:.4em}img.gb-image--inline{display:inline-block;width:auto;max-width:min(12em,40%);height:auto;vertical-align:middle;margin:0 .25em}blockquote{margin:1em 0;padding:.25em 1em;border-left:3px solid #888;opacity:.9}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1f1f1;padding:.1em .3em}pre{max-width:100%;white-space:pre-wrap;padding:.85em 1em;border:1px solid #888;background:#f6f6f6}pre code{background:none;padding:0}hr{border:0;border-top:1px solid #888;margin:1.5em 0}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}td,th{border:1px solid #888;padding:.4em}td,th,td code,th code{overflow-wrap:normal}@media(max-width:600px){figure.gb-image.gb-image--small,figure.gb-image.gb-image--medium{width:100%}}</style></head><body><h1>' .
+    return '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src http: https:; style-src &#39;unsafe-inline&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;"><style>body{font:16px/1.7 system-ui,sans-serif;color:#202124;background:#fff;max-width:72ch;padding:20px;margin:auto;overflow-wrap:anywhere}img{max-width:100%;height:auto}figure.gb-image{box-sizing:border-box;max-width:100%;margin:1.25em 0}figure.gb-image img{display:block;width:100%;height:auto;border-radius:4px}figure.gb-image.gb-image--small{width:35%}figure.gb-image.gb-image--medium{width:65%}figure.gb-image.gb-image--full{width:100%}figure.gb-image.gb-image--center{margin-left:auto;margin-right:auto}figure.gb-image.gb-image--right{margin-left:auto}figure.gb-image figcaption{font-size:.9em;opacity:.8;margin-top:.4em}img.gb-image--inline{display:inline-block;width:auto;max-width:min(12em,40%);height:auto;vertical-align:middle;margin:0 .25em}.gb-text--left{text-align:left}.gb-text--center{text-align:center}.gb-text--right{text-align:right}blockquote{margin:1em 0;padding:.25em 1em;border-inline-start:3px solid #888;opacity:.9}:is(ul,ol){padding:0;padding-inline-start:2em}:is(ul,ol):dir(ltr)>li:dir(rtl){margin-left:-2em;margin-right:2em}:is(ul,ol):dir(rtl)>li:dir(ltr){margin-left:2em;margin-right:-2em}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1f1f1;padding:.1em .3em}pre{max-width:100%;white-space:pre-wrap;padding:.85em 1em;border:1px solid #888;background:#f6f6f6}pre code{background:none;padding:0}hr{border:0;border-top:1px solid #888;margin:1.5em 0}table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}td,th{border:1px solid #888;padding:.4em}td,th,td code,th code{overflow-wrap:normal}@media(max-width:600px){figure.gb-image.gb-image--small,figure.gb-image.gb-image--medium{width:100%}}</style></head><body><h1 dir="auto">' .
         gjallarblog_escape($title) .
-        '</h1>' .
-        $body .
-        '</body></html>';
+        '</h1><div dir="auto">' .
+        gjallarblog_add_directions($body) .
+        '</div></body></html>';
 }
 
 function gjallarblog_media_directory()

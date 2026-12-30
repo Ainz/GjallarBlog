@@ -140,12 +140,12 @@ try:
     status,html,url=page(manage,{'preview':'1','post_header':'Preview only','post_textarea':malicious,'post_date':'2020-01-02','post_time':'12:00'})
     check(status==200 and 'sandbox=""' in html and 'Preview — not published' in html,'Preview is sandboxed and retains form data')
     check('Preview only' not in page('?/blog')[1],'Preview does not publish')
-    for size in [9998,9999,10000]:
+    for size in [49998,49999,50000]:
         body='<p>'+('a'*(size-7))+'</p>'
         ident,html,url=create('Body length '+str(size),body)
-        check('data-max="10000"' in html and 'gb-body-count-' in html,'Body limit '+str(size)+' accepted and counter exposed')
-    status,html,url=page(manage,{'submit_post':'1','post_header':'Too long','post_textarea':'a'*10001})
-    check(status==400 and '10000 characters' in html,'Reject body beyond 10,000 code points')
+        check('data-max="50000"' in html and 'gb-body-count-' in html,'Body limit '+str(size)+' accepted and counter exposed')
+    status,html,url=page(manage,{'submit_post':'1','post_header':'Too long','post_textarea':'a'*50001})
+    check(status==400 and '50000 characters' in html,'Reject body beyond 50,000 code points')
     status,html,url=page(manage,{'submit_post':'1','post_header':'Empty body','post_textarea':'<script>alert(1)</script>'})
     check(status==400,'Reject body that is empty after sanitation')
     first=ids[0]
