@@ -1,6 +1,6 @@
 # Changelog
 
-The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository. How to update is in `README.md`, with more detail in `docs/GUIDE.md`; since 0.94beta the advice is to delete the plugin folder on the server before uploading a new version.
+How to update is in `README.md`, with more detail in `docs/GUIDE.md`; since 0.94beta the advice is to delete the plugin folder on the server before uploading a new version.
 
 ## 1.0.0 — 2026-12-31
 

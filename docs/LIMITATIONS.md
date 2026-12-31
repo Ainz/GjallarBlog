@@ -8,7 +8,7 @@
 - Excerpts leave out tables, so the text can refer to a table that is only on the entry's own page.
 - All translations except English are awaiting review by fluent readers.
 - No RSS feed of its own. The old address `index.php?/blog/feed` leads to Piwigo's feed, which does not contain journal entries.
-- No automatic import from Evil_Blog; its data is neither changed nor removed. See the [migration assessment](LEGACY-MIGRATION.md).
+- No automatic import from Evil_Blog; its data is neither changed nor removed.
 - Working together with ExtendedDescription is prepared but not tested.
 - There has been no independent security review.
 
@@ -23,4 +23,4 @@
 
 Themes tried with 0.95beta or 0.96beta: Modus, Bootstrap Darkroom, Elegant, Smart Pocket, OS_glass_dark_2, Pure_autumn, Wipi and Luciano. The journal works in all of them. Elegant, Pure_autumn, OS_glass_dark_2 and Wipi are wider than a phone screen on every page of the gallery, with or without the journal.
 
-Not tested: Safari, screen readers and MySQL. [Validation](VALIDATION.md) has the results for each version.
+Not tested: Safari, screen readers and MySQL.

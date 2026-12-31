@@ -1,21 +1,14 @@
-# Local Piwigo/WSL test environment and generated package files.
+# Built packages
+/dist/
+
+# Maintainer's own tools, notes and test galleries; never commit.
+/maintainer/
 /.dev/
 /dev/
-/dist/
+/tools/
 /docs/test-evidence/
-/.dockerignore
 *.log
 
-# Maintainer-specific gallery startup and fixture tools stay in the checkout.
-/tools/start-alpha.sh
-/tools/seed-test-gallery.sh
-/tools/seed-length-entries.py
-/tools/wsl-test-gallery.sh
-/tools/*.ps1
-
-
-# Test site backups (database dump and gallery files); never commit.
+# Backups of test sites and ZIP files of the whole folder; never commit.
 /backups-of-test-site_gallert.conram.com/
-
-# ZIP of the whole checkout, including the test galleries.
 /GjallarBlog.zip

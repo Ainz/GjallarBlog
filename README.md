@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://www.gallery.conram.com/index.php?/blog">See it live</a> ·
   <a href="#installation">Installation</a> ·
-  <a href="docs/GUIDE.md">Guide</a> ·
+  <a href="docs/GjallarBlog-manual.pdf">Manual</a> ·
   <a href="docs/LIMITATIONS.md">Limitations</a> ·
   <a href="https://github.com/Ainz/GjallarBlog/issues">Report a fault</a>
 </p>
@@ -53,10 +53,10 @@ You need Piwigo 16 or 17, and PHP with `mysqli`, `mbstring` and, for uploading i
 
 ## More
 
-- [Guide](docs/GUIDE.md): writing, settings, updating, backup and removal
+- [User manual](docs/GjallarBlog-manual.pdf) (PDF, 26 pages): every step with pictures
+- [Guide](docs/GUIDE.md): the same in short, with backup, updating and translating
 - [Limitations and compatibility](docs/LIMITATIONS.md)
-- [Changelog](CHANGELOG.md) and [release notes](docs/RELEASE-NOTES.md)
-- [Development](docs/DEVELOPMENT.md): building, translating and project records
+- [Changelog](CHANGELOG.md)
 
 Report faults under [GitHub issues](https://github.com/Ainz/GjallarBlog/issues). Please send security problems privately to dev@conram.it first.
 

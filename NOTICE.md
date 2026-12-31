@@ -1,6 +1,6 @@
 # Attribution and licensing
 
-GjallarBlog is developed and maintained by Rikard Malmborg (Ainz) and derives from **Evil_Blog by EvilKant**, via Ainz/evileblogupdate. Piwigo translation contributors retain their notices. Original history and source provenance are recorded in docs/UPSTREAM.md.
+GjallarBlog is developed and maintained by Rikard Malmborg (Ainz) and derives from **Evil_Blog by EvilKant**, via Ainz/evileblogupdate. Piwigo translation contributors retain their notices. The original plugin is at https://piwigo.org/ext/index.php?eid=611 , and this repository keeps the Git history of the work that began with it.
 
 GjallarBlog is distributed under the **GNU General Public License, version 2 or (at your option) any later version**. The full text is in LICENSE. This is the license of Piwigo itself. No claim is made to exclusive authorship of other contributors' work.
 

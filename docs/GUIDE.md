@@ -1,8 +1,8 @@
 # Guide
 
-How to use GjallarBlog. Installation is described in the [README](../README.md#installation), limits in [Limitations](LIMITATIONS.md).
+How to use GjallarBlog, in short. The [user manual](GjallarBlog-manual.pdf) shows every step with pictures. Installation is described in the [README](../README.md#installation), limits in [Limitations](LIMITATIONS.md).
 
-**Contents:** [Where the journal appears](#where-the-journal-appears) · [Writing entries](#writing-entries) · [How entries are shown](#how-entries-are-shown) · [Updating](#updating) · [Security and data](#security-and-data) · [Removing the plugin](#removing-the-plugin)
+**Contents:** [Where the journal appears](#where-the-journal-appears) · [Writing entries](#writing-entries) · [How entries are shown](#how-entries-are-shown) · [Updating](#updating) · [Security and data](#security-and-data) · [Removing the plugin](#removing-the-plugin) · [Translating](#translating)
 
 ## Where the journal appears
 
@@ -92,3 +92,11 @@ The Removal tab, for webmasters only, deletes the plugin folder. It shows how ma
 - **Erase** them permanently. You must type `GjallarBlog` and tick a box. The data is erased only after the plugin folder has been deleted.
 
 If the server does not allow Piwigo to delete the folder, the server's administrator has to do it.
+
+## Translating
+
+Corrections are welcome under [GitHub issues](https://github.com/Ainz/GjallarBlog/issues). To add a language:
+
+1. Copy `language/en_UK/` and name the copy after Piwigo's language code, such as `it_IT`.
+2. Translate `description.txt` and the right-hand texts in `plugin.lang.php`.
+3. Add the code to `gjallarblog_languages()` in `include/functions.inc.php`.
