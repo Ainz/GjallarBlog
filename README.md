@@ -15,7 +15,7 @@ A journal for Piwigo galleries: news and stories with pictures, on a page of its
 
 ## Requirements
 
-- Piwigo 16. The current version was tested on Piwigo 16.5.0. Older versions passed tests on Piwigo 15 and 16; see [Compatibility](#compatibility).
+- Piwigo 16 or 17. The current version was tested on Piwigo 16.5.0 and on a prerelease of Piwigo 17. Older versions passed tests on Piwigo 15 and 16; see [Compatibility](#compatibility).
 - A PHP version that your Piwigo supports, with the extensions `mysqli` and `mbstring`. Image uploads also need GD with WebP support.
 
 ## Installation
@@ -54,6 +54,10 @@ Entries, images, settings and the position in the menu are taken over. The image
 
 Entries from the first alpha may contain scripts, embedded content or inline styles. The journal no longer shows these. After settings have been saved in a newer version, going back to 0.1.0-alpha.1 requires the backup.
 
+**When you update Piwigo itself**
+
+Updating Piwigo from 16 to 17 deactivates GjallarBlog, as it does other plugins that do not come with Piwigo. Activate it again under Plugins afterwards. Until then, the address of the journal shows the gallery's home page. Entries and settings are kept.
+
 ## Writing entries
 
 A title has up to **255 characters** and an entry up to **50,000 characters of HTML**, tags included. The editor counts them as you type, and the server checks both. If something is wrong, your text is kept.
@@ -88,7 +92,7 @@ Photos above the server's file limit, 16 megapixels or 12,000 pixels on a side a
 |---|---|
 | Piwigo 16.5.0, PHP 8.4.29, MariaDB 11.4.14 | The maintainer's own gallery, where finished builds are checked |
 | Piwigo 16.5.0, PHP 8.3.6, MariaDB 11.4 | Test gallery for the builds since December 2026 |
-| Piwigo 17.0.0RC2, a prerelease | A new installation of 0.23beta passed the main tests. Updating a gallery from Piwigo 16 was not tested |
+| Piwigo 17.0.0RC2, a prerelease, code of 30 December 2026, PHP 8.3, MariaDB 11.4 | A new installation, and a gallery updated from Piwigo 16.5.0. Entries and settings were kept |
 | Piwigo 15.7.0 with PHP 8.2 and 8.3; Piwigo 16.4.0 with PHP 8.2 to 8.5 | Passed with 0.06-beta.1 in October 2026, not repeated since |
 
 Themes tried with 0.95beta or 0.96beta: Modus, Bootstrap Darkroom, Elegant, Smart Pocket, OS_glass_dark_2, Pure_autumn, Wipi and Luciano. The journal works in all of them. Elegant, Pure_autumn, OS_glass_dark_2 and Wipi are wider than a phone screen on every page of the gallery, with or without the journal.

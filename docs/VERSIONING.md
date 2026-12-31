@@ -68,7 +68,7 @@ The text of the credit block is in `tools/credits.txt`, with `{version}` in plac
 9. Commit, push, and create the tag `v<version>` at exactly the tested commit.
 10. Run `python tools/publish-release.py publish`. It checks the tag, the metadata, the package, its checksum and the working tree, and then creates the GitHub release. Versions ending in `beta` become prereleases.
 11. Run `python tools/publish-release.py verify`, which downloads the published files and checks them again. Leave older releases as they are.
-12. For piwigo.org, build with the Plugin URI `https://piwigo.org/ext/extension_view.php?eid=NNN`, where NNN is the number of the extension page, and upload the ZIP. Without that address, galleries are not told about updates. There is no beta channel: a revision is offered to every gallery with the chosen Piwigo versions.
+12. For piwigo.org, build with the Plugin URI `https://piwigo.org/ext/extension_view.php?eid=NNN`, where NNN is the number of the extension page, and upload the ZIP. Without that address, galleries are not told about updates. There is no beta channel: a revision is offered to every gallery with the chosen Piwigo versions. Mark the revision as compatible with both 16 and 17. The Piwigo team marked extensions for 17 in bulk, but only those already listed.
 
 Piwigo finds updates only on piwigo.org, not on GitHub. Until GjallarBlog has a page there, updates are made by hand. See Piwigo's [guide to publishing an extension](https://github.com/Piwigo/Piwigo/wiki/Publishing-an-extension).
 

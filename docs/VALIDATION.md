@@ -26,6 +26,19 @@ The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, Mari
 
 Still untested in any version since 0.23beta: Safari, screen readers, MySQL, input methods for Chinese and similar, and pasting from a real Word window.
 
+## 31 December 2026: 0.99beta on Piwigo 17
+
+Tested on Piwigo's development code of 30 December 2026, which calls itself 17.0.0RC2, with PHP 8.3 and MariaDB 11.4. The plugin's code did not have to change.
+
+| Check | Result |
+|---|---|
+| New installation: security, languages, layout, removal, dates and administration pages | Passed |
+| Gallery with entries updated from Piwigo 16.5.0: entries, also with emoji, and settings are the same afterwards | Passed |
+| Journal in Modus and Bootstrap Darkroom | Passed |
+| Add/Edit link | Passed, except six width checks at 375 pixels. They failed on that test gallery with Piwigo 16.5.0 too, and all 20 checks pass on the usual one |
+
+Piwigo's update deactivates the plugin, so it has to be activated again. Not tested on Piwigo 17: MySQL, Smart Pocket and Elegant. On PHP 8.2 and 8.6 only the syntax was checked.
+
 ## 30 December 2026: 0.99beta
 
 Only the author information at the top of the administration tabs changed, with its stylesheet, and two unused texts were removed from the language files. Checked on the same disposable gallery, in ten languages at 1280 and 375 pixels, and in English also in the dark theme and at 650 and 820 pixels: closed it is one line without the logo, the title and the arrow stay in place when it opens, and the logo stands beside the text, on the left in Arabic. It works with the keyboard and stays as it was left after a reload. The four tabs, contrast, keyboard, settings and the editor in Chromium were checked again. All passed. The editor in Firefox, security, removal, dates and links were not repeated.
