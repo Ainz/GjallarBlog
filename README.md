@@ -6,12 +6,12 @@
 
 GjallarBlog is for galleries with a story to tell: news and notes with pictures, on a page of their own or beside your albums. You write in a visual editor, and the journal follows your gallery's theme and language.
 
-Version 1.0.0 is the first full release, for Piwigo 16 and 17. Get it in Piwigo's own plugin list, from [piwigo.org](https://piwigo.org/ext/extension_view.php?eid=1149) or under Releases.
+Version 1.0.1 is for Piwigo 16 and 17. Get it in Piwigo's own plugin list, from [piwigo.org](https://piwigo.org/ext/extension_view.php?eid=1149) or under Releases.
 
 [See it live](https://www.gallery.conram.com/index.php?/blog) · [User manual](docs/GjallarBlog-manual.pdf) · [Limitations](docs/LIMITATIONS.md) · [Releases](https://github.com/Ainz/GjallarBlog/releases) · [Issues](https://github.com/Ainz/GjallarBlog/issues)
 
 ![License](https://img.shields.io/badge/License-GPL%20v2%2B-blue)
-![Version](https://img.shields.io/badge/Version-1.0.0-brightgreen)
+![Version](https://img.shields.io/badge/Version-1.0.1-brightgreen)
 ![Piwigo](https://img.shields.io/badge/Piwigo-16%20%7C%2017-ff7700)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
 

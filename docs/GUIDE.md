@@ -24,7 +24,7 @@ Photos above the server's file limit, 16 megapixels or 12,000 pixels on a side a
 
 **Date and time.** An entry can have any date in the past, but not in the future. The date and the time have separate fields; the time is typed, in the 24-hour or 12-hour format chosen on the Layout tab. The time is that of the gallery server. Public pages show the date only, in one of four formats.
 
-**Publishing.** **Preview** shows the filtered entry without saving it. **Publish entry** and **Save changes** make it public at once; there are no drafts. The browser warns before you leave a page with unsaved text. Deleting an entry needs a ticked box and a confirmation.
+**Publishing.** **Preview** shows the filtered entry without saving it. **Publish entry** and **Save changes** make it public at once; there are no drafts. The browser warns before you leave a page with unsaved text. Before an entry is deleted, the browser asks once and names it. Deleted entries cannot be brought back.
 
 **Add/Edit.** Administrators see this link at the top right of the journal. It opens the Entries tab or, on the page of a single entry, that entry.
 

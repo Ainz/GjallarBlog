@@ -2,6 +2,12 @@
 
 How to update is in `README.md`, with more detail in `docs/GUIDE.md`; since 0.94beta the advice is to delete the plugin folder on the server before uploading a new version.
 
+## 1.0.1 — 2026-12-31
+
+- Delete an entry with one confirmation instead of two. The tick box is gone; the browser still asks, and names the entry. Without JavaScript the tick box remains.
+
+The public journal pages are the same as in 1.0.0.
+
 ## 1.0.0 — 2026-12-31
 
 The first full release, on piwigo.org and GitHub.

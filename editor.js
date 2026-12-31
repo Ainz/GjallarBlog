@@ -854,6 +854,14 @@
             if (!window.confirm(form.dataset.confirm)) {
                 event.preventDefault();
             } else {
+                // The server deletes nothing without this field.
+                if (!form.elements.confirm_delete) {
+                    const field = document.createElement('input');
+                    field.type = 'hidden';
+                    field.name = 'confirm_delete';
+                    field.value = '1';
+                    form.append(field);
+                }
                 submitting = true;
             }
         }),

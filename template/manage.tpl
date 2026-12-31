@@ -25,7 +25,8 @@
       <form class="gb-delete-form" method="post" action="{$GB_ADMIN|escape}" data-confirm="{$entry.delete_confirm|escape:'html':'UTF-8'}">
         <input type="hidden" name="pwg_token" value="{$PWG_TOKEN|escape}">
         <input type="hidden" name="del" value="{$entry.id}">
-        <label><input type="checkbox" required name="confirm_delete" value="1"> {'I understand that deletion is permanent.'|translate}</label>
+        {* The browser asks before deleting. Without JavaScript it cannot, so a tick box takes its place. *}
+        <noscript><label><input type="checkbox" required name="confirm_delete" value="1"> {'I understand that deletion is permanent.'|translate}</label></noscript>
         <button class="gb-danger" type="submit">{'Delete entry permanently'|translate}</button>
       </form>
     </details>

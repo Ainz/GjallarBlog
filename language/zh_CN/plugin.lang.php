@@ -1,5 +1,5 @@
 <?php
-// English text is the key, so every string needs a line here. tools/test-languages.php checks this.
+// English text is the key, so every string needs a line here.
 // Texts that Piwigo translates itself use Piwigo's wording, because these lines apply to the whole gallery.
 $lang['%s is required.'] = '%s为必填项。';
 $lang['%s: enter a text value.'] = '%s：请输入文本。';

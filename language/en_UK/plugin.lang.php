@@ -1,6 +1,5 @@
 <?php
-// English text is the key, so every string needs a line here. tools/test-languages.php checks this.
-// English text is the key, so every string needs a line here. tools/test-languages.php checks this.
+// English text is the key, so every string needs a line here.
 $lang['%s is required.'] = '%s is required.';
 $lang['%s: enter a text value.'] = '%s: enter a text value.';
 $lang['%s: remove unsupported control characters.'] = '%s: remove unsupported control characters.';
