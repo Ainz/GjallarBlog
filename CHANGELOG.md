@@ -6,6 +6,7 @@ The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs
 
 - Link to the project's new address, https://github.com/Ainz/GjallarBlog. The old addresses of the project lead there.
 - Name human direction and extensive testing first among the credits for the code.
+- Set the page title and breadcrumb of the journal early, as Piwigo's guide for plugins asks, so that other plugins and themes find them there. Pages look the same.
 
 ## 0.99beta — 2026-12-30
 

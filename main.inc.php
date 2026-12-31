@@ -162,10 +162,25 @@ function gjallarblog_add_to_menu($refs)
 add_event_handler('loc_end_section_init', 'section_init_gjallarblog');
 function section_init_gjallarblog()
 {
-    global $page, $tokens;
+    global $page, $tokens, $conf;
     if (($tokens[0] ?? '') === 'blog')
     {
+        // Set here, before other plugins and themes look at the page. An entry's own page changes the title later.
+        $settings = gjallarblog_public_settings($conf['gjallarblog'] ?? null);
         $page['section'] = 'blog';
+        $page['title'] = gjallarblog_escape($settings['blog_name']);
+        $page['section_title'] =
+            '<a href="' .
+            gjallarblog_escape(get_gallery_home_url()) .
+            '">' .
+            gjallarblog_escape(l10n('Home')) .
+            '</a>' .
+            $conf['level_separator'] .
+            '<a href="' .
+            gjallarblog_escape(get_root_url() . '?/blog') .
+            '">' .
+            gjallarblog_escape($settings['blog_name']) .
+            '</a>';
         $page['body_id'] = 'theGjallarblogPage';
         $page['is_external'] = true;
     }

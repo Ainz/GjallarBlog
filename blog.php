@@ -44,19 +44,6 @@ while ($row = pwg_db_fetch_assoc($result))
 if (!$embedded)
 {
     $page['gjallarblog_canonical'] = get_root_url() . 'index.php?/blog' . ($npage > 1 ? '/' . $npage : '');
-    $page['title'] = gjallarblog_escape($settings['blog_name']);
-    $page['section_title'] =
-        '<a href="' .
-        gjallarblog_escape(get_gallery_home_url()) .
-        '">' .
-        gjallarblog_escape(l10n('Home')) .
-        '</a>' .
-        $conf['level_separator'] .
-        '<a href="' .
-        gjallarblog_escape(get_root_url() . '?/blog') .
-        '">' .
-        gjallarblog_escape($settings['blog_name']) .
-        '</a>';
 }
 $template->assign([
     'row' => $rows,

@@ -40,18 +40,6 @@ $row['text'] = gjallarblog_add_directions(
 );
 $page['gjallarblog_canonical'] = get_root_url() . 'index.php?/blog/id/' . $id;
 $page['title'] = gjallarblog_escape($row['header']);
-$page['section_title'] =
-    '<a href="' .
-    gjallarblog_escape(get_gallery_home_url()) .
-    '">' .
-    gjallarblog_escape(l10n('Home')) .
-    '</a>' .
-    $conf['level_separator'] .
-    '<a href="' .
-    gjallarblog_escape(get_root_url() . '?/blog') .
-    '">' .
-    gjallarblog_escape($settings['blog_name']) .
-    '</a>';
 $template->assign([
     'row' => $row,
     'npage' => $npage,

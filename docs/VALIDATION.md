@@ -26,6 +26,15 @@ The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, Mari
 
 Still untested in any version since 0.23beta: Safari, screen readers, MySQL, input methods for Chinese and similar, and pasting from a real Word window.
 
+## 31 December 2026: Piwigo's guide for plugins
+
+The source for 1.0.0 was compared with [Piwigo's guide for plugin developers](https://github.com/Piwigo/Piwigo/wiki/Plugin-developpement). One point differed: the page title and breadcrumb were set too late for other plugins and themes to see. They are now set in `loc_end_section_init`.
+
+- 54 page views as a signed-in user in French are identical to 0.99beta: journal, page 2, entries, an unknown entry, home, albums and one album, each with three placements and two journal names, one containing HTML characters. The same views as a guest are identical too, apart from the album, which that guest could not open.
+- A theme can replace the journal template with its own through Piwigo's `set_extent()`. Tested with the list of entries.
+- Layout (26), languages (74) and page width (20) checks pass.
+- One point waits for the listing on piwigo.org: the Plugin URI with the extension number.
+
 ## 31 December 2026: 0.99beta on Piwigo 17
 
 Tested on Piwigo's development code of 30 December 2026, which calls itself 17.0.0RC2, with PHP 8.3 and MariaDB 11.4. The plugin's code did not have to change.
