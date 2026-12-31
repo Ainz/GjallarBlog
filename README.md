@@ -1,25 +1,19 @@
-<p align="center">
-  <img src="gjallarblog-logo.png" width="350" alt="The GjallarBlog logo">
-</p>
+# GjallarBlog
 
-<h1 align="center">GjallarBlog</h1>
+<img src="gjallarblog-logo.png" alt="GjallarBlog logo" width="300" align="right">
 
-<p align="center">
-  <b>A journal for your <a href="https://piwigo.org">Piwigo</a> photo gallery.</b><br>
-  News and stories with pictures, on a page of their own or beside your albums.
-</p>
+**A&nbsp;journal for your Piwigo photo gallery.**
 
-<p align="center">
-  <a href="https://www.gallery.conram.com/index.php?/blog">See it live</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="docs/GjallarBlog-manual.pdf">Manual</a> ·
-  <a href="docs/LIMITATIONS.md">Limitations</a> ·
-  <a href="https://github.com/Ainz/GjallarBlog/issues">Report a fault</a>
-</p>
+GjallarBlog is for galleries with a story to tell: news and notes with pictures, on a page of their own or beside your albums. You write in a visual editor, and the journal follows your gallery's theme and language.
 
-![A journal page in the theme Bootstrap Darkroom: an entry with a title, a date and a large picture](docs/screenshots/journal.jpg)
+Version 1.0.0 is the first full release, for Piwigo 16 and 17. Get it in Piwigo's own plugin list, from [piwigo.org](https://piwigo.org/ext/extension_view.php?eid=1149) or under Releases.
 
-**Version 1.0.0**, the first full release, for Piwigo 16 and 17. Get it from [piwigo.org](https://piwigo.org/ext/extension_view.php?eid=1149) or from [Releases](https://github.com/Ainz/GjallarBlog/releases).
+[See it live](https://www.gallery.conram.com/index.php?/blog) · [User manual](docs/GjallarBlog-manual.pdf) · [Limitations](docs/LIMITATIONS.md) · [Releases](https://github.com/Ainz/GjallarBlog/releases) · [Issues](https://github.com/Ainz/GjallarBlog/issues)
+
+![License](https://img.shields.io/badge/License-GPL%20v2%2B-blue)
+![Version](https://img.shields.io/badge/Version-1.0.0-brightgreen)
+![Piwigo](https://img.shields.io/badge/Piwigo-16%20%7C%2017-ff7700)
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
 
 ## What it does
 
@@ -29,13 +23,15 @@
 - Follows your gallery's theme and language, with ten languages included
 - Your entries stay when the plugin is removed, unless you choose to erase them
 
+![A journal page in the theme Bootstrap Darkroom: an entry with a title, a date and a large picture](docs/screenshots/journal.jpg)
+
 | Write | Set up | Light or dark, as in Piwigo |
 |---|---|---|
 | ![The visual editor with its toolbar, an entry and pictures on a line](docs/screenshots/editor.png) | ![The Layout tab in Piwigo's light administration theme](docs/screenshots/layout.png) | ![The Layout tab in Piwigo's dark administration theme](docs/screenshots/layout-dark.png) |
 
 ## Installation
 
-You need Piwigo 16 or 17, and PHP with `mysqli`, `mbstring` and, for uploading images, GD with WebP support.
+You need Piwigo 16 or 17, and PHP 8.2 or newer with `mysqli`, `mbstring` and, for uploading images, GD with WebP support.
 
 **In Piwigo:** open Plugins → Add New Plugin, find GjallarBlog, install and activate it. Then write on the Entries tab. The journal is at `index.php?/blog`.
 

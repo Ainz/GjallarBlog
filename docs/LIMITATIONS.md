@@ -18,6 +18,7 @@
 |---|---|
 | Piwigo 16.5.0, PHP 8.4.29, MariaDB 11.4.14 | The maintainer's own gallery, where finished builds are checked |
 | Piwigo 16.5.0, PHP 8.3.6, MariaDB 11.4 | Test gallery for the builds since December 2026 |
+| Piwigo 16.5.0, PHP 8.2.37, MariaDB 11.4 | Pages, settings and the editor of 1.0.0 passed. Uploading images was not tested, because that PHP had no GD |
 | Piwigo 17.0.0RC2, a prerelease, code of 30 December 2026, PHP 8.3, MariaDB 11.4 | A new installation, and a gallery updated from Piwigo 16.5.0. Entries and settings were kept |
 | Piwigo 15.7.0 with PHP 8.2 and 8.3; Piwigo 16.4.0 with PHP 8.2 to 8.5 | Passed with 0.06-beta.1 in October 2026, not repeated since |
 
