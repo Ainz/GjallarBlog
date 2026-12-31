@@ -35,6 +35,11 @@ The source for 1.0.0 was compared with [Piwigo's guide for plugin developers](ht
 - Layout (26), languages (74) and page width (20) checks pass.
 - One point waits for the listing on piwigo.org: the Plugin URI with the extension number.
 
+Two faults found while the manual was written are fixed as well:
+
+- A short entry with a caption got a "Read more" link although nothing was hidden. It is now shown as written. Entries with a second image, a table or cut text still get the link.
+- The paragraph under "Formatting help" was centred. No text on the four administration tabs is centred now, checked in both administration themes, in English and Arabic.
+
 ## 31 December 2026: 0.99beta on Piwigo 17
 
 Tested on Piwigo's development code of 30 December 2026, which calls itself 17.0.0RC2, with PHP 8.3 and MariaDB 11.4. The plugin's code did not have to change.

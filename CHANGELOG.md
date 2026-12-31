@@ -5,6 +5,8 @@ The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs
 ## 1.0.0 — in preparation
 
 - Link to the project's new address, https://github.com/Ainz/GjallarBlog. The old addresses of the project lead there.
+- Show no "Read more" link when the excerpt leaves nothing out. A caption alone could take a short entry over the limit.
+- Align the text under "Formatting help" with the rest of the page.
 - Shorten the README. The details are now in `docs/GUIDE.md`, `docs/LIMITATIONS.md` and `docs/DEVELOPMENT.md`.
 - Name human direction and extensive testing first among the credits for the code.
 - Set the page title and breadcrumb of the journal early, as Piwigo's guide for plugins asks, so that other plugins and themes find them there. Pages look the same.

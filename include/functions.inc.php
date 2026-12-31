@@ -267,7 +267,8 @@ function gjallarblog_render_body($html)
 
 /**
  * Shortens filtered HTML to a number of words, with the first large image on top.
- * The number of words alone decides: returns null when the entry has no more than that and is shown as written.
+ * The number of words decides: returns null when the entry has no more than that and is shown as written.
+ * Also returns null when nothing would be left out, because a caption alone took the entry over the limit.
  */
 function gjallarblog_excerpt($html, $limit)
 {
@@ -282,14 +283,19 @@ function gjallarblog_excerpt($html, $limit)
         return null;
     }
     $image = '';
+    $leftOut = false;
     // Take the images on rows of their own out of the text, and tables too. Small images in a line stay.
     $text = preg_replace_callback(
         '~<figure\b.*?</figure>|<table\b.*?</table>|(?:<a [^>]*>\s*)?<img (?![^>]*gb-image--inline)[^>]*>(?:\s*</a>)?~s',
-        function ($match) use (&$image)
+        function ($match) use (&$image, &$leftOut)
         {
             if ($image === '' && strpos($match[0], '<table') !== 0 && strpos($match[0], '<img') !== false)
             {
                 $image = strpos($match[0], '<figure') === 0 ? $match[0] : '<p>' . $match[0] . '</p>';
+            }
+            else
+            {
+                $leftOut = true;
             }
             return '';
         },
@@ -364,8 +370,8 @@ function gjallarblog_excerpt($html, $limit)
     {
         return $image . $end . implode('', array_map(fn($tag) => "</$tag>", array_reverse($closing)));
     }
-    // Few words outside the tables: the remaining text fits as it is.
-    return $image . $text;
+    // Few words outside tables and captions: the remaining text fits as it is.
+    return $leftOut ? $image . $text : null;
 }
 
 /**

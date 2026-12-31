@@ -169,4 +169,5 @@ body.gb-admin-page #tabsheet .icon-th-large { color:inherit; }
 }
 
 .content form.gjallarblog-admin, .content .gjallarblog-admin form { margin:0; text-align:start; }
-.gjallarblog-admin .gb-help { text-align:start; }
+.gjallarblog-admin :is(.gb-help,.gb-help p,.gb-help pre) { text-align:start; }
+.gjallarblog-admin details.gb-help > p { margin:13px 0; padding:0; }

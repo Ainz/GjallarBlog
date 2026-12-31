@@ -30,7 +30,7 @@ Photos above the server's file limit, 16 megapixels or 12,000 pixels on a side a
 
 ## How entries are shown
 
-**Excerpts.** Entries are listed in full. On the Layout tab you can choose excerpts instead: the first image and the first 10 to 500 words, with a link to the entry. The number of words alone decides. An entry with no more words than the limit is shown exactly as written, without a link. Words in tables and captions count too. Longer entries are shown without their tables and further images. In Chinese and Japanese, two characters count as one word. The link says "Read more" in the visitor's language, unless you enter a text of your own.
+**Excerpts.** Entries are listed in full. On the Layout tab you can choose excerpts instead: the first image and the first 10 to 500 words, with a link to the entry. The number of words decides. An entry with no more words than the limit is shown exactly as written, without a link. So is a longer one when the excerpt would leave nothing out, for example when only the caption takes it over the limit. Words in tables and captions count too. Longer entries are shown without their tables and further images. In Chinese and Japanese, two characters count as one word. The link says "Read more" in the visitor's language, unless you enter a text of your own.
 
 **Width.** Entries are at most 72 characters of the theme's font wide, about 620 to 660 pixels in the themes measured. Full-width images fill the same column, and everything shrinks on smaller screens. To change it, set `max-width` for `.gjallarblog-post .post_description` in your theme's own CSS.
 

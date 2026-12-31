@@ -39,6 +39,8 @@ verify(gjallarblog_add_directions('<p>One</p><ul><li>مرحبا (marhaban), Arab
 verify(gjallarblog_excerpt('<p>一二三四五六</p>', 2) === '<p>一二三四…</p>', 'Two Chinese characters count as one word');
 $figure = '<figure class="gb-image"><a href="x"><img src="a" alt="a &gt; b" /></a><figcaption>By me</figcaption></figure>';
 verify(gjallarblog_excerpt('<p>One two</p>'.$figure.$figure.'<p>three</p>', 2) === $figure.'<p>One two…</p>', 'First image with its caption on top');
+verify(gjallarblog_excerpt('<p>One two</p>'.$figure, 2) === null && gjallarblog_excerpt('<p>One two</p>'.$figure, 3) === null, 'No excerpt when only a caption is over the limit and nothing is left out');
+verify(gjallarblog_excerpt('<p>One two</p>'.$figure.$figure, 2) === $figure.'<p>One two</p>' && gjallarblog_excerpt('<p>One two</p>'.$figure.'<table><tr><td>x</td></tr></table>', 2) === $figure.'<p>One two</p>', 'A second image or a table left out still makes an excerpt');
 verify(gjallarblog_excerpt('<p>One</p>'.$figure, 5) === null, 'One image and few words are shown in full');
 verify(gjallarblog_excerpt('<p>One</p>'.$figure.$figure.'<table><tr><td>x y</td></tr></table>', 10) === null, 'Up to the limit an entry keeps all images and tables');
 verify(gjallarblog_excerpt('<p>One</p><table><tr><td>a b c d e</td></tr></table>', 5) === '<p>One</p>', 'Words in tables count');

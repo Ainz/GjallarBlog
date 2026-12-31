@@ -96,6 +96,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-31 | The version for piwigo.org and GitHub is 1.0.0. Build it once piwigo.org has given the plugin its number. | The number must be in the Plugin URI for galleries to see updates, and the same package can then be published in both places. |
 | 2026-12-31 | Give the plugin a repository of its own name, Ainz/GjallarBlog, with the plugin's files at the top level. Before, it was Ainz/piwigo with the plugin in `plugins/gjallarblog`. | The repository looked like a copy of Piwigo, and the plugin had no front page of its own. Other Piwigo plugins are laid out this way too. |
 | 2026-12-31 | Keep the README short. Limitations, the guide and development notes have files of their own in `docs/`. | Owner's decision. People prefer short texts, and can open the details they need. |
+| 2026-12-31 | Show an entry over the word limit in full, without a link, when the excerpt would leave nothing out. Words in captions and tables still count. | A link to more text must lead to more text. |
 
 ## Open
 
