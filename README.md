@@ -19,7 +19,7 @@
 
 ![A journal page in the theme Bootstrap Darkroom: an entry with a title, a date and a large picture](docs/screenshots/journal.jpg)
 
-**Status:** 0.99beta, a test version that runs on the maintainer's gallery. It is not released as a package yet; the [older package](https://github.com/Ainz/GjallarBlog/releases) on GitHub is 0.04-alpha.1.
+**Version 1.0.0**, the first full release, for Piwigo 16 and 17. Get it from [piwigo.org](https://piwigo.org/ext/extension_view.php?eid=1149) or from [Releases](https://github.com/Ainz/GjallarBlog/releases).
 
 ## What it does
 
@@ -37,11 +37,14 @@
 
 You need Piwigo 16 or 17, and PHP with `mysqli`, `mbstring` and, for uploading images, GD with WebP support.
 
+**In Piwigo:** open Plugins → Add New Plugin, find GjallarBlog, install and activate it. Then write on the Entries tab. The journal is at `index.php?/blog`.
+
+**By hand:**
+
 1. Unpack `GjallarBlog-<version>.zip` and upload the folder `GjallarBlog/` to `plugins/` on your server. GitHub's green "Code" button gives you the source instead, not this package.
 2. In Piwigo, open Plugins and activate **GjallarBlog**.
-3. Write on the Entries tab. The journal is at `index.php?/blog`.
 
-**Updating:** delete the folder `plugins/GjallarBlog/` on the server, then upload the new one. Entries, images and settings stay. Do not uninstall the plugin or use its Removal tab for this. Versions up to 0.06-beta.22 need [a few more steps](https://github.com/Ainz/GjallarBlog/blob/main/docs/GUIDE.md#updating).
+**Updating:** use Plugins → Check for updates in Piwigo. By hand, delete the folder `plugins/GjallarBlog/` on the server, then upload the new one. Entries, images and settings stay. Do not uninstall the plugin or use its Removal tab for this. Versions up to 0.06-beta.22 need [a few more steps](https://github.com/Ainz/GjallarBlog/blob/main/docs/GUIDE.md#updating).
 
 ## Good to know
 

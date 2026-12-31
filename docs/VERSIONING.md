@@ -12,7 +12,7 @@ Adopted 28 December 2026 by the owner's decision, revised 29 December 2026. Vers
 
 Earlier versions, from `0.1.0-alpha.1` to `0.06-beta.22`, keep their names. `0.06-beta.22` is followed by `0.23beta`; Piwigo and PHP sort it after all of them.
 
-**0.99beta** is the current version, approved by the owner on 30 December 2026. It is not published. [Build history](BUILDS.md) lists every package with its checksum. The builder stamps files with the build time (UTC), so two builds of the same source have different checksums.
+**1.0.0** is the current version, the first full release. The plugin's page on piwigo.org is [number 1149](https://piwigo.org/ext/extension_view.php?eid=1149). [Build history](BUILDS.md) lists every package with its checksum. The builder stamps files with the build time (UTC), so two builds of the same source have different checksums.
 
 ## History of the convention
 
@@ -32,7 +32,7 @@ Inspected the actual pinned Piwigo 15.7.0 and 16.4.0 core sources used by the co
 - `admin/include/updates.class.php`: available extension revisions are compared with the same comparator; an installed version greater than or equal to the advertised revision clears its pending update.
 - `admin/include/plugins.class.php`: PEM compatibility uses exact revision-name strings. Therefore a future PEM revision must use the exact metadata spelling, including padding and prerelease suffix. Revision-date sorting is separate from numeric upgrade comparison.
 
-GitHub releases are not automatically discovered by these core mechanisms. GjallarBlog has no PEM identity yet; manual package replacement is the supported path. GitHub's prerelease flag does not prevent PEM from advertising a revision. Any future PEM channel must intentionally select published compatible revisions and receive its own extension identity.
+GitHub releases are not automatically discovered by these core mechanisms. Since 1.0.0 the Plugin URI names GjallarBlog's page on piwigo.org (`eid=1149`), so galleries find its revisions there. Older versions are replaced by hand. GitHub's prerelease flag does not prevent PEM from advertising a revision.
 
 Piwigo's [publishing guidance](https://github.com/Piwigo/Piwigo/wiki/Publishing-an-extension) recommends core-major/letter names for most extensions. This project keeps its own numbers, which the tested core accepts. The guide allows exceptions to its recommendation. Changing to core-major names later would be one-way: `16.a` cannot be followed by `1.0.1`.
 
@@ -68,8 +68,8 @@ The text of the credit block is in `tools/credits.txt`, with `{version}` in plac
 9. Commit, push, and create the tag `v<version>` at exactly the tested commit.
 10. Run `python tools/publish-release.py publish`. It checks the tag, the metadata, the package, its checksum and the working tree, and then creates the GitHub release. Versions ending in `beta` become prereleases.
 11. Run `python tools/publish-release.py verify`, which downloads the published files and checks them again. Leave older releases as they are.
-12. For piwigo.org, build with the Plugin URI `https://piwigo.org/ext/extension_view.php?eid=NNN`, where NNN is the number of the extension page, and upload the ZIP. Without that address, galleries are not told about updates. There is no beta channel: a revision is offered to every gallery with the chosen Piwigo versions. Mark the revision as compatible with both 16 and 17. The Piwigo team marked extensions for 17 in bulk, but only those already listed.
+12. For piwigo.org, add a revision to the [extension page](https://piwigo.org/ext/extension_view.php?eid=1149) and upload the same ZIP. The version there must be spelled as in `main.inc.php`. The Plugin URI must keep that address; without it, galleries are not told about updates. There is no beta channel: a revision is offered to every gallery with the chosen Piwigo versions. Mark the revision as compatible with both 16 and 17. The Piwigo team marked extensions for 17 in bulk, but only those already listed.
 
-Piwigo finds updates only on piwigo.org, not on GitHub. Until GjallarBlog has a page there, updates are made by hand. See Piwigo's [guide to publishing an extension](https://github.com/Piwigo/Piwigo/wiki/Publishing-an-extension).
+Piwigo finds updates only on piwigo.org, not on GitHub. See Piwigo's [guide to publishing an extension](https://github.com/Piwigo/Piwigo/wiki/Publishing-an-extension).
 
 Raw test results stay on the maintainer's machine; [validation](VALIDATION.md) has the summaries.

@@ -1,8 +1,8 @@
 <?php
 /*
-Version: 0.99beta
+Version: 1.0.0
 Plugin Name: GjallarBlog
-Plugin URI: https://github.com/Ainz/GjallarBlog
+Plugin URI: https://piwigo.org/ext/extension_view.php?eid=1149
 Author: Ainz (dev@conram.it)
 Author URI: https://github.com/Ainz/GjallarBlog
 Description: A journal for your gallery, with photos, layouts and its own menu link.
@@ -11,7 +11,7 @@ Has Settings: true
 
 /*
  * +---------------------------------------------------------+
- * | CONRAM.IT · GjallarBlog 0.99beta
+ * | CONRAM.IT · GjallarBlog 1.0.0
  * | A journal plugin for Piwigo (piwigo.org)
  * | Based on Evil_Blog by EvilKant
  * +---------------------------------------------------------+
@@ -34,7 +34,7 @@ global $prefixeTable;
 define('Gjallarblog_PATH', PHPWG_PLUGINS_PATH . basename(__DIR__) . '/');
 define('Gjallarblog_Admin', get_root_url() . 'admin.php?page=plugin-' . basename(__DIR__));
 // Used in CSS and JavaScript addresses; tools/check-package.php keeps it equal to the header above.
-define('GJALLARBLOG_VERSION', '0.99beta');
+define('GJALLARBLOG_VERSION', '1.0.0');
 define('Gjallarblog_Table', $prefixeTable . 'gjallarblog');
 define('Gjallarblog_Media_Table', $prefixeTable . 'gjallarblog_media');
 require_once __DIR__ . '/include/functions.inc.php';

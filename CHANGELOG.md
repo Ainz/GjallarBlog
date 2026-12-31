@@ -2,8 +2,11 @@
 
 The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository. How to update is in `README.md`, with more detail in `docs/GUIDE.md`; since 0.94beta the advice is to delete the plugin folder on the server before uploading a new version.
 
-## 1.0.0 — in preparation
+## 1.0.0 — 2026-12-31
 
+The first full release, on piwigo.org and GitHub.
+
+- Tell Piwigo the number of the plugin's page on piwigo.org, so that galleries are told about new versions.
 - Link to the project's new address, https://github.com/Ainz/GjallarBlog. The old addresses of the project lead there.
 - Show no "Read more" link when the excerpt leaves nothing out. A caption alone could take a short entry over the limit.
 - Align the text under "Formatting help" with the rest of the page.

@@ -19,7 +19,7 @@ try {
     if (!str_contains(file_get_contents($repoRoot.'/CHANGELOG.md'), '## '.$version.' —')) $errors[] = 'Current changelog entry missing';
 } catch (RuntimeException $error) { $errors[] = $error->getMessage(); }
 if (isset($version) && !str_contains($main, "define('GJALLARBLOG_VERSION', '".$version."');")) $errors[] = 'GJALLARBLOG_VERSION differs from the Version header';
-if (str_contains($main, 'eid=611')) $errors[] = 'Original plugin update identity remains';
+if (!preg_match('~^Plugin URI: https://piwigo\.org/ext/extension_view\.php\?eid=1149\r?$~m', $main)) $errors[] = 'Plugin URI is not the page of GjallarBlog on piwigo.org';
 if (preg_match('/^\d+\t/m', file_get_contents($root.'/admin.css'))) $errors[] = 'Copied CSS line numbers';
 // The credit block belongs in every build: in full in main.inc.php, with the current version, and as a notice in our other files.
 if (isset($version)) {

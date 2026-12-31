@@ -23,8 +23,20 @@ The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, Mari
 | 0.97beta | 30 December | 175 of 175 files match, and all 263 PHP files answer as on the test gallery. Four journal pages and ten entries open without errors at 1280 and 375 pixels. All four administration tabs in the light and dark theme: contrast, tick boxes with the keyboard, the save bar on both settings tabs, the editor and the image dialog. Opening saved entries changes nothing |
 | 0.98beta | 30 December | 175 of 175 files match, and all 263 PHP files answer as on the test gallery. 28 views of public pages open without errors. The four administration tabs in the light and dark theme, the author panel open and closed, and the image dialog |
 | 0.99beta | 30 December | 175 of 175 files match, and all 263 PHP files answer as on the test gallery. 28 views of public pages open without errors. All four administration tabs, light and dark, at 1280 and 375 pixels: closed, the author information is one line without the logo; open, the logo stands beside the text, and the title does not move. One of these 16 views, the first of the Options tab in the dark theme, came up once without the new styles. It did not happen again in 24 further views; probably Piwigo was just putting its combined stylesheet together |
+| 1.0.0 | 31 December | 175 of 175 files match, and all 263 PHP files answer as on the test gallery. 28 views of public pages open without errors. All four administration tabs, light and dark, at 1280 and 375 pixels, with no centred text left. Opening saved entries changes nothing. Piwigo's plugin list links to page 1149 on piwigo.org |
 
 Still untested in any version since 0.23beta: Safari, screen readers, MySQL, input methods for Chinese and similar, and pasting from a real Word window.
+
+## 31 December 2026: 1.0.0
+
+Tested on the disposable galleries with Piwigo 16.5.0 and 17.0.0RC2, both with PHP 8.3 and MariaDB 11.4. All passed.
+
+- Against 0.99beta, nine plugin and text files differ; the other 429 files are the same.
+- On both versions, with a local stand-in for piwigo.org: updating by hand from 0.99beta kept all entries. Piwigo then found a newer revision under number 1149 and installed it, again with all entries. A new installation from the ZIP through Piwigo gave the same files as the package.
+- On both versions: settings, excerpts, page widths and ten languages.
+- On Piwigo 16.5.0 also: the administration tabs in six languages and both themes, keyboard, the editor in Chromium and Firefox, links, dates and removal.
+
+Not tested: a download from piwigo.org itself, which has no revision yet.
 
 ## 31 December 2026: Piwigo's guide for plugins
 

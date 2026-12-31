@@ -40,10 +40,16 @@ Photos above the server's file limit, 16 megapixels or 12,000 pixels on a side a
 
 ## Updating
 
-**From 0.23beta or later**
+**From 1.0.0 or later**
+
+Piwigo tells you about new versions. Install them under Plugins → Check for updates. You can also update by hand, as below.
+
+**By hand, from 0.23beta or later**
 
 1. Delete the folder `plugins/GjallarBlog/` on the server.
 2. Upload the new folder `GjallarBlog/`.
+
+A gallery with 0.99beta or older has to be updated by hand once, because only 1.0.0 and later know the plugin's page on piwigo.org.
 
 Do not use the Removal tab for this, and do not uninstall the plugin. Entries, images and settings are stored elsewhere and stay.
 
