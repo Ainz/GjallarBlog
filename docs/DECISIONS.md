@@ -100,7 +100,6 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 
 ## Open
 
-- The number of the extension page on piwigo.org, for the Plugin URI of 1.0.0.
 - Do not create another repository named Ainz/piwigo. That would end the redirects from the old addresses.
 - Showing the time on public pages.
 - A review of the translations by fluent readers.

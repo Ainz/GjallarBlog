@@ -36,7 +36,7 @@ Tested on the disposable galleries with Piwigo 16.5.0 and 17.0.0RC2, both with P
 - On both versions: settings, excerpts, page widths and ten languages.
 - On Piwigo 16.5.0 also: the administration tabs in six languages and both themes, keyboard, the editor in Chromium and Firefox, links, dates and removal.
 
-Not tested: a download from piwigo.org itself, which has no revision yet.
+After publishing, the packages on piwigo.org and GitHub were downloaded; both have the checksum of the tested package. Piwigo.org offers 1.0.0 to galleries with Piwigo 16 and 17.
 
 ## 31 December 2026: Piwigo's guide for plugins
 

@@ -55,4 +55,4 @@ A new package gets a new checksum even if the source is the same, because its fi
 | 0.97beta | 2026-12-30 | Live; administration in Piwigo's style; committed as part of 0.99beta | `4c4225d823bad5ebcc36446dba633b494aa9cd4a969797ae751155fd472e5d96` |
 | 0.98beta | 2026-12-30 | Live; line below the introduction on each tab, larger logo; committed as part of 0.99beta | `656b60d39b3868490d8e96d062745348f7d2a6436671efb6b5311e8f5a914aac` |
 | 0.99beta | 2026-12-30 | Live; logo only beside the open author information; approved by the owner; committed to Git (`4ca0c4b`). README, changelog and notices were revised after this build, the code was not | `7d84b5ff1f07bfaea586b5210cac4f0567d9a9f69ef035c1746442c5ef666bc7` |
-| 1.0.0 | 2026-12-31 | Live; first full release; Plugin URI with the number 1149 of piwigo.org | `ae02920e9dbf9ffd2a948f43cca075de61551680f2a69bce290917d5192425fb` |
+| 1.0.0 | 2026-12-31 | Live; first full release; published on piwigo.org (extension 1149, revision 10942) and on GitHub (`v1.0.0`) | `ae02920e9dbf9ffd2a948f43cca075de61551680f2a69bce290917d5192425fb` |
