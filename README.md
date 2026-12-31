@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="gjallarblog-logo.png" width="180" alt="The GjallarBlog logo">
+  <img src="gjallarblog-logo.png" width="350" alt="The GjallarBlog logo">
 </p>
 
 <h1 align="center">GjallarBlog</h1>
