@@ -1,10 +1,11 @@
 # Changelog
 
-The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository. How to update is in `README.md`; since 0.94beta the advice is to delete the plugin folder on the server before uploading a new version.
+The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository. How to update is in `README.md`, with more detail in `docs/GUIDE.md`; since 0.94beta the advice is to delete the plugin folder on the server before uploading a new version.
 
 ## 1.0.0 — in preparation
 
 - Link to the project's new address, https://github.com/Ainz/GjallarBlog. The old addresses of the project lead there.
+- Shorten the README. The details are now in `docs/GUIDE.md`, `docs/LIMITATIONS.md` and `docs/DEVELOPMENT.md`.
 - Name human direction and extensive testing first among the credits for the code.
 - Set the page title and breadcrumb of the journal early, as Piwigo's guide for plugins asks, so that other plugins and themes find them there. Pages look the same.
 
