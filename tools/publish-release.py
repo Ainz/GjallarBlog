@@ -32,6 +32,12 @@ def validate_package(version):
         raise RuntimeError('Checksum file disagrees with archive')
     return name
 
+def release_text(tag):
+    """The release notes, with links that also work outside the docs folder."""
+    text = (ROOT/'docs/RELEASE-NOTES.md').read_text(encoding='utf-8')
+    base = f'https://github.com/{REPO}/blob/{tag}/'
+    return text.replace('](../', ']('+base).replace('](VALIDATION.md', ']('+base+'docs/VALIDATION.md').replace('](GUIDE.md', ']('+base+'docs/GUIDE.md')
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['publish','verify'])
@@ -62,7 +68,7 @@ def main():
     prerelease = version.endswith('beta')
     if args.action == 'publish':
         # GitHub rejects an existing release for the same tag. No overwrite path.
-        release = api('POST',prefix+'/releases',{'tag_name':tag,'name':'GjallarBlog '+version,'body':(ROOT/'docs/RELEASE-NOTES.md').read_text(encoding='utf-8'),'draft':True,'prerelease':prerelease})
+        release = api('POST',prefix+'/releases',{'tag_name':tag,'name':'GjallarBlog '+version,'body':release_text(tag),'draft':True,'prerelease':prerelease})
         for asset in [name,'SHA256SUMS.txt']:
             api('POST',release['upload_url'].split('{')[0]+'?name='+urllib.parse.quote(asset),raw=(ROOT/'dist'/asset).read_bytes(),mime='application/zip' if asset.endswith('.zip') else 'text/plain')
         release = api('PATCH',prefix+'/releases/'+str(release['id']),{'draft':False})
