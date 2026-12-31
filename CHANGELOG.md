@@ -2,9 +2,10 @@
 
 The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository. How to update is in `README.md`; since 0.94beta the advice is to delete the plugin folder on the server before uploading a new version.
 
-## Next version
+## 1.0.0 — in preparation
 
 - Link to the project's new address, https://github.com/Ainz/GjallarBlog. The old addresses of the project lead there.
+- Name human direction and extensive testing first among the credits for the code.
 
 ## 0.99beta — 2026-12-30
 

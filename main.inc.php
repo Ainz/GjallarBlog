@@ -16,7 +16,8 @@ Has Settings: true
  * | Based on Evil_Blog by EvilKant
  * +---------------------------------------------------------+
  * | Author:  Rikard Malmborg (Ainz)
- * | Code:    Claude (Anthropic)
+ * | Human:   HUMAN DIRECTION AND EXTENSIVE TESTING by the author
+ * | Code:    Claude (Anthropic), under that direction
  * | Review:  Additional review and input by ChatGPT (OpenAI)
  * | Web:     https://www.conram.it
  * | Source:  https://github.com/Ainz/GjallarBlog

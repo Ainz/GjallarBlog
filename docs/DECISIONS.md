@@ -92,11 +92,13 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-30 | Leave out themes that do not match the gallery's Piwigo version when testing. | Their faults would say nothing about the journal. |
 | 2026-12-30 | Commit a build only after the live check and the owner's approval of the look. | Git should hold versions that are known to work. |
 | 2026-12-30 | 0.99beta is approved. Next: update GitHub, write a manual as a PDF, submit to piwigo.org and, once it is accepted, write in the Piwigo forum. | The owner's plan. |
+| 2026-12-31 | Name human direction and extensive testing first, and with emphasis, wherever AI is credited. | Owner's decision. The owner set the goals, decided the design and tested the plugin on a live gallery, and readers should know it. |
+| 2026-12-31 | The version for piwigo.org and GitHub is 1.0.0. Build it once piwigo.org has given the plugin its number. | The number must be in the Plugin URI for galleries to see updates, and the same package can then be published in both places. |
 | 2026-12-31 | Give the plugin a repository of its own name, Ainz/GjallarBlog, with the plugin's files at the top level. Before, it was Ainz/piwigo with the plugin in `plugins/gjallarblog`. | The repository looked like a copy of Piwigo, and the plugin had no front page of its own. Other Piwigo plugins are laid out this way too. |
 
 ## Open
 
-- The version number for piwigo.org. 1.0.0 is suggested, not decided. That build also needs the extension number in its Plugin URI.
+- The number of the extension page on piwigo.org, for the Plugin URI of 1.0.0.
 - Do not create another repository named Ainz/piwigo. That would end the redirects from the old addresses.
 - Showing the time on public pages.
 - A review of the translations by fluent readers.

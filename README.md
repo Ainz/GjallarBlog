@@ -179,7 +179,9 @@ Report faults under [GitHub issues](https://github.com/Ainz/GjallarBlog/issues).
 
 ## Credits and license
 
-GjallarBlog is developed and maintained by Rikard Malmborg (Ainz), [conram.it](https://www.conram.it). It derives from **Evil_Blog by EvilKant** and keeps its Git history. Piwigo's translators contributed to it, and most of the current code was written by Claude (Anthropic), with additional review and input by ChatGPT (OpenAI).
+GjallarBlog is developed and maintained by Rikard Malmborg (Ainz), [conram.it](https://www.conram.it). It derives from **Evil_Blog by EvilKant** and keeps its Git history. Piwigo's translators contributed to it.
+
+**Human direction and extensive testing:** Rikard Malmborg set the goals, made the design decisions and tested the plugin on a live Piwigo gallery. Claude (Anthropic) wrote most of the current code under that direction, with additional review and input by ChatGPT (OpenAI).
 
 
 GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

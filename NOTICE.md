@@ -12,7 +12,7 @@ EvilKant's Evil_Blog carries no license file or license header of its own. The G
 
 A comparison of 0.92beta with the original code (30 December 2026) found no unchanged code file except `index.php`, a redirect that Piwigo plugins share. The other lines in common are calls to Piwigo, its usual comments and similar short lines.
 
-Claude (Anthropic) wrote most of the current code under the maintainer's direction. ChatGPT (OpenAI) wrote parts of the earlier versions and gave additional review and input.
+**Human direction and extensive testing:** Rikard Malmborg set the goals, made the design decisions and tested the plugin on a live Piwigo gallery. Claude (Anthropic) wrote most of the current code under that direction, with additional review and input by ChatGPT (OpenAI). ChatGPT also wrote parts of the earlier versions.
 
 Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT and contributors. The main file, `main.inc.php`, names the author, helpers, license and origin; our other files carry a short notice. Files from Piwigo and HTML Purifier keep their own notices and nothing else.
 
@@ -22,7 +22,7 @@ The unused inherited RSS bitmap is not part of the plugin package; its historica
 
 ## Bundled HTML Purifier
 
-HTML Purifier **4.19.1**, copyright Edward Z. Yang and contributors, is bundled under LGPL version 2.1 or later. Its unmodified library source, LICENSE and CREDITS are in `plugins/GjallarBlog/include/vendor/htmlpurifier/`. The plugin's configuration wrapper is separate. See https://github.com/ezyang/htmlpurifier/tree/v4.19.1 .
+HTML Purifier **4.19.1**, copyright Edward Z. Yang and contributors, is bundled under LGPL version 2.1 or later. Its unmodified library source, LICENSE and CREDITS are in `include/vendor/htmlpurifier/`. The plugin's configuration wrapper is separate. See https://github.com/ezyang/htmlpurifier/tree/v4.19.1 .
 
 Pinned upstream commit: `5e0539132d934f936fbae2c88b55d58f9438623f`.
 Fetched source archive SHA-256: `098323d473a534bf5429ff3ddb32667808306f83436c4f62adf8295baad0135f`.
