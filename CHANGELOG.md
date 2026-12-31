@@ -2,6 +2,10 @@
 
 The reasons behind the changes are in `docs/DECISIONS.md`, the packages in `docs/BUILDS.md`, both in the source repository. How to update is in `README.md`; since 0.94beta the advice is to delete the plugin folder on the server before uploading a new version.
 
+## Next version
+
+- Link to the project's new address, https://github.com/Ainz/GjallarBlog. The old addresses of the project lead there.
+
 ## 0.99beta — 2026-12-30
 
 - Show the logo only when the author information at the top of the administration tabs is open, close beside its text. Closed, that section takes a single line. The title and the arrow stay where they are when it opens and closes.

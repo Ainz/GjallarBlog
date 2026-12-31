@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') exit;
 // Run inside a disposable Piwigo installation. Uses the core comparator directly.
 chdir('/var/www/html');
 define('PHPWG_ROOT_PATH','./');

@@ -2,7 +2,7 @@
 
 ## Live gallery
 
-The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, MariaDB 11.4.14, LiteSpeed). Its theme was Bootstrap Darkroom until 30 December 2026 and has been Modus since. "Files match" compares every file of the package that the web server serves. PHP files cannot be compared this way; from 0.96beta on, their answers are compared with those of the test gallery.
+The maintainer uploads builds to a live gallery (Piwigo 16.5.0, PHP 8.4.29, MariaDB 11.4.14, LiteSpeed). Its theme is Bootstrap Darkroom; for part of 30 December 2026 it was Modus. "Files match" compares every file of the package that the web server serves. PHP files cannot be compared this way; from 0.96beta on, their answers are compared with those of the test gallery.
 
 | Version | Date | Result |
 |---|---|---|

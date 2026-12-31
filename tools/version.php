@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') exit;
 // The metadata string is authoritative. Never cast it to a decimal number.
 function gjallarblog_valid_release_version($version)
 {
@@ -12,5 +13,5 @@ function gjallarblog_release_version($root)
     return $version;
 }
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-    echo gjallarblog_release_version(dirname(__DIR__).'/plugins/GjallarBlog')."\n";
+    echo gjallarblog_release_version(dirname(__DIR__))."\n";
 }

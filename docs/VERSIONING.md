@@ -44,7 +44,7 @@ A commit is not a release. Every build gets a new, unused number, and the plugin
 
 **Prepare**
 
-1. Set the version in `plugins/GjallarBlog/main.inc.php`, in three places: the plugin header, the credit block and `GJALLARBLOG_VERSION`.
+1. Set the version in `main.inc.php`, in three places: the plugin header, the credit block and `GJALLARBLOG_VERSION`.
 2. Name the version in `README.md`, `docs/RELEASE-NOTES.md` and above, and describe the changes in `CHANGELOG.md`. Do not change what is written about older versions.
 3. Write decisions and their reasons in `docs/DECISIONS.md`.
 
@@ -54,7 +54,7 @@ The text of the credit block is in `tools/credits.txt`, with `{version}` in plac
 
 **Build**
 
-4. Run `python tools/build-package.py`. It first runs `php tools/check-package.php`, which stops the build if the version differs between files or a credit block or notice is missing. The package and its checksum are written to `dist/`. It contains the plugin folder and `LICENSE`, `NOTICE.md`, `README.md` and `CHANGELOG.md`; `docs/` and `tools/` are not in it. Files carry the build time, never a fixed time, because the server's PHP cache otherwise keeps running the old code.
+4. Run `python tools/build-package.py`. It first runs `php tools/check-package.php`, which stops the build if the version differs between files or a credit block or notice is missing. The package and its checksum are written to `dist/`. It contains only what the script lists: the plugin's files and folders, `LICENSE`, `NOTICE.md`, `README.md` and `CHANGELOG.md`. A new kind of file at the top level must be added to that list. Files carry the build time, never a fixed time, because the server's PHP cache otherwise keeps running the old code.
 5. Add the package and its checksum to `docs/BUILDS.md`.
 
 **Test**

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a Piwigo-ready GjallarBlog ZIP from plugins/GjallarBlog/ into dist/."""
+"""Build a Piwigo-ready GjallarBlog ZIP from this repository into dist/."""
 
 import argparse
 import datetime
@@ -11,8 +11,10 @@ import tempfile
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / 'plugins' / 'GjallarBlog'
 DIST = ROOT / 'dist'
+# Only what is listed here gets into the package; docs/, tools/ and local files stay out.
+PLUGIN_DIRECTORIES = ('include', 'language', 'template')
+PLUGIN_PATTERNS = ('*.php', '*.css', '*.js', 'gjallarblog-logo.png', 'COPYING.txt', 'LICENSE.txt')
 REPOSITORY_FILES = ('LICENSE', 'NOTICE.md', 'README.md', 'CHANGELOG.md')
 
 
@@ -21,12 +23,16 @@ def run(*command):
 
 
 def release_files():
+    paths = [path for pattern in PLUGIN_PATTERNS for path in ROOT.glob(pattern)]
+    for name in PLUGIN_DIRECTORIES:
+        paths += (ROOT / name).rglob('*')
     files = []
-    for path in PLUGIN.rglob('*'):
+    for path in paths:
+        relative = path.relative_to(ROOT)
         if path.is_symlink():
-            raise RuntimeError(f'Symlinks are not allowed in the plugin package: {path.relative_to(ROOT)}')
-        if path.is_file() and path.relative_to(PLUGIN).as_posix() != 'rss.png':
-            files.append((path, pathlib.PurePosixPath('GjallarBlog', path.relative_to(PLUGIN).as_posix())))
+            raise RuntimeError(f'Symlinks are not allowed in the plugin package: {relative}')
+        if path.is_file():
+            files.append((path, pathlib.PurePosixPath('GjallarBlog', relative.as_posix())))
     for name in REPOSITORY_FILES:
         path = ROOT / name
         if not path.is_file():
@@ -49,7 +55,7 @@ def build(force=False):
     # uploaded file has the same modification time as the one it replaces.
     built = datetime.datetime.now(datetime.timezone.utc).timetuple()[:6]
     if not any(destination.as_posix() == 'GjallarBlog/main.inc.php' for _, destination in files):
-        raise RuntimeError('plugins/GjallarBlog/main.inc.php is missing')
+        raise RuntimeError('main.inc.php is missing')
 
     temporary = None
     try:

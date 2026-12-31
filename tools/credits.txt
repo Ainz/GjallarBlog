@@ -7,7 +7,7 @@
 | Code:    Claude (Anthropic)
 | Review:  Additional review and input by ChatGPT (OpenAI)
 | Web:     https://www.conram.it
-| Source:  https://github.com/Ainz/piwigo
+| Source:  https://github.com/Ainz/GjallarBlog
 | Contact: dev [at] conram.it
 +---------------------------------------------------------+
 | Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT

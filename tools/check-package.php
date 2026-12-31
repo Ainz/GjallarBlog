@@ -1,7 +1,8 @@
 <?php
+if (PHP_SAPI !== 'cli') exit;
 // Static validation; never loads plugin code.
 $repoRoot = dirname(__DIR__);
-$root = $repoRoot.'/plugins/GjallarBlog';
+$root = $repoRoot;
 $errors = [];
 require_once __DIR__.'/version.php';
 $required = ['main.inc.php','maintain.class.php','admin.php','manage.inc.php','template/manage.tpl','template/menubar_gjallarblog.tpl','config.inc.php','template/layout.tpl','template/options.tpl','template/header.tpl','template/intro.tpl','remove.inc.php','template/remove.tpl','blog.php','template/blog.tpl','post.php','template/post.tpl','feed.php','index.php','admin.css','editor.js','visual-editor.js','template/icons.tpl','template/edit_link.tpl','template/editor.tpl','posts.css','COPYING.txt','LICENSE.txt','include/functions.inc.php','language/en_UK/plugin.lang.php'];

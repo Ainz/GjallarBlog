@@ -6,7 +6,7 @@ Uses the configured Git credential helper without printing authentication data.
 import argparse, hashlib, json, pathlib, subprocess, urllib.request, urllib.parse, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-REPO = 'Ainz/piwigo'
+REPO = 'Ainz/GjallarBlog'
 
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
@@ -19,11 +19,9 @@ def validate_package(version):
             if item.is_dir():
                 continue
             relative = pathlib.PurePosixPath(item.filename)
-            if relative.parts[0] != 'GjallarBlog' or any(p in relative.parts for p in ['..','.git','.dev','dev','tools','dist']):
+            if relative.parts[0] != 'GjallarBlog' or any(p in relative.parts for p in ['..','.git','.dev','dev','docs','tools','dist']):
                 raise RuntimeError('Unexpected archive path: '+item.filename)
-            repository_docs = ['LICENSE','NOTICE.md','README.md','CHANGELOG.md']
-            source = ROOT if relative.parts[1] in repository_docs else ROOT/'plugins'/'GjallarBlog'
-            source = source.joinpath(*relative.parts[1:])
+            source = ROOT.joinpath(*relative.parts[1:])
             if package.read(item) != source.read_bytes():
                 raise RuntimeError('Stale archive file: '+item.filename)
         metadata = package.read('GjallarBlog/main.inc.php').decode('utf-8')

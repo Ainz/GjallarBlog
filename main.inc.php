@@ -2,9 +2,9 @@
 /*
 Version: 0.99beta
 Plugin Name: GjallarBlog
-Plugin URI: https://github.com/Ainz/piwigo/tree/main/plugins/gjallarblog
+Plugin URI: https://github.com/Ainz/GjallarBlog
 Author: Ainz (dev@conram.it)
-Author URI: https://github.com/Ainz/piwigo/tree/main/plugins/gjallarblog
+Author URI: https://github.com/Ainz/GjallarBlog
 Description: A journal for your gallery, with photos, layouts and its own menu link.
 Has Settings: true
 */
@@ -19,7 +19,7 @@ Has Settings: true
  * | Code:    Claude (Anthropic)
  * | Review:  Additional review and input by ChatGPT (OpenAI)
  * | Web:     https://www.conram.it
- * | Source:  https://github.com/Ainz/piwigo
+ * | Source:  https://github.com/Ainz/GjallarBlog
  * | Contact: dev [at] conram.it
  * +---------------------------------------------------------+
  * | Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT

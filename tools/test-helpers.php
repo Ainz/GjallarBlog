@@ -1,8 +1,9 @@
 <?php
+if (PHP_SAPI !== 'cli') exit;
 // Isolated helper tests: no gallery/database is loaded.
 define('PHPWG_ROOT_PATH', './');
 function bad_request($message) { throw new InvalidArgumentException($message); }
-$pluginRoot = $argv[1] ?? dirname(__DIR__).'/plugins/GjallarBlog';
+$pluginRoot = $argv[1] ?? dirname(__DIR__);
 require $pluginRoot.'/include/functions.inc.php';
 $checks = 0;
 function verify($ok, $message) { global $checks; if (!$ok) throw new RuntimeException($message); ++$checks; }

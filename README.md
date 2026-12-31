@@ -1,8 +1,25 @@
-# GjallarBlog
+<p align="center">
+  <img src="gjallarblog-logo.png" width="180" alt="The GjallarBlog logo">
+</p>
 
-A journal for Piwigo galleries: news and stories with pictures, on a page of its own or beside the albums. GjallarBlog is developed and maintained by Rikard Malmborg (Ainz). It derives from **Evil_Blog by EvilKant** and keeps its Git history, and Piwigo's translators contributed to it.
+<h1 align="center">GjallarBlog</h1>
 
-**Status:** 0.99beta is the current test version. It runs on the maintainer's gallery and is not published yet. The latest published package is 0.04-alpha.1, which is much older. The [changelog](CHANGELOG.md) describes every version.
+<p align="center">
+  <b>A journal for your <a href="https://piwigo.org">Piwigo</a> photo gallery.</b><br>
+  News and stories with pictures, on a page of their own or beside your albums.
+</p>
+
+<p align="center">
+  <a href="https://www.gallery.conram.com/index.php?/blog">See it live</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#writing-entries">Writing entries</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/Ainz/GjallarBlog/issues">Report a fault</a>
+</p>
+
+![A journal page in the theme Bootstrap Darkroom: an entry with a title, a date and a large picture](docs/screenshots/journal.jpg)
+
+**Status:** 0.99beta is the current version, a test version that runs on the maintainer's gallery. It is not released as a package yet. The [latest released package](https://github.com/Ainz/GjallarBlog/releases), 0.04-alpha.1, is much older. The [changelog](CHANGELOG.md) describes every version.
 
 ## What it does
 
@@ -13,6 +30,10 @@ A journal for Piwigo galleries: news and stories with pictures, on a page of its
 - Follow the gallery's theme and language. There are ten languages: English, Chinese (simplified), Spanish, Arabic, French, Portuguese, Russian, German, Indonesian and Japanese.
 - Keep entries, images and settings when the plugin is removed, unless a webmaster chooses to erase them.
 
+| Write | Set up | Light or dark, as in Piwigo |
+|---|---|---|
+| ![The visual editor with its toolbar, an entry and pictures on a line](docs/screenshots/editor.png) | ![The Layout tab in Piwigo's light administration theme](docs/screenshots/layout.png) | ![The Layout tab in Piwigo's dark administration theme](docs/screenshots/layout-dark.png) |
+
 ## Requirements
 
 - Piwigo 16 or 17. The current version was tested on Piwigo 16.5.0 and on a prerelease of Piwigo 17. Older versions passed tests on Piwigo 15 and 16; see [Compatibility](#compatibility).
@@ -20,7 +41,7 @@ A journal for Piwigo galleries: news and stories with pictures, on a page of its
 
 ## Installation
 
-1. Get the package `GjallarBlog-<version>.zip`. Published packages are under [Releases](https://github.com/Ainz/piwigo/releases). Do not use GitHub's source archive; it has a different folder layout.
+1. Get the package `GjallarBlog-<version>.zip`. Published packages are under [Releases](https://github.com/Ainz/GjallarBlog/releases). GitHub's green "Code" button gives you the source instead, with documentation and tools that a gallery does not need, in a folder with another name.
 2. Unpack it and upload the folder `GjallarBlog/` to `plugins/` on your server.
 3. In Piwigo, open Plugins and activate **GjallarBlog**.
 4. On the Options tab, set the name and description of the journal. On the Layout tab, choose what is shown where.
@@ -134,7 +155,7 @@ If the server does not allow Piwigo to delete the folder, the server's administr
 
 ## Development
 
-The plugin is in [`plugins/GjallarBlog/`](plugins/GjallarBlog/). Tests and build tools are in `tools/`, documentation is in `docs/`; neither is part of the package.
+The repository is laid out like the plugin folder in Piwigo: `main.inc.php` and the other PHP files at the top, with `include/`, `language/` and `template/`. Tests and build tools are in `tools/`, documentation is in `docs/`; neither is part of the package.
 
 `python tools/build-package.py` checks the source and creates `dist/GjallarBlog-<version>.zip`. It needs Python 3 and PHP. The [release process](docs/VERSIONING.md#release-process) describes every step.
 
@@ -144,7 +165,7 @@ To add a language:
 2. Translate `description.txt` and the right-hand texts in `plugin.lang.php`.
 3. Add the code to `gjallarblog_languages()` in `include/functions.inc.php`, and to `tools/test-languages.php`, which reports missing texts.
 
-Report faults under [GitHub issues](https://github.com/Ainz/piwigo/issues). Please report security problems privately to the maintainer, dev@conram.it, before writing about them in public.
+Report faults under [GitHub issues](https://github.com/Ainz/GjallarBlog/issues). Please report security problems privately to the maintainer, dev@conram.it, before writing about them in public.
 
 ## Documentation
 
@@ -156,6 +177,9 @@ Report faults under [GitHub issues](https://github.com/Ainz/piwigo/issues). Plea
 - [Versioning](docs/VERSIONING.md): version numbers and the release process
 - [Attribution and licensing](NOTICE.md), [origin of the code](docs/UPSTREAM.md) and [migration from Evil_Blog](docs/LEGACY-MIGRATION.md)
 
-## License
+## Credits and license
+
+GjallarBlog is developed and maintained by Rikard Malmborg (Ainz), [conram.it](https://www.conram.it). It derives from **Evil_Blog by EvilKant** and keeps its Git history. Piwigo's translators contributed to it, and most of the current code was written by Claude (Anthropic), with additional review and input by ChatGPT (OpenAI).
+
 
 GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

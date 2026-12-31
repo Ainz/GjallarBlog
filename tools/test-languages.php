@@ -1,6 +1,7 @@
 <?php
+if (PHP_SAPI !== 'cli') exit;
 // Every text the plugin shows must have a line in the maintained language files, and no unused lines may remain.
-$root = ($argv[1] ?? dirname(__DIR__).'/plugins/GjallarBlog');
+$root = ($argv[1] ?? dirname(__DIR__));
 // The Settings page lists the same languages.
 preg_match_all("/'([a-z]{2}_[A-Z]{2})'\s*=>\s*'/", file_get_contents($root.'/include/functions.inc.php'), $listed);
 $maintained = $listed[1];

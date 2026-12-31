@@ -5,7 +5,7 @@
     <img src="{$GB_LOGO|escape}" width="83" height="82" alt="">
     <p>{'GjallarBlog gives a Piwigo gallery its own journal. It is developed and maintained by %s.'|translate:'Rikard Malmborg (Ainz)'}</p>
     <ul>
-      <li><a href="https://github.com/Ainz/piwigo">{'Project page on GitHub'|translate}</a></li>
+      <li><a href="https://github.com/Ainz/GjallarBlog">{'Project page on GitHub'|translate}</a></li>
       <li><a href="https://www.conram.it/">conram.it</a></li>
       <li><a href="mailto:dev@conram.it">dev@conram.it</a></li>
     </ul>
