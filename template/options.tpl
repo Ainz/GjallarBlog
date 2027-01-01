@@ -1,5 +1,4 @@
-{* GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
-<h2>GjallarBlog · {'Options'|translate}</h2>
+{* GjallarBlog - Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
 <form method="post" action="{$GB_ADMIN|escape}" class="gjallarblog-admin gb-with-savebar gb-theme-{$GB_ADMIN_THEME}" data-gb-form {if $GB_UNSAVED}data-gb-unsaved{/if} data-limit-message="{'Use no more than %s characters.'|translate|escape}">
   <input type="hidden" name="pwg_token" value="{$PWG_TOKEN|escape}">
   {include file=$GB_INTRO_TEMPLATE}

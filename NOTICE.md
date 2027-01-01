@@ -14,7 +14,7 @@ A comparison of 0.92beta with the original code (30 December 2026) found no unch
 
 **Human direction and extensive testing:** Rikard Malmborg set the goals, made the design decisions and tested the plugin on a live Piwigo gallery. Claude (Anthropic) wrote most of the current code under that direction, with additional review and input by ChatGPT (OpenAI). ChatGPT also wrote parts of the earlier versions.
 
-Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT and contributors. The main file, `main.inc.php`, names the author, helpers, license and origin; our other files carry a short notice. Files from Piwigo and HTML Purifier keep their own notices and nothing else.
+Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT and contributors. The main file, `main.inc.php`, names the author, helpers, license and origin; our other files carry a short notice. Files from Piwigo and HTML Purifier keep their own notices and nothing else.
 
 The icons on the administration pages come from the icon font that Piwigo loads there. No font is part of the package. The icons in the editor's toolbar were drawn for GjallarBlog.
 

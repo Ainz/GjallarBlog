@@ -1,5 +1,4 @@
-{* GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
-<h2>GjallarBlog · {'Entries'|translate}</h2>
+{* GjallarBlog - Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
 <div class="gjallarblog-admin gb-theme-{$GB_ADMIN_THEME}">
 {include file=$GB_ICON_TEMPLATE}  {include file=$GB_INTRO_TEMPLATE}
   {if $GB_NOTICE}<p class="gb-notice" role="status">{$GB_NOTICE|escape}</p>{/if}

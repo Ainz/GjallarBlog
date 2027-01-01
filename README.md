@@ -21,7 +21,7 @@ Version 1.0.1 is for Piwigo 16 and 17. Get it in Piwigo's own plugin list, from 
 - Paste or upload pictures; large photos are made smaller first
 - Full entries, or excerpts with a "Read more" link
 - Follows your gallery's theme and language, with ten languages included
-- Your entries stay when the plugin is removed, unless you choose to erase them
+- Your journal stays when you update or deactivate the plugin; deleting the plugin in Piwigo removes it
 
 ![A journal page in the theme Bootstrap Darkroom: an entry with a title, a date and a large picture](docs/screenshots/journal.jpg)
 
@@ -40,7 +40,7 @@ You need Piwigo 16 or 17, and PHP 8.2 or newer with `mysqli`, `mbstring` and, fo
 1. Unpack `GjallarBlog-<version>.zip` and upload the folder `GjallarBlog/` to `plugins/` on your server. GitHub's green "Code" button gives you the source instead, not this package.
 2. In Piwigo, open Plugins and activate **GjallarBlog**.
 
-**Updating:** use Plugins → Check for updates in Piwigo. By hand, delete the folder `plugins/GjallarBlog/` on the server, then upload the new one. Entries, images and settings stay. Do not uninstall the plugin or use its Removal tab for this. Versions up to 0.06-beta.22 need [a few more steps](https://github.com/Ainz/GjallarBlog/blob/main/docs/GUIDE.md#updating).
+**Updating:** use Plugins → Check for updates in Piwigo. By hand, delete the folder `plugins/GjallarBlog/` on the server, then upload the new one. Entries, images and settings stay. Do not use Delete or Restore on Piwigo's Plugins page for this: they erase the journal. Versions up to 0.06-beta.22 need [a few more steps](https://github.com/Ainz/GjallarBlog/blob/main/docs/GUIDE.md#updating).
 
 ## Good to know
 

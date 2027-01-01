@@ -1,5 +1,5 @@
 /*
- * GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+ * GjallarBlog - Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT
  * License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
  */
 /* GjallarBlog: the entry form with its toolbar, image tools and character counters. */
@@ -875,18 +875,6 @@
             event.returnValue = '';
         }
     });
-    const about = document.querySelector('[data-gb-about]');
-    if (about) {
-        // Closed until opened once; the browser remembers the last choice.
-        try {
-            about.open = localStorage.getItem('gjallarblog-about') === 'open';
-            about.addEventListener('toggle', () => {
-                try {
-                    localStorage.setItem('gjallarblog-about', about.open ? 'open' : 'closed');
-                } catch {}
-            });
-        } catch {}
-    }
     document.body.classList.add('gb-admin-page');
     const preview = document.querySelector('.gb-preview');
     if (preview) {

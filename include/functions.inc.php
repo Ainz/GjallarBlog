@@ -1,8 +1,9 @@
 <?php
-// GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+// GjallarBlog - Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT
 // License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
 
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
+require_once __DIR__ . '/images.inc.php';
 
 const GJALLARBLOG_TITLE_LIMIT = 255;
 const GJALLARBLOG_BODY_LIMIT = 50000;
@@ -480,11 +481,11 @@ function gjallarblog_local_image($address)
     {
         return gjallarblog_media_path($token[1]);
     }
-    if (!preg_match('~^_data/i/[^?#]+\.(?:jpe?g|png|webp|gif)$~Di', $address))
+    if (!preg_match('~^' . preg_quote(PWG_DERIVATIVE_DIR, '~') . '[^?#]+\.(?:jpe?g|png|webp|gif)$~Di', $address))
     {
         return null;
     }
-    $directory = realpath(PHPWG_ROOT_PATH . '_data/i');
+    $directory = realpath(PHPWG_ROOT_PATH . PWG_DERIVATIVE_DIR);
     $path = realpath(PHPWG_ROOT_PATH . rawurldecode($address));
     return $directory !== false && $path !== false && strpos($path, $directory . DIRECTORY_SEPARATOR) === 0
         ? $path
@@ -610,26 +611,6 @@ function gjallarblog_flash_redirect($message, $url)
     exit();
 }
 
-/** The logo with the version, author and links beside it, shown above the title of the administration page. */
-function gjallarblog_admin_header()
-{
-    global $template;
-    $template->assign([
-        'GB_LOGO' => get_root_url() . 'plugins/' . basename(Gjallarblog_PATH) . '/gjallarblog-logo.png',
-        'GB_VERSION' => GJALLARBLOG_VERSION,
-        'GB_ADMIN_THEME' => userprefs_get_param('admin_theme', 'clear') === 'roma' ? 'roma' : 'clear'
-    ]);
-    $template->set_filename('gjallarblog_header', __DIR__ . '/../template/header.tpl');
-    $template->assign('GB_HEADER', $template->parse('gjallarblog_header', true));
-    $template->set_prefilter('admin', 'gjallarblog_admin_prefilter');
-}
-
-/** Piwigo's page has no place for plugins above the title, so its template gets one while our pages are shown. */
-function gjallarblog_admin_prefilter($source)
-{
-    $place = strpos($source, '<h1>') === false ? '{$ADMIN_CONTENT}' : '<h1>';
-    return str_replace($place, '{$GB_HEADER}' . $place, $source);
-}
 function gjallarblog_admin_assign($values)
 {
     global $template;
@@ -666,17 +647,6 @@ function gjallarblog_preview_document($title, $body)
         '</div></body></html>';
 }
 
-function gjallarblog_media_directory()
-{
-    return rtrim(PHPWG_ROOT_PATH, '/\\') .
-        DIRECTORY_SEPARATOR .
-        '_data' .
-        DIRECTORY_SEPARATOR .
-        'GjallarBlog' .
-        DIRECTORY_SEPARATOR .
-        'media';
-}
-
 function gjallarblog_media_url($token)
 {
     return get_root_url() . 'index.php?/blog/media/' . rawurlencode($token);
@@ -692,18 +662,7 @@ function gjallarblog_media_path($token)
     $row = pwg_db_fetch_assoc(
         gjallarblog_query('SELECT filename FROM ' . Gjallarblog_Media_Table . " WHERE token='$token'")
     );
-    $filename = $row['filename'] ?? '';
-    if (!preg_match('/^[a-f0-9]{32}\\.(?:jpg|png|webp)$/D', $filename))
-    {
-        return null;
-    }
-    $directory = realpath(gjallarblog_media_directory());
-    $path = $directory === false ? false : realpath($directory . DIRECTORY_SEPARATOR . $filename);
-    if ($path === false || strpos($path, $directory . DIRECTORY_SEPARATOR) !== 0 || !is_file($path))
-    {
-        return null;
-    }
-    return $path;
+    return gjallarblog_image_file($row['filename'] ?? null);
 }
 
 function gjallarblog_serve_media($token)
@@ -724,44 +683,6 @@ function gjallarblog_serve_media($token)
     header('Cache-Control: private, max-age=3600');
     readfile($path);
     exit();
-}
-
-function gjallarblog_media_files()
-{
-    $dir = gjallarblog_media_directory();
-    if (!is_dir($dir))
-    {
-        return [];
-    }
-    $files = [];
-    foreach (new DirectoryIterator($dir) as $file)
-    {
-        if ($file->isFile() && preg_match('/^[a-f0-9]{32}\\.(?:jpg|png|webp)$/D', $file->getFilename()))
-        {
-            $files[] = $file->getFilename();
-        }
-    }
-    return $files;
-}
-
-// What an erased journal still leaves in the gallery: its place in the saved menu order and the folder around the images.
-function gjallarblog_remove_leftovers(): bool
-{
-    global $conf;
-    $positions = $conf['blk_menubar'] ?? null;
-    if (is_string($positions))
-    {
-        $positions = @unserialize($positions, ['allowed_classes' => false]);
-    }
-    if (is_array($positions) && array_key_exists('mbGjallarBlog', $positions))
-    {
-        unset($positions['mbGjallarBlog']);
-        conf_update_param('blk_menubar', $positions, true);
-    }
-    $directory = dirname(gjallarblog_media_directory());
-    clearstatcache();
-    // rmdir only deletes an empty folder, so files from elsewhere are safe.
-    return !is_dir($directory) || @rmdir($directory);
 }
 
 function gjallarblog_parse_post_date($value)
@@ -836,16 +757,8 @@ function gjallarblog_insert_media($file)
     {
         throw new RuntimeException(l10n('The gallery image library cannot safely process this image format.'));
     }
-    $dir = gjallarblog_media_directory();
-    if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir))
-    {
-        throw new RuntimeException(l10n('The image folder could not be created. Check gallery permissions.'));
-    }
-    $denyFile = $dir . DIRECTORY_SEPARATOR . '.htaccess';
-    if (!is_file($denyFile) && @file_put_contents($denyFile, "Require all denied\n", LOCK_EX) === false)
-    {
-        throw new RuntimeException(l10n('The image folder could not be protected from direct access.'));
-    }
+    gjallarblog_prepare_image_directory();
+    $dir = gjallarblog_image_directory();
     $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
     $temporary = $dir . DIRECTORY_SEPARATOR . '.' . bin2hex(random_bytes(16)) . '.tmp';
     $bytes = @file_get_contents($file['tmp_name']);
@@ -934,60 +847,11 @@ function gjallarblog_insert_media($file)
     return $token;
 }
 
-function gjallarblog_remove_media()
-{
-    $dir = gjallarblog_media_directory();
-    if (!is_dir($dir))
-    {
-        return true;
-    }
-    if (!gjallarblog_media_removable())
-    {
-        return false;
-    }
-    foreach (array_diff(scandir($dir), ['.', '..']) as $name)
-    {
-        if (!@unlink($dir . DIRECTORY_SEPARATOR . $name))
-        {
-            return false;
-        }
-    }
-    return @rmdir($dir);
-}
-
-// Checked before the plugin folder is deleted, because the images cannot be erased from this screen afterwards.
-function gjallarblog_media_removable()
-{
-    $dir = gjallarblog_media_directory();
-    if (!is_dir($dir))
-    {
-        return true;
-    }
-    $names = @scandir($dir);
-    if ($names === false || !is_writable($dir) || !is_writable(dirname($dir)))
-    {
-        return false;
-    }
-    foreach (array_diff($names, ['.', '..']) as $name)
-    {
-        // Our own files: the access rule, images, and temporary files from interrupted uploads.
-        $known =
-            $name === '.htaccess' ||
-            preg_match('/^(?:[a-f0-9]{32}\\.(?:jpg|png|webp)|\\.[a-f0-9]{32}\\.tmp)$/D', $name);
-        if (!$known || !is_file($dir . DIRECTORY_SEPARATOR . $name))
-        {
-            return false;
-        }
-    }
-    return true;
-}
-
 function gjallarblog_cleanup_orphan_media()
 {
     $result = gjallarblog_query(
         'SELECT token,filename FROM ' . Gjallarblog_Media_Table . ' WHERE created_at < DATE_SUB(NOW(), INTERVAL 1 DAY)'
     );
-    $directory = gjallarblog_media_directory();
     while ($row = pwg_db_fetch_assoc($result))
     {
         $token = pwg_db_real_escape_string($row['token']);
@@ -1000,13 +864,12 @@ function gjallarblog_cleanup_orphan_media()
         {
             continue;
         }
-        $filename = $row['filename'];
-        if (!preg_match('/^[a-f0-9]{32}\\.(?:jpg|png|webp)$/D', $filename))
+        if (!gjallarblog_is_image_name($row['filename']))
         {
             continue;
         }
-        $path = $directory . DIRECTORY_SEPARATOR . $filename;
-        if (is_file($path) && !@unlink($path))
+        $path = gjallarblog_image_file($row['filename']);
+        if ($path !== null && !@unlink($path))
         {
             continue;
         }

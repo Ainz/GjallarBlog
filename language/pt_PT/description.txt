@@ -1,1 +1,1 @@
-Um diário para a sua galeria, com fotos, disposições e a sua própria ligação no menu.
+Um diário para a sua galeria, com fotos, disposições e a sua própria ligação no menu. Desativar mantém o diário; apagar ou restaurar o plugin elimina-o.

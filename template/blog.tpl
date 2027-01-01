@@ -1,4 +1,4 @@
-{* GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
+{* GjallarBlog - Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
 <section class="gjallarblog-journal" aria-label="{$GB_NAME|escape:'html':'UTF-8'}">
   <header class="gjallarblog-heading">
     <div>{if $GB_EMBEDDED}<h2>{$GB_NAME|escape:'html':'UTF-8'}</h2>{else}<h1>{$GB_NAME|escape:'html':'UTF-8'}</h1>{/if}

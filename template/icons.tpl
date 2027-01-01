@@ -1,4 +1,4 @@
-{* GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
+{* GjallarBlog - Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
 {* Toolbar icons drawn for GjallarBlog; every editor on the page uses them. *}
 <svg hidden class="gb-icons" aria-hidden="true">
   <symbol id="gb-icon-undo" viewBox="0 0 20 20"><path d="M7 4 3 8l4 4"/><path d="M3 8h9a4.5 4.5 0 0 1 0 9H8"/></symbol>

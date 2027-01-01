@@ -1,4 +1,4 @@
-{* GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
+{* GjallarBlog - Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT. License: GPL version 2 or later. Authors, credits and contact: see main.inc.php. *}
   <div class="gb-editor" data-gb-editor data-upload-limit="{$GB_UPLOAD_LIMIT}"
     data-image-action-label="{'Edit image %s'|translate|escape}"
     data-image-edit-message="{'Editing image %s.'|translate|escape}"
@@ -126,7 +126,7 @@
 &lt;p&gt;{'A paragraph of text.'|translate}&lt;/p&gt;
 &lt;p class="gb-text--center"&gt;{'A paragraph of text.'|translate}&lt;/p&gt;
 &lt;a href="index.php?/categories"&gt;{'Browse albums'|translate}&lt;/a&gt;
-&lt;img src="_data/example.jpg" alt="{'Describe the image'|translate}"&gt;</pre>
+&lt;img src="upload/example.jpg" alt="{'Describe the image'|translate}"&gt;</pre>
   </details>
   <div class="gb-actions">
     <button class="buttonLike" type="submit" name="submit_post" value="1">{$submit_label|escape}</button>

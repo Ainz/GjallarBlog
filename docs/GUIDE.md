@@ -51,20 +51,26 @@ Piwigo tells you about new versions. Install them under Plugins → Check for up
 
 A gallery with 0.99beta or older has to be updated by hand once, because only 1.0.0 and later know the plugin's page on piwigo.org.
 
-Do not use the Removal tab for this, and do not uninstall the plugin. Entries, images and settings are stored elsewhere and stay.
+Do not use Delete or Restore on Piwigo's Plugins page for this, because they [erase the journal](#removing-the-plugin). Entries, images and settings are not in the plugin's folder, so they stay.
 
 Delete the folder first because some upload programs do not shorten a file when the new one is smaller. The end of the old file then stays behind. This happened with 0.94beta, and the journal stopped with a parse error until the folder was deleted and uploaded again.
+
+**Images move in 1.0.1**
+
+Up to 1.0.0, uploaded images were in `_data/GjallarBlog/`. Piwigo uses `_data/` as a cache that may be emptied at any time, and backups often leave it out. 1.0.1 moves the images to `local/GjallarBlog/`, where Piwigo keeps files that cannot be made again. This happens by itself during the update. Each image is copied and compared before the old one is deleted, and its address in your entries stays the same. Do not empty `_data/` before you have updated.
+
+If something stops the move, the journal still shows every image, and the plugin's administration pages say how many are waiting. Reload the page, or give Piwigo write access to `local/`. To go back to 1.0.0 afterwards, move the folder `GjallarBlog` from `local/` to `_data/` yourself.
 
 **From 0.06-beta.22 or earlier, including the published alphas**
 
 The plugin folder was called `gjallarblog` then, so Piwigo sees a new plugin. Do this once:
 
 1. Back up the database.
-2. Delete the folder `plugins/gjallarblog/` on the server. Do not use the Removal tab with permanent erasure.
+2. Delete the folder `plugins/gjallarblog/` on the server.
 3. Upload the folder `GjallarBlog/` to `plugins/`.
 4. Activate GjallarBlog under Plugins, on the Deactivated tab.
 
-Entries, images, settings and the position in the menu are taken over. The image folder is renamed to `_data/GjallarBlog/`; the database tables keep their names.
+Entries, images, settings and the position in the menu are taken over. The images move as described above; the database tables keep their names.
 
 Entries from the first alpha may contain scripts, embedded content or inline styles. The journal no longer shows these. After settings have been saved in a newer version, going back to 0.1.0-alpha.1 requires the backup.
 
@@ -80,18 +86,22 @@ Entries are filtered through a list of allowed HTML when they are saved, preview
 
 **Entries are as public as the gallery.** Restrictions on albums do not hide journal entries. Hiding the menu link does not make the journal private.
 
-To back up the journal, save the tables `<prefix>gjallarblog` and `<prefix>gjallarblog_media`, the entry `gjallarblog` in Piwigo's configuration table, and the folder `_data/GjallarBlog/media/`.
+To back up the journal, save the tables `<prefix>gjallarblog` and `<prefix>gjallarblog_media`, the entry `gjallarblog` in Piwigo's configuration table, and the folder `local/GjallarBlog/media/`. Up to 1.0.0 the images were in `_data/GjallarBlog/media/`.
 
 ## Removing the plugin
 
-Deactivating or uninstalling the plugin in Piwigo keeps entries, images and settings. If you install it again, they are back.
+GjallarBlog follows Piwigo's own rules, on Piwigo's Plugins page:
 
-The Removal tab, for webmasters only, deletes the plugin folder. It shows how many entries and images there are and lets you choose:
+| What you do | Entries, images and settings |
+|---|---|
+| Deactivate the plugin, for a pause | stay |
+| Update it, or replace its folder by hand | stay |
+| Update Piwigo itself | stay |
+| **Delete** or **Restore** (or Uninstall) | **are erased for good** |
 
-- **Keep** entries, images and settings. This is the default.
-- **Erase** them permanently. You must type `GjallarBlog` and tick a box. The data is erased only after the plugin folder has been deleted.
+Piwigo asks for confirmation, but its question does not mention the journal. Back up first if you may want the journal back. Files in the image folder that are not the journal's own stay where they are.
 
-If the server does not allow Piwigo to delete the folder, the server's administrator has to do it.
+Up to 1.0.0, uninstalling kept the journal and a Removal tab could erase it. That tab is gone.
 
 ## Translating
 

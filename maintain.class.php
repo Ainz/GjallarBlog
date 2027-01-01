@@ -1,5 +1,5 @@
 <?php
-// GjallarBlog - Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+// GjallarBlog - Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT
 // License: GPL version 2 or later. Authors, credits and contact: see main.inc.php.
 
 defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
@@ -8,6 +8,8 @@ if (!function_exists('gjallarblog_query'))
 {
     require_once __DIR__ . '/include/functions.inc.php';
 }
+// Not part of older versions, whose functions can still be loaded during an update.
+require_once __DIR__ . '/include/images.inc.php';
 class gjallarblog_maintain extends PluginMaintain
 {
     function install($plugin_version, &$errors = [])
@@ -25,12 +27,7 @@ class gjallarblog_maintain extends PluginMaintain
                 'The plugin is now called GjallarBlog and has a new folder. Delete the old folder plugins/gjallarblog, then activate GjallarBlog. Entries, images and settings are kept.';
             return;
         }
-        if (!$this->adopt_old_names())
-        {
-            $errors[] =
-                'The image folder _data/gjallarblog could not be renamed to _data/GjallarBlog. Rename it by hand, then activate GjallarBlog.';
-            return;
-        }
+        $this->adopt_old_names();
         gjallarblog_query(
             'CREATE TABLE IF NOT EXISTS ' .
                 $prefixeTable .
@@ -52,20 +49,13 @@ class gjallarblog_maintain extends PluginMaintain
             true,
             'pwg_db_real_escape_string'
         );
+        // What cannot be moved now still works. The administration pages try again and tell the administrator.
+        gjallarblog_move_images();
     }
     // Up to 0.06-beta.22 the plugin was called gjallarblog. Database tables and settings keep that name.
-    private function adopt_old_names(): bool
+    private function adopt_old_names(): void
     {
         global $conf;
-        $data = PHPWG_ROOT_PATH . '_data';
-        $folders = is_dir($data) ? scandir($data) : [];
-        if (
-            in_array('gjallarblog', $folders, true) &&
-            !in_array('GjallarBlog', $folders, true) &&
-            !@rename($data . '/gjallarblog', $data . '/GjallarBlog')
-        ) {
-            return false;
-        }
         $positions = $conf['blk_menubar'] ?? null;
         if (is_string($positions))
         {
@@ -79,7 +69,6 @@ class gjallarblog_maintain extends PluginMaintain
         }
         // Without its folder, Piwigo would keep listing the old name as a missing plugin.
         pwg_query('DELETE FROM ' . PLUGINS_TABLE . " WHERE id='gjallarblog'");
-        return true;
     }
     function activate($plugin_version, &$errors = [])
     {
@@ -89,11 +78,26 @@ class gjallarblog_maintain extends PluginMaintain
     {
         $this->install($new_version, $errors);
     }
-    // Native Piwigo actions preserve journal data. Explicit verified removal can purge it afterward.
+    // As everywhere in Piwigo: deactivating keeps all data, uninstalling removes it. Updates do neither.
     function deactivate()
     {
     }
     function uninstall()
     {
+        global $prefixeTable, $conf;
+        // The images first: the table says which files in the old place are ours.
+        gjallarblog_delete_images();
+        pwg_query('DROP TABLE IF EXISTS ' . $prefixeTable . 'gjallarblog, ' . $prefixeTable . 'gjallarblog_media');
+        conf_delete_param('gjallarblog');
+        $positions = $conf['blk_menubar'] ?? null;
+        if (is_string($positions))
+        {
+            $positions = @unserialize($positions, ['allowed_classes' => false]);
+        }
+        if (is_array($positions) && array_key_exists('mbGjallarBlog', $positions))
+        {
+            unset($positions['mbGjallarBlog']);
+            conf_update_param('blk_menubar', $positions, true);
+        }
     }
 }

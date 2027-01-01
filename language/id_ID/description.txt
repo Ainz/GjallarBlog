@@ -1,1 +1,1 @@
-Jurnal untuk galeri Anda, dengan foto, tata letak, dan tautan menunya sendiri.
+Jurnal untuk galeri Anda, dengan foto, tata letak, dan tautan menunya sendiri. Menonaktifkan mempertahankan jurnal; menghapus atau memulihkan plugin akan menghapus jurnal.

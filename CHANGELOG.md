@@ -5,9 +5,13 @@ How to update is in `README.md`, with more detail in `docs/GUIDE.md`; since 0.94
 ## 1.0.1 — 2027-01-01
 
 - Delete an entry with one confirmation instead of two. The tick box is gone; the browser still asks, and names the entry. Without JavaScript the tick box remains.
-- Links to support on the Piwigo forum and on GitHub, in the section about the author at the top of each administration page. They replace the email address there.
+- Keep uploaded images in `local/GjallarBlog/` instead of `_data/GjallarBlog/`, which is Piwigo's cache and may be emptied at any time. Existing images move by themselves during the update, and each copy is checked before the old file is deleted. Addresses in entries stay the same. ([#9](https://github.com/Ainz/GjallarBlog/issues/9))
+- **Erase the journal when the plugin is deleted, uninstalled or restored on Piwigo's Plugins page**, as Piwigo expects of plugins. Deactivating, updating and replacing the plugin folder by hand keep it. The Removal tab is gone, and the plugin's description in Piwigo's list tells the difference. ([#10](https://github.com/Ainz/GjallarBlog/issues/10))
+- Show the plugin's name as the title of its administration page, with nothing above it. Logo, version, author and links are in a new last tab, About. ([#8](https://github.com/Ainz/GjallarBlog/issues/8))
+- Link to support on the Piwigo forum and on GitHub, in the About tab. The email address is no longer there.
+- Add Piwigo's redirect file to the folders that lacked it, so that a server cannot list their contents.
 
-The public journal pages are the same as in 1.0.0.
+The first three follow the review by Pierrick Le Gall of the Piwigo team. The public journal pages look the same as in 1.0.0.
 
 ## 1.0.0 — 2026-12-31
 

@@ -1,1 +1,1 @@
-Ein Journal für Ihre Galerie, mit Fotos, Layouts und eigenem Menülink.
+Ein Journal für Ihre Galerie, mit Fotos, Layouts und eigenem Menülink. Deaktivieren behält das Journal; Löschen oder Zurücksetzen des Plugins löscht es.

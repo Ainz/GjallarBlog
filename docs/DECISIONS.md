@@ -16,6 +16,8 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2027-01-01 | The title of the page is the plugin's name, with nothing above it. Logo, version, author and links move to a last tab, About. Replaces the section that opens and closes of 2026-12-30, and the tabs of that day. | Piwigo's guide for plugins asks for it since this review ([issue #8](https://github.com/Ainz/GjallarBlog/issues/8)). All plugins should look alike there. |
+| 2027-01-01 | Remove the Removal tab. Say what erases the journal in the About tab and in the plugin's description, which Piwigo shows in the menu with Delete and Restore. | Piwigo's own buttons now do its job. They ask for confirmation, but do not say that the journal goes too. An inactive plugin cannot add a warning of its own; its description is always shown. |
 | 2026-12-30 | Show the logo only while that section is open, close beside the text. The title and the arrow never move, and nothing is animated. | Chosen by the owner from a clickable mock-up with two versions. In the other one the title slid aside for the logo. In 0.93beta to 0.98beta the logo was always visible, first at 60 and then at 82 pixels, and took up space on every tab. |
 | 2026-12-30 | Author, version and logo stand above the page title, in a section that opens and closes and starts closed. | The same idea as on conram.it. |
 | 2026-12-30 | Set off the introduction on each tab with a thin line, not a shaded background, and show the links to places on the page in bold. | The first lines ran together with the content. Piwigo's own pages have no introduction to copy. In the light theme a shaded box has the grey of the input fields and is mistaken for one. |
@@ -28,10 +30,12 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2027-01-01 | Before every release, empty `_data` on a test gallery and check that entries, images and settings are intact. Also test every way to update, deactivate and remove the plugin. | The Piwigo team, not our tests, found that the images were in a cache folder. |
+| 2027-01-01 | Compare the whole plugin with Piwigo's guide for plugins. Fixed in 1.0.1: a hard-coded path to Piwigo's resized pictures, and missing redirect files in folders. Left for later: links that follow Piwigo's settings for addresses, and templates that a theme can replace. | Owner's question: how was the cache folder missed? The place came from the first image uploads in October 2026, and no reason was recorded, so nobody questioned it. The two left for later are not faults and would change more than a correction should. |
 | 2027-01-01 | Give this log an index, sort its sections alphabetically and show the newest decision first. | Owner's decision. The latest decisions should be easy to find. |
 | 2027-01-01 | Put this decision log back on GitHub, with a link in the README. | Owner's decision. Every step should be documented and traceable, like tickets in a support organisation. |
 | 2027-01-01 | Say "among the albums" instead of "beside the albums" in all texts. | Owner's decision. "Beside" promises a position in the layout that the plugin does not have. |
-| 2027-01-01 | Link to support on the Piwigo forum and in GitHub Discussions in the author panel, and remove the email address there. It stays on Piwigo's plugin card and, for security problems, in the README and the manual. | Owner's decision: questions belong where others can read the answers. |
+| 2027-01-01 | Link to support on the Piwigo forum and in GitHub Discussions in the author panel (now the About tab), and remove the email address there. It stays on Piwigo's plugin card and, for security problems, in the README and the manual. | Owner's decision: questions belong where others can read the answers. |
 | 2026-12-31 | Keep only the plugin, the manual, the guide, the limitations and the license files on GitHub. Tools, records, the archive and the full-size logo are in `maintainer/`, which Git ignores. | Owner's decision: remove what is not strictly needed. Visitors do not use these files. They remain in the Git history up to 1.0.0. This log came back on 2027-01-01. |
 | 2026-12-31 | Delete a single entry with one confirmation, the browser's question that names it. Erasing all data on the Removal tab keeps its name field and tick box. | Owner's decision. Two confirmations for one entry were too many; erasing the whole journal should stay hard. |
 | 2026-12-31 | Show an entry over the word limit in full, without a link, when the excerpt would leave nothing out. Words in captions and tables still count. | A link to more text must lead to more text. |
@@ -53,6 +57,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2027-01-01 | Keep uploaded images in `local/GjallarBlog/` and move existing ones during the update. Copy, compare, then delete the old file; what cannot be moved stays in use, and administrators are told. | `_data` is Piwigo's cache: it may be emptied at any time and is often left out of backups, so images would be lost one day ([issue #9](https://github.com/Ainz/GjallarBlog/issues/9)). |
 | 2027-01-01 | Consider support in 1.1.0 for the codes of the Extended Description plugin, such as `[photo id=46]`, when that plugin is installed. No list of codes in the editor, only a remark in its introduction that they work. Nothing is built yet. | Owner's wish: some people look for such codes, others never will. Security comes first, so the questions under [Open](#open) must be answered before it is built. |
 | 2026-12-30 | Mark the direction of each block when a page is shown, not in the stored entry, and leave tables and code as they are. | Entries stay as written, and the columns of a table must not change places because of one word. |
 | 2026-12-30 | Always underline links inside entries, against the theme if needed. | In Modus and OS_glass_dark_2 they look like ordinary text. This is an exception to following the theme. |
@@ -88,6 +93,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2027-01-01 | Uninstalling, deleting and restoring the plugin erase entries, images and settings. Deactivating and updating keep them. Replaces the decision of 2026-10-21. | Owner's decision after the review ([issue #10](https://github.com/Ainz/GjallarBlog/issues/10)). Piwigo expects a plugin to leave nothing behind, and deactivating already covers those who only want a pause. |
 | 2026-12-30 | No "Open entry" link. A link below an entry appears only when text was cut. | It led to the same text again, and stood beside "Read more" with no clear difference. |
 | 2026-12-30 | The number of words alone decides whether an entry is shortened. Words in tables and captions count. | Short entries lost tables and images for no visible reason. |
 | 2026-12-30 | No hyphenation. | It belongs in Piwigo's core. Browsers hyphenate by the language of the page, which is the visitor's and not the entry's. |
@@ -100,7 +106,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | 2026-12-28 | Offer removal of the menu entry and the data folder on the Removal tab. | An uninstall should be able to leave nothing behind. |
 | 2026-12-28 | One journal per gallery. Categories may come in a later version; several separate blogs will not. | Categories cover the need with much less complexity. |
 | 2026-12-27 | The menu entry and journal follow the active Piwigo theme, without styling of their own. | The journal should look like part of the gallery. |
-| 2026-10-21 | Uninstalling keeps entries, images and settings. Erasing needs a webmaster and a typed confirmation. | Nobody should lose a journal by accident. |
+| 2026-10-21 | Uninstalling keeps entries, images and settings. Erasing needs a webmaster and a typed confirmation. | Nobody should lose a journal by accident. Replaced on 2027-01-01. |
 | 2026-10-21 | No RSS feed of its own; the old address redirects to Piwigo's feed. | RSS belongs to Piwigo. |
 
 ## Languages, dates and times

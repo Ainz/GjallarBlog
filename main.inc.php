@@ -5,7 +5,7 @@ Plugin Name: GjallarBlog
 Plugin URI: https://piwigo.org/ext/extension_view.php?eid=1149
 Author: Ainz (dev@conram.it)
 Author URI: https://github.com/Ainz/GjallarBlog
-Description: A journal for your gallery, with photos, layouts and its own menu link.
+Description: A journal for your gallery, with photos, layouts and its own menu link. Deactivating keeps the journal; deleting or restoring the plugin erases it.
 Has Settings: true
 */
 
@@ -23,7 +23,7 @@ Has Settings: true
  * | Source:  https://github.com/Ainz/GjallarBlog
  * | Contact: dev [at] conram.it
  * +---------------------------------------------------------+
- * | Copyright (C) 2024-2026 Rikard Malmborg / CONRAM.IT
+ * | Copyright (C) 2024-2027 Rikard Malmborg / CONRAM.IT
  * | and contributors, see NOTICE.md
  * | License: GNU GPL version 2 or later, as Piwigo
  * | HTML Purifier (C) Edward Z. Yang, LGPL 2.1 or later

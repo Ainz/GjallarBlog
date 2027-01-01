@@ -1,1 +1,1 @@
-A journal for your gallery, with photos, layouts and its own menu link.
+A journal for your gallery, with photos, layouts and its own menu link. Deactivating keeps the journal; deleting or restoring the plugin erases it.
