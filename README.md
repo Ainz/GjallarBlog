@@ -8,7 +8,7 @@ GjallarBlog is for galleries with a story to tell: news and notes with pictures,
 
 Version 1.0.0 is the first full release, for Piwigo 16 and 17. Get it in Piwigo's own plugin list, from [piwigo.org](https://piwigo.org/ext/extension_view.php?eid=1149) or under Releases.
 
-[See it live](https://www.gallery.conram.com/index.php?/blog) · [User manual](docs/GjallarBlog-manual.pdf) · [Limitations](docs/LIMITATIONS.md) · [Releases](https://github.com/Ainz/GjallarBlog/releases) · [Issues](https://github.com/Ainz/GjallarBlog/issues)
+[See it live](https://www.gallery.conram.com/index.php?/blog) · [User manual](docs/GjallarBlog-manual.pdf) · [Limitations](docs/LIMITATIONS.md) · [Changelog](CHANGELOG.md) · [Decisions](docs/DECISIONS.md) · [Releases](https://github.com/Ainz/GjallarBlog/releases) · [Issues](https://github.com/Ainz/GjallarBlog/issues)
 
 ![License](https://img.shields.io/badge/License-GPL%20v2%2B-blue)
 ![Version](https://img.shields.io/badge/Version-1.0.0-brightgreen)
