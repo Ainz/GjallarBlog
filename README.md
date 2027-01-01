@@ -4,7 +4,7 @@
 
 **A&nbsp;journal for your Piwigo photo gallery.**
 
-GjallarBlog is for galleries with a story to tell: news and notes with pictures, on a page of their own or beside your albums. You write in a visual editor, and the journal follows your gallery's theme and language.
+GjallarBlog is for galleries with a story to tell: news and notes with pictures, on a page of their own or among your albums. You write in a visual editor, and the journal follows your gallery's theme and language.
 
 Version 1.0.1 is for Piwigo 16 and 17. Get it in Piwigo's own plugin list, from [piwigo.org](https://piwigo.org/ext/extension_view.php?eid=1149) or under Releases.
 
@@ -55,7 +55,7 @@ You need Piwigo 16 or 17, and PHP 8.2 or newer with `mysqli`, `mbstring` and, fo
 - [Changelog](CHANGELOG.md): what changed in each version
 - [Decision log](docs/DECISIONS.md): what was decided, when and why
 
-Report faults under [GitHub issues](https://github.com/Ainz/GjallarBlog/issues). Please send security problems privately to dev@conram.it first.
+Ask for help on the [Piwigo forum](https://piwigo.org/forum/d/35036-gjallarblog-a-journal-for-your-gallery-support-and-feedback) or in [GitHub Discussions](https://github.com/Ainz/GjallarBlog/discussions). Report faults under [GitHub issues](https://github.com/Ainz/GjallarBlog/issues). Please send security problems privately to dev@conram.it first.
 
 ## Credits and license
 

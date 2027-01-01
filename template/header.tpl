@@ -6,8 +6,9 @@
     <p>{'GjallarBlog gives a Piwigo gallery its own journal. It is developed and maintained by %s.'|translate:'Rikard Malmborg (Ainz)'}</p>
     <ul>
       <li><a href="https://github.com/Ainz/GjallarBlog">{'Project page on GitHub'|translate}</a></li>
+      <li><a href="https://piwigo.org/forum/d/35036-gjallarblog-a-journal-for-your-gallery-support-and-feedback">{'Support on the Piwigo forum'|translate}</a></li>
+      <li><a href="https://github.com/Ainz/GjallarBlog/discussions">{'Support on GitHub'|translate}</a></li>
       <li><a href="https://www.conram.it/">conram.it</a></li>
-      <li><a href="mailto:dev@conram.it">dev@conram.it</a></li>
     </ul>
   </details>
 </div>
