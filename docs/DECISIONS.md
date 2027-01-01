@@ -30,6 +30,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2027-01-01 | One place for development: `plugins/GjallarBlog/` in the maintainer's work folder, next to the folders of the galleries. In it, `github` is the only source and is pushed from there; `releases`, `test`, `backups` and `logo` lie beside it. Galleries get the package from `releases`, never the checkout. | Owner's decision. The plugin will run on several galleries, and a development copy for each would drift apart. Backups and test logins now lie outside the Git folder. The names follow Piwigo's own `plugins/GjallarBlog/`. |
 | 2027-01-01 | Before every release, empty `_data` on a test gallery and check that entries, images and settings are intact. Also test every way to update, deactivate and remove the plugin. | The Piwigo team, not our tests, found that the images were in a cache folder. |
 | 2027-01-01 | Compare the whole plugin with Piwigo's guide for plugins. Fixed in 1.0.1: a hard-coded path to Piwigo's resized pictures, and missing redirect files in folders. Left for later: links that follow Piwigo's settings for addresses, and templates that a theme can replace. | Owner's question: how was the cache folder missed? The place came from the first image uploads in October 2026, and no reason was recorded, so nobody questioned it. The two left for later are not faults and would change more than a correction should. |
 | 2027-01-01 | Give this log an index, sort its sections alphabetically and show the newest decision first. | Owner's decision. The latest decisions should be easy to find. |
@@ -128,6 +129,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 - Do not create another repository named Ainz/piwigo. That would end the redirects from the old addresses.
 - Showing the time on public pages.
 - A review of the translations by fluent readers.
+- A shorter top level for the plugin, considered for 1.1.0: PHP files that Piwigo does not need there go to `include/`, CSS, scripts and the logo to a folder of their own.
 - Support for EditorPlus, once it keeps CSS classes and loads on plugin pages.
 - Codes of Extended Description in entries, for a version after 1.0.1:
   - The journal's HTML filter must run before that plugin instead of after it, so that entries are still filtered and the plugin's output is shown unchanged.
