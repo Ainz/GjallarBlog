@@ -50,6 +50,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2027-01-01 | Consider support in 1.1.0 for the codes of the Extended Description plugin, such as `[photo id=46]`, when that plugin is installed. No list of codes in the editor, only a remark in its introduction that they work. Nothing is built yet. | Owner's wish: some people look for such codes, others never will. Security comes first, so the questions under [Open](#open) must be answered before it is built. |
 | 2026-12-30 | Mark the direction of each block when a page is shown, not in the stored entry, and leave tables and code as they are. | Entries stay as written, and the columns of a table must not change places because of one word. |
 | 2026-12-30 | Always underline links inside entries, against the theme if needed. | In Modus and OS_glass_dark_2 they look like ordinary text. This is an exception to following the theme. |
 | 2026-12-30 | Allow 50,000 characters per entry instead of 10,000. | Ordinary entries stopped at about 1,600 words. The database column holds far more. |
@@ -117,3 +118,8 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 - Showing the time on public pages.
 - A review of the translations by fluent readers.
 - Support for EditorPlus, once it keeps CSS classes and loads on plugin pages.
+- Codes of Extended Description in entries, considered for 1.1.0:
+  - That plugin's output would come after the journal's HTML filter, so only chosen codes may be let through.
+  - `[redirect]` stays blocked. One entry could otherwise send visitors away from the whole journal page.
+  - `[photo]`, `[random]` and `[slider]` must not show pictures from private albums to visitors who may not see them.
+  - Codes must do no harm in excerpts, or when the plugin is missing.
