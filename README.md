@@ -52,7 +52,8 @@ You need Piwigo 16 or 17, and PHP 8.2 or newer with `mysqli`, `mbstring` and, fo
 - [User manual](docs/GjallarBlog-manual.pdf) (PDF, 26 pages): every step with pictures
 - [Guide](docs/GUIDE.md): the same in short, with backup, updating and translating
 - [Limitations and compatibility](docs/LIMITATIONS.md)
-- [Changelog](CHANGELOG.md)
+- [Changelog](CHANGELOG.md): what changed in each version
+- [Decision log](docs/DECISIONS.md): what was decided, when and why
 
 Report faults under [GitHub issues](https://github.com/Ainz/GjallarBlog/issues). Please send security problems privately to dev@conram.it first.
 
