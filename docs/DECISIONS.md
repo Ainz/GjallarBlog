@@ -58,6 +58,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 | Date | Decision | Reason |
 |---|---|---|
 | 2027-01-01 | Keep uploaded images in `local/GjallarBlog/` and move existing ones during the update. Copy, compare, then delete the old file; what cannot be moved stays in use, and administrators are told. | `_data` is Piwigo's cache: it may be emptied at any time and is often left out of backups, so images would be lost one day ([issue #9](https://github.com/Ainz/GjallarBlog/issues/9)). |
+| 2027-01-01 | Hand entries to the Extended Description plugin when it is active, and add no rules of our own for its codes. That plugin decides what they show, including photos from private albums. Meant for a version after 1.0.1. Replaces the decision of the same day to let only chosen codes through. | Advice from the Piwigo team, accepted by the owner in the [forum thread](https://piwigo.org/forum/d/35036-gjallarblog-a-journal-for-your-gallery-support-and-feedback): only administrators write entries, so a photo is shown because one of them chose to show it. Also corrects "Nothing is built yet" below: 1.0.1 already passes entries to that plugin, but the journal's HTML filter runs afterwards and removes scripts, styles and most layout from the result. |
 | 2027-01-01 | Consider support in 1.1.0 for the codes of the Extended Description plugin, such as `[photo id=46]`, when that plugin is installed. No list of codes in the editor, only a remark in its introduction that they work. Nothing is built yet. | Owner's wish: some people look for such codes, others never will. Security comes first, so the questions under [Open](#open) must be answered before it is built. |
 | 2026-12-30 | Mark the direction of each block when a page is shown, not in the stored entry, and leave tables and code as they are. | Entries stay as written, and the columns of a table must not change places because of one word. |
 | 2026-12-30 | Always underline links inside entries, against the theme if needed. | In Modus and OS_glass_dark_2 they look like ordinary text. This is an exception to following the theme. |
@@ -77,6 +78,7 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2027-01-01 | Keep only the unchanged license text in LICENSE. The sentence "version 2 or (at your option) any later version" stays in README.md and NOTICE.md. The license itself does not change. | With a paragraph of ours on top, GitHub did not recognise the license. |
 | 2026-12-30 | Name Rikard Malmborg (Ainz) as author, "developed and maintained", not "written by". | The plugin derives from Evil_Blog. |
 | 2026-12-30 | A credit block in `main.inc.php` in every build, a short notice in our other files, none in files from Piwigo or HTML Purifier. | The owner wants author, helpers, license and origins visible in the code. The build check refuses a package without it. |
 | 2026-12-30 | Keep GPL version 2 or later. | Confirmed by the owner. Same license as Piwigo, and recipients may choose version 3. |
@@ -127,8 +129,6 @@ What was decided about GjallarBlog, when and why. "Owner" is the maintainer. The
 - Showing the time on public pages.
 - A review of the translations by fluent readers.
 - Support for EditorPlus, once it keeps CSS classes and loads on plugin pages.
-- Codes of Extended Description in entries, considered for 1.1.0:
-  - That plugin's output would come after the journal's HTML filter, so only chosen codes may be let through.
-  - `[redirect]` stays blocked. One entry could otherwise send visitors away from the whole journal page.
-  - `[photo]`, `[random]` and `[slider]` must not show pictures from private albums to visitors who may not see them.
-  - Codes must do no harm in excerpts, or when the plugin is missing.
+- Codes of Extended Description in entries, for a version after 1.0.1:
+  - The journal's HTML filter must run before that plugin instead of after it, so that entries are still filtered and the plugin's output is shown unchanged.
+  - To be tested with the plugin installed: galleries and sliders, `[redirect]` in an entry that is listed with others, excerpts, and entries with codes when the plugin is missing.
